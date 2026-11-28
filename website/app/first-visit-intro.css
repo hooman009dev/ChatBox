@@ -1,0 +1,47 @@
+.firstVisitIntro{position:fixed;inset:0;z-index:19002;overflow:hidden;color:#f5f1ff;isolation:isolate}
+.authAtmosphere{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 12% 85%,#0f565b15,transparent 58%),radial-gradient(ellipse at 88% 15%,#623c7d14,transparent 58%),#100b20}
+.authAtmosphere[data-intro="true"]{z-index:19000}
+.authLight{position:absolute;left:50%;top:50%;width:clamp(420px,66vmin,830px);height:clamp(155px,25vmin,315px);opacity:0;will-change:transform,opacity;filter:blur(28px);border-radius:50%;mix-blend-mode:screen;background:radial-gradient(ellipse at 43% 45%,#20e9e25e,transparent 66%),radial-gradient(ellipse at 66% 55%,#239fdc45,transparent 62%)}
+.authLight.mixed::after{content:"";position:absolute;inset:-10% 8%;opacity:var(--violet-awake,0);background:radial-gradient(ellipse at 72% 50%,#bd58ff9c,transparent 63%);border-radius:50%}
+.authLight.purple{background:radial-gradient(ellipse at 43% 45%,#c14ff578,transparent 66%),radial-gradient(ellipse at 66% 55%,#8a4bf34f,transparent 62%)}
+.authLightBloom{position:absolute;left:50%;top:50%;width:58vmin;height:58vmin;opacity:0;background:radial-gradient(ellipse closest-side,#e5b8ff59,#af5cec32 25%,transparent 74%);filter:blur(20px)}
+.firstVisitComposition{position:fixed;left:50%;top:50%;width:min(420px,76vw);transform:translate(-50%,-50%);transform-origin:center;aspect-ratio:1;will-change:transform;pointer-events:none}
+.firstVisitCanvas{display:block;width:100%;height:100%;aspect-ratio:1;overflow:visible;filter:drop-shadow(0 0 14px #48d9ce18)}
+.firstVisitTrace{stroke-linejoin:round;stroke-linecap:butt}
+.firstVisitDot,.firstVisitCursor{opacity:0}
+.firstVisitCursor{filter:drop-shadow(0 5px 6px #0007)}
+.firstVisitIntro[data-reduced="true"] .firstVisitLogo{transform:rotate(-18.2817483338deg);transform-origin:540px 540px}
+.firstVisitIntro[data-reduced="true"] .firstVisitCursor{display:none}
+.firstVisitIntro[data-reduced="true"] .firstVisitDot{opacity:1}
+.firstVisitIntro[data-reduced="true"] .firstVisitTrace{stroke-dashoffset:0!important}
+body:has(.firstVisitIntro) .introDebug{visibility:hidden}
+
+/* Authentication: transparent brand artwork, logical text direction and calm glass. */
+.authWrap{background:radial-gradient(ellipse at 10% 10%,#37daca0a,transparent 55%),radial-gradient(ellipse at 95% 90%,#7255cc14,transparent 50%),#100c1c;padding:38px 16px;isolation:isolate}
+.authCard{position:relative;z-index:1;width:min(480px,calc(100vw - 32px));max-width:100%;padding:30px;border-radius:25px;background:linear-gradient(145deg,#25213bd9,#181728ee);border:1px solid #9e97d52b;box-shadow:0 30px 90px #0005,inset 0 1px 0 #ffffff08;backdrop-filter:blur(22px);gap:17px}
+.authBrandRow{grid-template-columns:52px minmax(0,1fr);gap:15px;margin-bottom:9px;align-items:center}
+.authBrandIcon{padding:0;border:0;background:none;box-shadow:none;border-radius:0;overflow:visible;width:52px;height:52px}
+.authBrandCopy h1{white-space:normal;line-height:1.65;font-size:clamp(19px,3vw,23px);letter-spacing:-.3px;text-align:start}
+.authBrandCopy h1 bdi{unicode-bidi:isolate;display:inline-block}
+.authBrandCopy p{font-size:12px;line-height:1.9;text-align:start}
+.authLanguageInline{grid-column:1/-1;justify-self:end;margin-top:3px}
+.authCard>label{position:relative;z-index:1;font-size:12px;gap:9px;text-align:start}
+.authCard input{width:100%;min-width:0;height:48px;font-size:16px;line-height:1.5;background:#100f206e;border:1px solid #928bb233;border-radius:13px;color:#eeeaf9;transition:border-color .2s,box-shadow .2s}
+.authCard input::placeholder{font-size:16px}
+.authCard input.authCodeInput{font-size:1.08rem}
+.authAtmosphere[data-settled="true"] .authLight{will-change:auto}
+.authCard input:focus{border-color:#a48ce0;box-shadow:0 0 0 3px #9c7fdf13}
+.authCard>.primaryBtn,.authCard>.secondaryBtn{min-height:45px;border-radius:13px;position:relative;z-index:1;font-size:13px}
+.authCard>.secondaryBtn{background:#ffffff04;border-color:#a396cc2e}
+.authGlowOrb{opacity:.17;animation:none;z-index:0}
+.authCodeInput,.authChallengeMeta strong{direction:ltr;unicode-bidi:isolate}
+@media(max-width:520px){.authCard{padding:23px;gap:16px}.authLanguageInline{justify-self:stretch}.authBrandRow{grid-template-columns:46px minmax(0,1fr);gap:12px}.authBrandIcon{width:46px;height:46px}.firstVisitComposition{width:min(350px,82vw)}}
+@media(prefers-reduced-motion:reduce){.authCardAnimated{animation:none}.authCard input{transition:none}}
+
+.authBrandIcon .drawnBrandMark{display:block;width:100%;height:100%;filter:drop-shadow(0 0 3px #a34ce36b)}
+.authBrandRow{direction:rtl}
+html[data-first-visit-active] .authCard{z-index:19001;animation:none!important;opacity:var(--auth-reveal,0);clip-path:circle(calc(var(--auth-reveal,0) * 160%) at 88% 48px)}
+html[data-first-visit-active] .authBrandIcon{visibility:hidden}
+html[data-first-visit-active] .authGlowOrb{opacity:0}
+html[data-first-visit-settled] .authCardAnimated{animation:none}
+.firstVisitIntro:focus{outline:none}

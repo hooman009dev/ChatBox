@@ -1,0 +1,133 @@
+/* Theme art direction: palette is inherited; composition is deliberately different. */
+.tgShell[data-color-theme] {
+  --light-a: color-mix(in srgb, var(--accent-amethyst-300) 18%, transparent);
+  --light-b: color-mix(in srgb, var(--accent-blue-400) 13%, transparent);
+  --light-c: color-mix(in srgb, var(--accent-amethyst-500) 9%, transparent);
+  --light-x: 78%; --light-y: 12%; --light-width: 70%; --light-height: 55%;
+  --fill-angle: 155deg;
+  --chat-light: radial-gradient(ellipse 70% 55% at 78% 12%, var(--light-a), transparent 75%), radial-gradient(ellipse 48% 65% at 24% 68%, var(--light-b), transparent 80%);
+  --texture-noise: none;
+  --surface-satin: linear-gradient(var(--fill-angle), color-mix(in srgb, var(--surface-3) 45%, var(--surface-2)), var(--surface-2));
+}
+.tgShell[data-color-theme="cyan"] {
+  --light-x: 5%; --light-y: 44%; --light-width: 45%; --light-height: 100%; --fill-angle: 100deg;
+  --chat-light: linear-gradient(115deg, transparent 5%, var(--light-b) 28%, transparent 46%), radial-gradient(ellipse 75% 28% at 62% 96%, var(--light-a), transparent 85%);
+}
+.tgShell[data-color-theme="rose"] {
+  --light-x: 44%; --light-y: -8%; --light-width: 90%; --light-height: 50%; --fill-angle: 175deg;
+  --chat-light: radial-gradient(ellipse 85% 40% at 48% 0%, var(--light-a), transparent 85%), radial-gradient(ellipse 32% 60% at 96% 72%, var(--light-c), transparent 80%);
+}
+.tgShell[data-color-theme="orange"] {
+  --light-x: 94%; --light-y: 63%; --light-width: 75%; --light-height: 90%; --fill-angle: 35deg;
+  --chat-light: radial-gradient(ellipse 65% 80% at 100% 63%, var(--light-a), transparent 80%), linear-gradient(15deg, var(--light-c), transparent 52%);
+}
+.tgShell[data-color-theme="green"] {
+  --light-x: 18%; --light-y: 83%; --light-width: 90%; --light-height: 65%; --fill-angle: 20deg;
+  --chat-light: radial-gradient(ellipse 85% 50% at 16% 94%, var(--light-a), transparent 78%), radial-gradient(ellipse 30% 60% at 76% 20%, var(--light-c), transparent 85%);
+}
+.tgShell[data-color-theme="aurora"] {
+  --light-x: 60%; --light-y: 38%; --light-width: 100%; --light-height: 28%; --fill-angle: 125deg;
+  --chat-light: linear-gradient(125deg, transparent 12%, var(--light-a) 32%, transparent 46%, var(--light-b) 64%, transparent 80%);
+}
+.tgShell[data-color-theme="red"] {
+  --light-x: -8%; --light-y: 22%; --light-width: 100%; --light-height: 95%; --fill-angle: 110deg;
+  --light-a: color-mix(in srgb, var(--accent-amethyst-500) 23%, transparent);
+  --chat-light: radial-gradient(ellipse 85% 90% at -8% 22%, var(--light-a), transparent 80%);
+}
+.tgShell[data-color-theme="black_glass"] {
+  --light-x: 65%; --light-y: -30%; --light-width: 75%; --light-height: 100%; --fill-angle: 145deg;
+  --light-a: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  --light-b: color-mix(in srgb, var(--accent-blue-400) 5%, transparent);
+  --light-c: transparent;
+  --chat-light: linear-gradient(140deg, transparent 22%, var(--light-a) 43%, transparent 56%), radial-gradient(ellipse 70% 35% at 35% 100%, var(--light-b), transparent 85%);
+}
+.tgShell[data-color-theme="sunset"] {
+  --light-x: 50%; --light-y: 110%; --light-width: 110%; --light-height: 80%; --fill-angle: 0deg;
+  --chat-light: radial-gradient(ellipse 110% 58% at 50% 110%, var(--light-a), transparent 82%), radial-gradient(ellipse 80% 24% at 50% 12%, var(--light-b), transparent 80%);
+}
+.tgShell[data-color-theme="ocean"] {
+  --light-x: 102%; --light-y: 35%; --light-width: 65%; --light-height: 100%; --fill-angle: 75deg;
+  --chat-light: radial-gradient(ellipse 58% 90% at 102% 35%, var(--light-b), transparent 80%), radial-gradient(ellipse 40% 65% at 12% 88%, var(--light-a), transparent 85%);
+}
+.tgShell .tgMain:not(.sectionMain)::after { background: var(--chat-light), linear-gradient(180deg, transparent 72%, color-mix(in srgb, var(--surface-0) 60%, transparent)); }
+.timeline::before, .timeline::after { display: none; } /* Ambient light now belongs to the viewport, never the scrolling message list. */
+.tgShell .tgSidebar { background: radial-gradient(ellipse var(--light-width) var(--light-height) at var(--light-x) var(--light-y), var(--light-a), transparent 90%), linear-gradient(180deg, var(--surface-1), var(--surface-0)) !important; }
+.tgShell .tgAppRail { background: linear-gradient(180deg, color-mix(in srgb, var(--accent-amethyst-500) 7%, var(--surface-1)), var(--surface-0) 65%); }
+.tgShell .tgHeader, .tgShell .tgSideTop { background: linear-gradient(100deg, var(--surface-1) 18%, color-mix(in srgb, var(--accent-blue-400) 8%, var(--surface-1))) !important; box-shadow: 0 6px 24px rgb(0 0 0 / 24%) !important; }
+.tgShell .workspacePanel {
+  background: radial-gradient(ellipse var(--light-width) var(--light-height) at var(--light-x) var(--light-y), var(--light-a), transparent 85%), var(--surface-1);
+}
+.tgShell[data-workspace-page="settings"] .workspacePanel { background: radial-gradient(ellipse 80% 46% at 50% -15%, var(--light-a), transparent 85%), linear-gradient(var(--fill-angle), var(--surface-1), var(--surface-0)); }
+.tgShell[data-workspace-page="friends"] .workspacePanel { background: radial-gradient(ellipse 40% 75% at 15% 45%, var(--light-b), transparent 85%), radial-gradient(ellipse 65% 30% at 70% 105%, var(--light-c), transparent 80%), var(--surface-1); }
+.tgShell[data-workspace-page="channels"] .workspacePanel { background: linear-gradient(125deg, transparent 25%, var(--light-c) 55%, transparent 78%), radial-gradient(ellipse 45% 55% at 90% 25%, var(--light-a), transparent 80%), var(--surface-1); }
+.tgShell[data-workspace-page="editProfile"] .workspacePanel { background: radial-gradient(ellipse 65% 38% at 38% 12%, var(--light-b), transparent 85%), linear-gradient(165deg, var(--surface-1), var(--surface-0)); }
+.tgShell[data-workspace-page="appearance"] .workspacePanel { background: var(--chat-light), var(--surface-1); }
+.tgShell[data-workspace-page="privacy"] .workspacePanel { background: radial-gradient(ellipse 45% 90% at 105% 45%, var(--light-c), transparent 80%), var(--surface-1); }
+.tgShell .workspacePanel > .appSettingsSheet > header, .tgShell .profileEditor > header { background: color-mix(in srgb, var(--surface-1) 96%, transparent); }
+
+/* Interactive surfaces: satin and depth at rest, localized cursor light in High. */
+.tgShell .workspacePanel :is(.settingsPageItem, .settingsTiltBtn, .settingsQualityCard, .settingsThemeOption, .settingsProfile, .settingsBlock, .settingsPrivacyCard, .workspaceEmpty, .myAccountCard, .privacySessionCard, .privacyAlertCard):not(.danger):not(.dangerBtn):not(.primaryBtn):not(.secondaryBtn):not(:where(.floatingSettingsPanel *)),
+.tgShell .workspacePanel .appSettingsList > button:not(.danger):not(.dangerBtn):not(.primaryBtn):not(.secondaryBtn):not(:where(.floatingSettingsPanel *)) {
+  position: relative;
+  background: linear-gradient(var(--fill-angle), color-mix(in srgb, var(--surface-3) 45%, var(--surface-2)), var(--surface-2)) !important;
+  box-shadow: var(--panel-depth) !important;
+  transition: transform 240ms cubic-bezier(.2,.8,.2,1), border-color 180ms ease, box-shadow 240ms ease;
+}
+.tgShell .workspacePanel :is(.settingsTiltBtn, .settingsPageItem, .settingsThemeOption):not(.danger):not(.dangerBtn):hover { box-shadow: var(--panel-depth) !important; }
+.tgShell .settingsHome .settingsPageItem:nth-child(3n+2) { --fill-angle: 55deg; }
+.tgShell .settingsHome .settingsPageItem:nth-child(3n) { --fill-angle: 220deg; }
+.tgShell .workspaceEmpty { background: linear-gradient(170deg, color-mix(in srgb, var(--surface-3) 65%, transparent), color-mix(in srgb, var(--surface-2) 80%, transparent)) !important; }
+.tgShell .workspacePanel [data-cursor-surface] { isolation: isolate; }
+.tgShell .workspacePanel [data-cursor-surface]::before {
+  content: ""; display: block !important; position: absolute; inset: 0; width: auto; height: auto;
+  border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(ellipse 260px 180px at var(--cursor-x, 50%) var(--cursor-y, 50%), color-mix(in srgb, var(--accent-amethyst-300) 23%, transparent), transparent 80%);
+  opacity: 0 !important; transform: none; filter: none; transition: opacity 220ms ease;
+}
+.tgShell:is([data-render-quality="high"],[data-render-quality="ultra"]) .workspacePanel [data-cursor-active="true"]::before { opacity: 1 !important; }
+.tgShell:is([data-render-quality="high"],[data-render-quality="ultra"]) .workspacePanel :is(.settingsTiltBtn, .settingsPageItem, .settingsQualityCard, .settingsThemeOption, .settingsProfile, .settingsBlock, .settingsPrivacyCard)[data-cursor-active="true"]:not(.danger):not(.dangerBtn) {
+  transform: perspective(1200px) rotateX(var(--cursor-rx, 0deg)) rotateY(var(--cursor-ry, 0deg)) !important;
+  border-color: var(--stroke-strong);
+}
+.tgShell .workspacePanel .settingsTiltBtn:not([data-cursor-active])::before { opacity: 0 !important; }
+.tgShell .settingsQualityBadge { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 12%, transparent) !important; }
+.tgShell .chatboxMark { width: 40px; height: 40px; overflow: visible; filter: none; }
+.tgShell .tgAppRail button.tgRailBrand { border: 0 !important; background: transparent !important; box-shadow: none !important; overflow: visible; }
+.tgShell .tgAppRail button.tgRailBrand::before, .tgShell .tgAppRail button.tgRailBrand::after { display: none !important; }
+.tgShell .tgAppRail button.tgRailBrand > .chatboxMark { width: 42px; height: 42px; }
+.tgShell .uiIcon { width: 20px; height: 20px; flex: 0 0 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.iconLabel { display: inline-flex; align-items: center; gap: 9px; vertical-align: middle; min-width: 0; }
+.tgShell h3 .uiIcon { width: 19px; height: 19px; flex-basis: 19px; color: var(--accent-amethyst-300); }
+.tgShell :is(small, .groupField, .channelToggleRow strong, .channelPermCheck, .workspaceSearch label) .uiIcon { width: 16px; height: 16px; flex-basis: 16px; color: var(--accent-amethyst-300); }
+.tgShell .settingsPageIcon .uiIcon { width: 24px; height: 24px; flex-basis: 24px; filter: none; }
+.tgShell .settingsPageIcon { background: linear-gradient(145deg, color-mix(in srgb, var(--accent-amethyst-500) 12%, var(--surface-3)), var(--surface-2)); border: 1px solid var(--stroke-soft); border-radius: 13px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 6%, transparent); }
+.channelTabs .iconLabel { justify-content: center; }
+.channelTabs .uiIcon { width: 17px; height: 17px; flex-basis: 17px; }
+.channelToggleRow > span { min-width: 0; }
+.channelToggleRow .iconLabel { display: inline-flex; }
+.tgShell .channelToggleRow .iconLabel .uiIcon { flex-shrink: 0; }
+.channelPermCheck .iconLabel { gap: 6px; }
+.tgShell .workspaceSearch label > .iconLabel { margin-bottom: 10px; }
+
+/* One moving glass pane, independent of hover and persistent selection state. */
+.settingsQualityRail { position: relative; isolation: isolate; padding: 20px 0 12px; gap: 8px; direction: ltr; }
+.tgShell .settingsQualityLine { top: 34px; }
+.qualityGlass {
+  position: absolute; inset: 6px auto 0 0; width: calc(100% / 3); border-radius: 16px;
+  transform: translateX(calc(var(--quality-slot) * 100%));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--text-primary) 9%, transparent), color-mix(in srgb, var(--accent-blue-400) 7%, transparent));
+  border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 12%, transparent), 0 8px 24px rgb(0 0 0 / 18%);
+  backdrop-filter: blur(12px); pointer-events: none; z-index: 0; opacity: 0;
+  transition: transform 360ms cubic-bezier(.2,.8,.2,1), opacity 420ms ease;
+}
+.qualityGlass.visible { opacity: 1; }
+.tgShell .settingsQualityStep, .tgShell .settingsQualityStep:hover { background: transparent !important; border: 0; box-shadow: none !important; transform: none !important; }
+.tgShell .settingsQualityStep::before, .tgShell .settingsQualityStep::after { display: none !important; }
+.tgShell[data-render-quality="low"] .workspacePanel [data-cursor-surface]::before { display: none !important; }
+.tgShell[data-render-quality="low"] .qualityGlass { backdrop-filter: none; box-shadow: none; transition: none; }
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .tgShell .workspacePanel [data-cursor-surface]::before { display: none !important; }
+  .tgShell:is([data-render-quality="high"],[data-render-quality="ultra"]) .workspacePanel [data-cursor-active="true"] { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .qualityGlass { transition: none; } }

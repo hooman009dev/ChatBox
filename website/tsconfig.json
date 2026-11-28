@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "target": "ES2017",
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ESNext"
+    ],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".chatbox-ops/tmp/ban-support-build/types/**/*.ts",
+    ".chatbox-ops/tmp/ban-support-final/types/**/*.ts",
+    ".chatbox-ops/tmp/report-polish-build/types/**/*.ts",
+    ".chatbox-ops/tmp/report-polish-final/types/**/*.ts",
+    ".chatbox-ops/tmp/report-polish-release/types/**/*.ts",
+    ".chatbox-ops/tmp/ui-bugfix-build/types/**/*.ts",
+    ".chatbox-ops/tmp/ui-bugfix-final/types/**/*.ts",
+    ".chatbox-ops/tmp/ui-bugfix-release/types/**/*.ts",
+    ".next-deploy/types/**/*.ts",
+    ".next/types/**/*.ts",
+    "next-env.d.ts",
+    ".chatbox-ops/tmp/ban-support-release/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

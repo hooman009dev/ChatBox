@@ -1,0 +1,392 @@
+/* Each theme owns its pattern; manual wallpaper choices remain independent. */
+.tgShell { --wallpaper-image: url('/wallpapers/cosmos.webp'); }
+.tgShell[data-color-theme="cyan"],.tgShell[data-color-theme="red"],.tgShell[data-color-theme="black_glass"] { --wallpaper-image: url('/wallpapers/music.webp'); }
+.tgShell[data-color-theme="rose"],.tgShell[data-color-theme="orange"],.tgShell[data-color-theme="green"],.tgShell[data-color-theme="sunset"],.tgShell[data-color-theme="ocean"] { --wallpaper-image: url('/wallpapers/everyday.webp'); }
+.tgShell[data-wallpaper="cosmos"] { --wallpaper-image: url('/wallpapers/cosmos.webp'); }
+.tgShell[data-wallpaper="everyday"] { --wallpaper-image: url('/wallpapers/everyday.webp'); }
+.tgShell[data-wallpaper="music"] { --wallpaper-image: url('/wallpapers/music.webp'); }
+.tgShell[data-wallpaper="gaming"] { --wallpaper-image: url('/wallpapers/gaming.webp'); }
+.tgShell .tgMain:not(.sectionMain)::before {
+  background: linear-gradient(125deg, var(--accent-amethyst-300), var(--accent-blue-400));
+  mask-image: var(--wallpaper-image); mask-size: cover; mask-position:center; mask-repeat: no-repeat;
+  filter: none; mix-blend-mode: normal; opacity: .23;
+}
+.tgShell[data-wallpaper="original"] .tgMain:not(.sectionMain)::before {
+  mask-image: none; background: url('../BackGround.png') center / cover no-repeat;
+  filter: grayscale(1) brightness(1.8); mix-blend-mode: luminosity; opacity: .8;
+}
+.wallpaperCard > small { display: block; color: var(--text-secondary); line-height: 1.6; margin-top: 8px; }
+.wallpaperGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.wallpaperOption { display: grid; gap: 8px; text-align: center; padding: 7px 7px 10px; border: 1px solid var(--stroke-soft); background: var(--surface-1); color: var(--text-secondary); border-radius: 13px; font-size: 12px; min-width: 0; }
+.wallpaperOption.active { border-color: var(--accent-amethyst-300); color: var(--text-primary); background: color-mix(in srgb, var(--accent-amethyst-500) 12%, var(--surface-1)); }
+.wallpaperThumb { display: block; position: relative; height: 65px; border-radius: 8px; overflow: hidden; background: var(--chat-light), var(--surface-0); }
+.wallpaperThumb::before { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, var(--accent-amethyst-300), var(--accent-blue-400)); opacity: .55; mask-image: var(--preview-wallpaper, var(--wallpaper-image)); mask-size: 280px 280px; }
+.wallpaperThumb.original { background: url('../BackGround.png') center / cover; }
+.wallpaperThumb.original::before { display: none; }
+.tgShell .settingsQualityRail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tgShell .settingsQualityLine { left: 12.5%; right: 12.5%; }
+.tgShell .qualityGlass { width: 25%; }
+.qualityRecommendation { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--stroke-soft); }
+.qualityRecommendation small { color: var(--text-secondary); }
+.qualityRecommendation button { display: inline-flex; gap: 6px; align-items: center; background: transparent; border: 0; padding: 6px 0; color: var(--accent-amethyst-300); font-size: 12px; }
+.qualityRecommendation .uiIcon { width: 16px; height: 16px; flex-basis: 16px; }
+.qualityGuidanceBack { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: rgb(0 0 0 / 72%); padding: 20px; }
+.qualityGuidance { width: min(580px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; background: linear-gradient(145deg, color-mix(in srgb, var(--accent-amethyst-500) 10%, var(--surface-1)), var(--surface-1)); border: 1px solid var(--stroke-strong); border-radius: 24px; padding: 24px; box-shadow: var(--shadow-elevated); }
+.qualityGuidance header { display: flex; align-items: center; gap: 10px; }
+.qualityGuidance header > .uiIcon { color: var(--accent-amethyst-300); }
+.qualityGuidance h3 { flex: 1; margin: 0; font-size: 18px; line-height: 1.6; }
+.qualityGuidance p { color: var(--text-secondary); font-size: 14px; line-height: 1.9; margin: 16px 0; }
+.qualityGuidanceOptions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.qualityGuidanceOptions button { border: 1px solid var(--stroke-soft); border-radius: 14px; background: var(--surface-2); color: var(--text-primary); display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 8px; text-align: start; padding: 16px; }
+.qualityGuidanceOptions button:first-child { border-color: var(--stroke-strong); background: color-mix(in srgb, var(--accent-amethyst-500) 14%, var(--surface-2)); }
+.qualityGuidanceOptions small { grid-column: 1 / -1; color: var(--text-secondary); line-height: 1.6; }
+.qualityGuidance footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.qualityEstimateNote { display: block; color: var(--text-secondary); font-size: 11px; line-height: 1.8; margin-top: 18px; }
+.privacyCompactGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 290px)); gap: 14px; align-items: start; margin: 16px 0; }
+.tgShell .privacyCompactGrid .privacySelectField { margin: 0; min-width: 0; padding: 12px; border-radius: 14px; }
+.tgShell .privacyCompactGrid .privacySelectField > div { width: 100%; min-width: 0; }
+.privacyCompactGrid .privacySelect { width: 100%; }
+.privacyCompactGrid .privacySelectTrigger { gap: 16px; padding: 9px 11px; min-height: 38px; }
+.privacyCompactGrid .privacySelectField[data-privacy-field="newLoginVerificationMode"] { grid-column: 1 / -1; width: min(100%, 430px); }
+.privacyCompactGrid .privacyTrustedHint { grid-column: 1 / -1; margin: 0; }
+.privacyCompactGrid .privacySelectMenu { min-width: 100%; width: max-content; max-width: min(360px, 80vw); right: auto; }
+.privacyCompactGrid .privacySelectOption { white-space: normal; text-align: start; }
+/* Solid navigation, with labels reserved for the selected destination. */
+.tgShell .tgAppRail .railSolidIcon { fill: currentColor; stroke: none; width: 22px; height: 22px; flex-shrink: 0; }
+.tgShell .tgRailPrimary button { color: var(--text-primary); }
+.tgShell .tgRailPrimary button[aria-current="page"] { color: var(--text-primary); background: linear-gradient(140deg, var(--accent-amethyst-500), var(--accent-blue-500)); }
+.tgShell .tgRailLabel { display: block; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(5px); transition: max-height 220ms ease, opacity 220ms ease, transform 220ms ease; }
+.tgShell .tgRailPrimary button { gap: 0; }
+.tgShell .tgRailPrimary button[aria-current="page"] { gap: 4px; }
+.tgShell .tgRailPrimary button[aria-current="page"] .tgRailLabel { max-height: 14px; opacity: 1; transform: translateY(0); }
+/* Medium retains brief feedback but removes continuous and expensive effects everywhere. */
+.tgShell[data-render-quality="medium"] *, .tgShell[data-render-quality="medium"] *::before, .tgShell[data-render-quality="medium"] *::after {
+  animation: none !important; backdrop-filter: none !important;
+  transition: opacity 120ms ease, background-color 120ms ease, border-color 120ms ease !important;
+}
+.tgShell[data-render-quality="medium"] .tgRailLabel { transform: none !important; }
+.tgShell[data-render-quality="medium"] :is(.settingsTiltBtn, .tiltButton, .actionModal, .peerProfileModal, .peerActionBtn, .forwardFriendRow, .ctxMenu, .msgReactionPicker):hover { transform: none !important; }
+.tgShell[data-render-quality="medium"] :is(.imgBox, .mediaDownloadBackdrop, .workspaceEmpty > svg) { filter: none !important; }
+.tgShell[data-render-quality="medium"] .workspacePanel [data-cursor-surface]::before { display: none !important; }
+.tgShell[data-render-quality="medium"] { --panel-depth: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 5%, transparent); --glow-soft: 0 0 transparent; --glow-medium: 0 0 transparent; }
+.tgShell[data-render-quality="medium"] .tgMain::after { opacity: .5; }
+.tgShell.tgShell[data-render-quality="low"] *, .tgShell.tgShell[data-render-quality="low"] *::before, .tgShell.tgShell[data-render-quality="low"] *::after { box-shadow: none !important; }
+.tgShell[data-render-quality="low"] :is(.workspacePanel, .tgSidebar, .tgAppRail, .tgHeader, .tgSideTop) { background: var(--surface-1) !important; }
+.tgShell[data-render-quality="low"] .tgMain::before { opacity: .12; }
+.tgShell[data-render-quality="low"][data-wallpaper="original"] .tgMain::before { opacity: .7; }
+.tgShell[data-render-quality="low"] .tgRailPrimary button[aria-current="page"] { background: var(--accent-amethyst-500) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .tgShell *, .tgShell *::before, .tgShell *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 600px) {
+  .privacyCompactGrid { grid-template-columns: 1fr; }
+  .privacyCompactGrid .privacySelectField[data-privacy-field="newLoginVerificationMode"] { width: 100%; }
+  .wallpaperGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qualityGuidance { padding: 18px; border-radius: 18px; }
+  .qualityGuidance h3 { font-size: 16px; }
+  .qualityGuidanceOptions button { padding: 12px; }
+  .tgShell .settingsQualityLabel { font-size: 11px; }
+  .qualityRecommendation { align-items: start; flex-wrap: wrap; }
+}
+
+.tgShell .privacyNavBtn .settingsPageArrow { width: auto; min-width: 16px; flex-shrink: 0; white-space: nowrap; }
+
+/* Delivery updates only the SVG path, never the bubble or its text. */
+.messageDeliveryStatus { display: inline-flex; width: 18px; height: 18px; flex: 0 0 18px; align-items: center; justify-content: center; }
+.messageDeliveryStatus[data-delivery-state="failed"] { color: var(--status-danger); cursor: pointer; }
+.avatarEditorBack,.avatarFullBack{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;background:rgba(3,6,16,.76);padding:20px}
+.avatarEditor{width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:22px;border-radius:26px;border:1px solid var(--stroke-soft);background:var(--surface-2,#151b2f);box-shadow:0 28px 90px #0009;color:var(--text-primary);outline:none}
+.avatarEditor header{display:flex;align-items:center;justify-content:space-between;gap:12px}.avatarEditor h3{font-size:18px;margin:0}.avatarEditor h4{margin:20px 0 12px;font-size:14px}
+.avatarEditorConfirm{background:var(--accent-amethyst-500,#7e56d9)!important;color:white!important}.avatarEditorConfirm:disabled{opacity:.35}
+.avatarEditorPreview{width:106px;height:106px;margin:20px auto 12px;padding:4px;border-radius:50%;background:linear-gradient(135deg,var(--accent-amethyst-500,#7e56d9),var(--accent-blue-400,#74a8f7));box-shadow:0 10px 35px #0005}.avatarEditorPreview img{width:100%;height:100%;border-radius:50%;object-fit:cover}.avatarEditorPreview svg{padding:20px;color:white}
+.avatarEditorHint{font-size:13px;color:var(--text-secondary);text-align:center;line-height:1.7}
+.avatarPresetGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 8px}.avatarPresetGrid button{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;background:transparent;color:inherit;border:1px solid transparent;border-radius:15px;padding:7px 3px;cursor:pointer}.avatarPresetGrid img{width:100%;max-width:72px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}.avatarPresetGrid span{font-size:11px;white-space:nowrap}.avatarPresetGrid button.selected{border-color:var(--accent-amethyst-500,#7e56d9);background:color-mix(in srgb,var(--accent-amethyst-500,#7e56d9) 15%,transparent)}.avatarPresetGrid b{position:absolute;top:4px;inset-inline-end:4px;background:var(--accent-amethyst-500,#7e56d9);color:white;width:21px;height:21px;display:grid;place-items:center;border-radius:50%;font-size:12px}
+.avatarEditorActions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.avatarEditorActions button{min-height:50px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;font-size:15px;font-weight:700}.avatarEditorActions .dangerBtn{background:#a92f4d;color:#fff;border:1px solid #ee6a8680}.avatarEditorActions .primaryBtn{background:linear-gradient(120deg,var(--accent-amethyst-500,#7e56d9),var(--accent-blue-500,#526fdc));color:#fff}.avatarEditorActions button:disabled{opacity:.4}.avatarEditorError{color:#ff99af;font-size:13px}
+.avatarPreviewTrigger{padding:0;border:0;background:none;display:inline-flex;cursor:zoom-in;border-radius:50%;flex-shrink:0}.avatarPreviewTrigger:disabled{cursor:default}.avatarFullBack{z-index:15000}.avatarFullBack>img{max-width:min(900px,90vw);max-height:85dvh;object-fit:contain;border-radius:16px}.avatarFullBack>button{position:absolute;top:20px;right:20px;font-size:28px}
+@media(max-width:480px){.avatarEditorBack{padding:12px}.avatarEditor{padding:16px;max-height:calc(100dvh - 24px)}.avatarPresetGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.avatarPresetGrid img{max-width:66px}.avatarEditor h3{font-size:15px}.avatarEditorPreview{width:84px;height:84px;margin-top:12px}.avatarEditorActions{position:sticky;bottom:0;padding-top:12px;background:inherit}}
+
+.tgShell .avatarCropBack{z-index:14000}
+.mobileProfileNav{display:none!important}
+.floatingSettingsBack{position:fixed;inset:0;z-index:11000;background:rgb(3 6 16 / 68%);display:grid;place-items:center;padding:20px}
+.floatingSettingsPanel{width:min(640px,100%);max-height:calc(100dvh - 40px);overflow:auto;border-radius:24px;border:1px solid var(--stroke-soft);background:var(--surface-2);box-shadow:var(--shadow-elevated);animation:settingsReveal 220ms cubic-bezier(.2,.8,.2,1)}
+.floatingSettingsPanel>header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;position:sticky;top:0;background:var(--surface-2);z-index:2}.floatingSettingsPanel h3{margin:0;font-size:18px}.floatingSettingsBody{padding:0 20px 20px}.floatingSettingsBody .settingsBlock{margin:0!important;width:100%!important;padding:16px!important}
+@keyframes settingsReveal{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.discoveryPanel{margin-top:16px;animation:settingsReveal 240ms ease-out;min-width:0}.discoveryInput{display:flex!important;align-items:center;gap:10px;padding:11px 14px;background:var(--surface-1);border:1px solid var(--stroke-soft);border-radius:16px}.discoveryInput>svg{width:20px;height:20px;fill:none;stroke:var(--text-muted);stroke-width:1.8;flex-shrink:0}.discoveryInput input{width:100%;min-width:0;border:0!important;background:none!important;padding:4px 0!important;outline:none;box-shadow:none!important;color:var(--text-primary)}.lockedSearchPrefix{direction:ltr;color:var(--accent-amethyst-300);font-weight:800;font-size:19px;user-select:none}.discoveryResults{display:grid;gap:16px;margin-top:16px}.discoveryResults h4{font-size:13px;color:var(--text-secondary);margin:8px 0}.discoveryResult{width:100%;display:flex;align-items:center;gap:12px;border:1px solid var(--stroke-soft);background:var(--surface-1);color:var(--text-primary);padding:12px;border-radius:16px;margin:7px 0;text-align:start;cursor:pointer}.discoveryResult>img,.discoveryAvatar{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0}.discoveryAvatar{display:grid;place-items:center;background:linear-gradient(140deg,var(--accent-amethyst-500),var(--accent-blue-500));font-size:22px;color:white}.discoveryResult>span:not(.discoveryAvatar){display:grid;min-width:0;gap:4px;flex:1}.discoveryResult strong{overflow-wrap:anywhere;unicode-bidi:plaintext}.discoveryResult small{color:var(--text-muted);font-size:12px;unicode-bidi:isolate;text-align:start}.discoveryResult>b{font-size:12px;color:var(--accent-amethyst-300);white-space:nowrap}.discoveryResult:hover{border-color:var(--stroke-strong)}
+.tgShell .privacyNavBtn{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:78px;border-radius:19px;padding:14px!important;text-align:start;margin-block:8px}.privacyNavBtn .settingsPageCopy{min-width:0}.privacyNavBtn .settingsPageCopy small{white-space:normal;overflow-wrap:anywhere}.privacyNavBtn .settingsPageArrow{width:auto!important;max-width:100px;min-width:22px;white-space:normal;overflow-wrap:anywhere;font-size:12px}.privacyNavBtn .settingsPageIcon{width:42px;height:42px;display:grid;place-items:center;flex-shrink:0}
+.tgShell .workspacePanel [data-cursor-surface]::after{display:none!important}.tgShell .workspacePanel [data-cursor-surface]:not([data-cursor-active="true"])::before{opacity:0!important;transition:none!important}.tgShell .workspacePanel [data-cursor-surface]:not([data-cursor-active="true"]){transform:none!important}
+.tgShell .scrollToBottomBtn{transition:transform 130ms ease,opacity 180ms ease;will-change:auto}.tgShell .scrollToBottomBtn:active{transform:scale(.88)!important}
+.tgShell .avatarEditorConfirm{background:linear-gradient(135deg,var(--accent-amethyst-500),var(--accent-blue-500))!important;box-shadow:inset 0 1px 0 #ffffff30,0 4px 15px color-mix(in srgb,var(--accent-amethyst-500) 24%,transparent);border:1px solid color-mix(in srgb,var(--text-primary) 22%,transparent)}
+.tgShell .primaryBtn{background:linear-gradient(125deg,var(--accent-amethyst-500),var(--accent-blue-500));border:1px solid color-mix(in srgb,var(--text-primary) 12%,transparent);border-radius:14px}
+.tgShell :is(.appSettingsSheet,.settingsBlock)>footer,.tgShell .privacyActions{border-top:0;position:relative}.tgShell .privacyActions::before{content:"";position:absolute;inset:0 10% auto;height:1px;background:linear-gradient(90deg,transparent,var(--accent-amethyst-300),var(--accent-blue-400),transparent);opacity:.5;box-shadow:0 0 8px color-mix(in srgb,var(--accent-blue-400) 30%,transparent);pointer-events:none}
+.tgShell .profileSummary :is(h4,p),.tgShell .msgText,.tgShell .resMeta strong,.tgShell .chatTitle{unicode-bidi:plaintext}.tgShell input:is([type="email"],[type="url"]),.tgShell .profileLinkValue{direction:ltr;unicode-bidi:isolate;text-align:start}.tgShell .profilePresence{flex-wrap:wrap}.tgShell .profilePresence button{white-space:nowrap;line-height:1.4}.tgShell .settingsAvatarWrap{position:relative;flex-shrink:0}.tgShell .settingsAvatarActions{position:absolute;inset:auto -8px -5px auto;display:block}.tgShell .settingsAvatarActions .settingsTiltBtn{width:34px;height:34px;min-height:34px;padding:7px;display:grid;place-items:center;font-size:0;border-radius:50%;background:var(--surface-3)}.settingsAvatarActions .uiIcon{width:18px;height:18px}
+@media(max-width:920px){
+ .tgShell{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 68px!important;height:100dvh!important;min-height:0!important;overflow:hidden!important}.tgShell>.tgMain{grid-column:1!important;grid-row:1!important;min-width:0;min-height:0;width:100%!important;overflow:hidden}.tgShell>.tgAppRail{position:fixed!important;inset:auto 0 0!important;width:100%!important;height:68px!important;z-index:120!important;display:flex!important;padding:5px!important;box-sizing:border-box}.tgShell .tgRailPrimary{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:2px}.tgShell .tgRailPrimary>button{width:100%!important;min-width:0!important;height:56px!important}.tgShell .tgRailPrimary>.mobileProfileNav{display:flex!important}.tgShell .tgRailBrand,.tgShell .tgRailFooter{display:none!important}.tgShell>.tgSidebar{display:none!important}.tgShell[data-workspace-page="chats"][data-chat-list-open="true"]>.tgSidebar{display:flex!important;position:fixed!important;inset:0 0 68px!important;width:100%!important;max-width:none!important;z-index:90!important;transform:none!important;min-height:0!important;overflow:hidden}.tgShell .tgSidebar .tgSideTop{display:block!important;flex:0 0 auto;height:auto!important;padding:12px!important}.tgShell .tgSidebar .tgSearch{display:flex!important;width:100%;height:44px!important;min-height:44px!important;margin:0!important}.tgShell .tgSidebar .tgSearch input{width:100%;min-width:0;font-size:13px;height:40px}.tgShell .tgSidebar .tgChatList{min-height:0;overflow:auto;flex:1}.tgShell .tgMessages{min-height:0}.tgShell .tgHeader{min-height:60px;padding:8px!important}.tgShell .tgMain.sectionMain{overflow:auto!important}.floatingSettingsBack{padding:12px}.floatingSettingsPanel{max-height:calc(100dvh - 24px)}
+}
+@media(max-width:480px){.tgShell .privacyNavBtn{grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:11px!important}.privacyNavBtn .settingsPageIcon{width:36px;height:36px}.privacyNavBtn .settingsPageArrow{max-width:70px;font-size:11px}.floatingSettingsBody{padding:0 12px 12px}.tgShell .settingsProfile{align-items:center!important;gap:16px!important}.tgShell .profileSummary{min-width:0;flex:1}.tgShell .profilePresence{gap:5px}.tgShell .profilePresence button{padding:6px 8px;font-size:11px}}
+.tgShell[data-render-quality="medium"] :is(.floatingSettingsPanel,.discoveryPanel){animation-duration:140ms}.tgShell[data-render-quality="low"] :is(.floatingSettingsPanel,.discoveryPanel){animation:none}.tgShell[data-render-quality="low"] .privacyActions::before{box-shadow:none}
+@media(prefers-reduced-motion:reduce){.floatingSettingsPanel,.discoveryPanel{animation:none}.scrollToBottomBtn{transition:none}}
+.tgShell .privacySelectTrigger{transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease}.tgShell .privacySelectOption{transition:background-color 180ms ease,color 180ms ease,box-shadow 180ms ease;border-radius:12px}.tgShell .privacySelectOption.selected{background:color-mix(in srgb,var(--accent-amethyst-500) 20%,var(--surface-2));box-shadow:inset 3px 0 0 var(--accent-amethyst-300)}
+.tgShell .imageViewerBack{background:rgb(0 0 0 / 82%);padding:0!important}.tgShell .imageViewerPanel{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important}.tgShell .imageViewerFrame{width:100%;height:100%;max-height:100dvh!important;background:none!important;border-radius:0!important}.tgShell .imageViewerFrame img{object-fit:contain;max-width:100%;max-height:100dvh}.tgShell .mediaViewerVideo{width:100%;height:calc(100dvh - 86px);object-fit:contain}.mediaViewerDetails{position:absolute;inset:auto 0 0;z-index:5;padding:28px 20px 16px;display:grid;gap:5px;text-align:start;background:linear-gradient(transparent,#000b);color:white;pointer-events:none}.mediaViewerDetails strong{font-size:13px;font-weight:600}.mediaViewerDetails span{font-size:12px;color:#ddd}.mediaViewerDetails bdi{unicode-bidi:isolate}.mediaExpandButton{position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;display:grid;place-items:center;background:#0008;color:white;border:1px solid #ffffff30;border-radius:12px}.videoBox{position:relative}.mediaExpandButton svg{width:18px;height:18px}
+.tgShell .floatingSettingsPanel>header{display:grid!important;grid-template-columns:minmax(0,1fr) 38px;gap:14px;width:100%;box-sizing:border-box}.tgShell .floatingSettingsPanel>header h3{width:auto!important;max-width:none!important;min-width:0!important;white-space:normal!important;line-height:1.6}.tgShell .floatingSettingsPanel>header>.iconCircle{width:38px!important;min-width:38px!important;max-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;display:grid!important;place-items:center;font-size:24px;background:var(--surface-3);border-radius:12px}.tgShell .privacyTrustedAddRow input,.tgShell input[placeholder^="@"]{direction:ltr;unicode-bidi:isolate;text-align:left}
+@media(max-width:920px){.tgShell[data-workspace-page="chats"][data-chat-list-open="true"]>.tgSidebar{flex-direction:column!important;align-items:stretch!important}.tgShell .tgSidebar .tgSideTop{width:100%!important;box-sizing:border-box}.tgShell .tgSidebar .tgSearch{box-sizing:border-box;width:100%!important}.tgShell .tgSidebar .tgChatList{width:100%!important;display:block!important;box-sizing:border-box}.tgShell .tgSidebar .tgChatRow{width:100%!important;box-sizing:border-box;display:grid!important;grid-template-columns:48px minmax(0,1fr)!important}.tgShell .tgSidebar .chatMeta{min-width:0!important;width:100%!important}.tgShell .tgSidebar .chatTop{width:100%!important}.tgShell .tgSidebar .chatTop strong{max-width:none!important}}
+.discoveryResults>section{animation:settingsReveal 220ms ease-out}.tgShell[data-render-quality="medium"] .discoveryResults>section{animation-duration:120ms}.tgShell[data-render-quality="low"] .discoveryResults>section{animation:none}@media(prefers-reduced-motion:reduce){.discoveryResults>section{animation:none}}
+
+/* Fit and full modes share a centered, borderless media stage. */
+.tgShell .imageViewerPanel{position:absolute;inset:0;display:grid;place-items:center;gap:0}
+.tgShell .imageViewerFrame{display:grid;place-items:center;border:0!important;box-shadow:none!important;transform:none!important}
+.tgShell[data-render-quality="low"] .imageViewerBack{backdrop-filter:none}
+@media(prefers-reduced-motion:reduce){.tgShell .imageViewerFrame img{transition:none}}
+
+/* Cursor light belongs to the continuous card, never an inner field/chip. */
+.tgShell .workspacePanel [data-cursor-surface]{position:relative!important;border-radius:20px;scrollbar-gutter:auto}
+.tgShell .workspacePanel [data-cursor-surface]::before{inset:0!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;border-radius:inherit!important;clip-path:inset(0 round var(--cursor-radius,14px));background:radial-gradient(ellipse 220px 160px at var(--cursor-x,50%) var(--cursor-y,50%),color-mix(in srgb,var(--cursor-color,var(--accent-amethyst-300)) 22%,transparent),transparent 80%)!important}
+.tgShell .profileEditor :is(.settingsMeta,.settingsPrivacyCard),.tgShell .floatingSettingsBody :is(.settingsBlock,.settingsMeta){background:transparent!important;box-shadow:none!important;border-color:transparent!important;border-radius:18px}
+.tgShell .profileEditor :is(.settingsMeta,.settingsPrivacyCard)::before,.tgShell .profilePresence button::before,.tgShell .profilePresence button::after{display:none!important}
+.tgShell .floatingSettingsPanel>header{padding:18px 20px!important;min-height:80px;align-items:center;gap:14px;border-bottom:1px solid var(--stroke-soft)}
+.tgShell .floatingSettingsPanel>header>.iconCircle{line-height:1!important;align-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;padding-bottom:3px!important}
+.tgShell .tgRailPrimary>.mobileProfileNav{align-items:center!important;justify-content:center!important;flex-direction:column;gap:0!important;padding:0!important}
+.tgShell .tgRailPrimary>.mobileProfileNav .uiIcon{margin:0!important;flex:none!important;display:block}
+.tgShell .myAccountSheet{width:100%!important;max-width:100%;min-width:0;box-sizing:border-box;overflow:visible}
+.tgShell .myAccountSheet>header{width:100%;max-width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tgShell .myAccountSheet>header h3{min-width:0;flex:1;margin:0}.tgShell .myAccountSheet .modalLanguageControl{flex:0 0 auto;margin:0}
+.tgShell button:is(.successAction,.friendPeerAction.accept){background:linear-gradient(135deg,#16744c,#1d925b)!important;color:#eefff6!important;border:1px solid #62e69c66!important;transition:transform 140ms ease,filter 140ms ease!important}
+.tgShell button:is(.successAction,.friendPeerAction.accept):hover{background:linear-gradient(135deg,#198252,#23a467)!important;transform:scale(.97)!important;filter:brightness(1.08)}
+.tgShell button:is(.successAction,.friendPeerAction.accept):active{transform:scale(.93)!important}
+.tgShell .msgBubble .sender{color:#fff!important;font-weight:700;text-shadow:0 1px 3px #0005}
+.tgShell{--seen-color:#80deff}.tgShell:is([data-color-theme="amethyst"],[data-color-theme="ocean"],[data-color-theme="cyan"],[data-color-theme="aurora"]){--seen-color:#8dffc4}
+.messageDeliveryStatus[data-delivery-state="seen"]{color:var(--seen-color)!important;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--seen-color) 70%,transparent))}.messageDeliveryStatus[data-delivery-state="seen"] svg{stroke-width:2.5}
+.tgShell[data-render-quality="low"] .messageDeliveryStatus{filter:none!important}
+.discoveryMore{display:block;margin:12px auto 0;padding:9px 18px;border-radius:12px;border:1px solid var(--stroke-soft);background:var(--surface-3);color:var(--text-primary);font:inherit;font-size:12px;cursor:pointer}
+.mobileMessageMore{display:none}.tgShell .mobileMessageMenu{z-index:15000;max-height:calc(100dvh - 100px);overflow:auto;transform:none!important}
+@media(max-width:920px){.mobileMessageMore{display:inline-grid;place-items:center;width:28px;height:25px;flex:0 0 28px;background:transparent;border:0;padding:3px;color:inherit;border-radius:8px}.mobileMessageMore svg{width:19px;height:19px;stroke-width:3}.tgShell .msgMeta{align-items:center}.tgShell .myAccountSheet>header .modalLanguageControl{order:4;flex-basis:100%;justify-content:center}.tgShell .myAccountSheet>header>.iconCircle{flex-shrink:0}.tgShell .mobileMessageMenu button{min-height:38px}.tgShell .myAccountSheet>header{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.tgShell button:is(.successAction,.friendPeerAction.accept){transition:none!important}}
+
+.tgShell .msgBubble.albumMediaBubble{width:min(420px,calc(100vw - 80px))!important;max-width:min(420px,calc(100vw - 80px))!important;padding:7px}
+.mediaAlbumGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;border-radius:15px;overflow:hidden;width:100%}.mediaAlbumCell{position:relative;border:0!important;padding:0!important;min-width:0;aspect-ratio:1.1;background:var(--surface-3);overflow:hidden;border-radius:0!important;cursor:zoom-in}.mediaAlbumCell :is(img,video){width:100%;height:100%;object-fit:cover;display:block}.mediaAlbumCount1{grid-template-columns:1fr}.mediaAlbumCount3>.mediaAlbumCell:first-child{grid-row:span 2;aspect-ratio:auto}.mediaAlbumCount5>.mediaAlbumCell:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:2.2}.albumVideoBadge,.albumTransfer{position:absolute;inset:8px auto auto 8px;padding:5px 8px;border-radius:10px;background:#0009;color:white;font-size:12px}.albumTransfer{inset:auto 8px 8px auto}.albumTransfer.failed{background:#a52640}
+
+.tgShell:is([data-render-quality="high"],[data-render-quality="ultra"]) .workspacePanel :is(.settingsProfile,.profileEditor>.settingsBlock,.floatingSettingsBody>.settingsBlock)[data-cursor-active="true"]{transform:none!important}
+
+/* Shared warning controls: colored depth, with no white reflection layer. */
+.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout) {
+  --cursor-color: #ff536d;
+  --panel-depth: inset 0 -3px 0 #4d1025,0 4px 8px #0006;
+  --glow-soft: 0 0 12px #ff345b33;
+  --glow-medium: 0 0 20px #ff345b66;
+  background: linear-gradient(180deg,#b63b51,#792238)!important;
+  border-color: #d85a70!important;
+  box-shadow: inset 0 -3px 0 #4d1025,0 4px 8px #0006!important;
+  color: #ffe7ec!important;
+}
+.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout):is(:hover,:focus-visible) {
+  background: linear-gradient(180deg,#ae364d,#742036)!important;
+  box-shadow: inset 0 -3px 0 #66172e,0 5px 9px #0006,0 0 20px #ff345b66!important;
+  border-color:#ff728a!important;
+  transform:translateY(1px) scale(.98)!important;
+}
+.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout):active:not(:disabled) {
+  transform:translateY(2px) scale(.98)!important;
+  box-shadow:inset 0 -1px 0 #66172e,0 1px 4px #0006,0 0 14px #ff345b55!important;
+}
+.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout)::before,
+.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout)::after {display:none!important}
+.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout):is(:hover,:focus-visible) :is(.settingsPageIcon,.ctxMenuIcon) {
+  color:#fff1f4!important;
+  border-color:#ffb2c066!important;
+  background:linear-gradient(145deg,#f16b83,#c83e5c)!important;
+  box-shadow:inset 0 -2px 0 #a52b4655,0 2px 5px #68112833!important;
+}
+.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout) svg {background:transparent!important;box-shadow:none!important}
+.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout):is(:hover,:focus-visible) svg {color:#fff1f4!important}
+.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout) :is(.settingsPageIcon,.ctxMenuIcon) {
+  border-radius:14px!important;
+  transition:background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease;
+}
+
+/* Action buttons keep their fill instead of inheriting a dark hover panel. */
+.tgShell :is(.primaryBtn,.secondaryBtn,.ghostBtn,.privacyRowAction,.uploadComposeSendBtn,.chatBlockAction,.groupManageMembersBtn,.peerActionBtn,.workspaceAction,.friendRequestActions button,.settingsLinkActions button):not(.danger):not(.dangerBtn) {
+  --panel-depth:inset 0 -2px 0 #0003,0 3px 8px #0003;
+  transition:transform 140ms ease,filter 140ms ease,border-color 140ms ease,box-shadow 140ms ease;
+}
+.tgShell :is(.primaryBtn,.secondaryBtn,.ghostBtn,.privacyRowAction,.uploadComposeSendBtn,.chatBlockAction,.groupManageMembersBtn,.peerActionBtn,.workspaceAction,.friendRequestActions button,.settingsLinkActions button):not(.danger):not(.dangerBtn):hover:not(:disabled) {
+  transform:translateY(1px) scale(.985)!important;filter:brightness(.97);
+}
+.tgShell :is(.primaryBtn,.secondaryBtn,.ghostBtn,.privacyRowAction,.uploadComposeSendBtn,.chatBlockAction,.groupManageMembersBtn,.peerActionBtn,.workspaceAction,.friendRequestActions button,.settingsLinkActions button):not(.danger):not(.dangerBtn):active:not(:disabled) {
+  transform:translateY(2px) scale(.96)!important;filter:brightness(.94);
+}
+
+/* A single pill geometry for every binary control, independent of text direction. */
+.tgShell :is(.settingsToggleBtn,.channelToggleRow em,.binarySwitchTrack) {
+  box-sizing:border-box!important;position:relative;display:inline-block!important;
+  width:48px!important;min-width:48px!important;max-width:48px!important;height:28px!important;min-height:28px!important;
+  flex:0 0 48px!important;border-radius:999px!important;padding:0!important;overflow:hidden!important;
+  border:1px solid var(--stroke-strong)!important;background:var(--surface-3)!important;
+  box-shadow:inset 0 2px 4px #0004!important;vertical-align:middle;
+  direction:ltr!important;transform:none!important;appearance:none;cursor:pointer;
+  transition:background-color 160ms ease,border-color 160ms ease;
+}
+.tgShell :is(.settingsToggleBtn>span,.channelToggleRow em i),
+.tgShell .binarySwitchTrack::before {
+  content:"";display:block!important;position:absolute!important;inset:3px auto auto 3px!important;
+  width:20px!important;height:20px!important;margin:0!important;border-radius:50%!important;
+  background:#fff!important;box-shadow:0 1px 3px #0005;transform:translateX(0)!important;
+  transition:transform 160ms ease;
+}
+.tgShell :is(.settingsToggleBtn.active,.channelToggleRow.active em,[aria-checked="true"]>.binarySwitchTrack) {
+  background:var(--accent-amethyst-500)!important;border-color:var(--accent-amethyst-300)!important;
+}
+.tgShell :is(.settingsToggleBtn.active>span,.channelToggleRow.active em i),
+.tgShell [aria-checked="true"]>.binarySwitchTrack::before {transform:translateX(20px)!important}
+.tgShell .settingsToggleBtn::before,.tgShell .settingsToggleBtn::after {display:none!important}
+.tgShell[data-color-theme="black_glass"] :is(.settingsToggleBtn.active,.channelToggleRow.active em,[aria-checked="true"]>.binarySwitchTrack){background:#fff!important;border-color:#fff!important}
+.tgShell[data-color-theme="black_glass"] :is(.settingsToggleBtn.active>span,.channelToggleRow.active em i,[aria-checked="true"]>.binarySwitchTrack::before){background:#171b23!important}
+.tgShell[data-color-theme="black_glass"] [aria-checked="true"]>.binarySwitchTrack::after{color:#11151d!important}
+.tgShell {--switch-on:"On";--switch-off:"Off"}
+.tgShell[data-site-language="fa"] {--switch-on:"روشن";--switch-off:"خاموش"}
+.tgShell span.binarySwitchTrack {width:96px!important;min-width:96px!important;max-width:96px!important;flex-basis:96px!important}
+.tgShell [aria-checked="true"]>span.binarySwitchTrack::before {transform:translateX(68px)!important}
+.tgShell .binarySwitchTrack::after {
+  content:var(--switch-off);display:block!important;position:absolute;top:0;bottom:0;left:26px;width:42px;
+  color:var(--text-secondary);font-family:inherit;font-style:normal;font-size:10px;font-weight:700;line-height:26px;
+  text-align:center;white-space:nowrap;pointer-events:none;transform:none!important;background:none!important;box-shadow:none!important;
+}
+.tgShell [aria-checked="true"]>.binarySwitchTrack::after {
+  content:var(--switch-on);color:#fff;
+}
+.tgShell :is(.settingsToggleBtn,input[type="checkbox"]):focus-visible {outline:2px solid var(--accent-amethyst-300);outline-offset:3px}
+.tgShell :is(.settingsToggleBtn,input[type="checkbox"]):disabled {opacity:.45;cursor:default}
+.tgShell .settingsPrivacyHead {display:flex;flex-wrap:wrap;min-width:0;gap:12px}
+.tgShell .settingsPrivacyHead>div {flex:1 1 130px;min-width:0}
+
+/* Decorative planes fill their actual owner, rather than a clipped inner rectangle. */
+.tgShell .workspacePanel [data-cursor-surface]::before {z-index:2;pointer-events:none;box-sizing:border-box!important;translate:none!important;transform:none!important}
+.tgShell .actionModal {isolation:isolate;transform:none!important}
+.tgShell .actionModal::before {inset:0!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;border-radius:inherit;z-index:2;pointer-events:none;background:radial-gradient(ellipse 220px 160px at var(--surface-x,50%) var(--surface-y,50%),color-mix(in srgb,var(--accent-amethyst-300) 20%,transparent),transparent 80%)!important}
+.tgShell :is(.groupModal,.uploadComposeModal,.avatarCropModal)>footer {position:relative!important;bottom:auto!important;margin:12px 0 0!important;background:transparent!important;box-shadow:none!important}
+.tgShell .actionModal :is(.blockConfirmHero,.blockConfirmDetail,.deleteChoiceRow) {background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+
+/* Use the same fading divider for action footers, section headers and settings links. */
+.tgShell :is(.groupModal,.uploadComposeModal,.avatarCropModal,.appSettingsSheet,.settingsBlock,.qualityGuidance,.floatingSettingsPanel)>:is(header,footer),
+.tgShell :is(.privacySaveRow,.privacyActions,.settingsLinkBox,.qualityRecommendation) {
+  border-block-color:transparent!important;
+  background-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent-amethyst-300) 65%,transparent),color-mix(in srgb,var(--accent-blue-400) 65%,transparent),transparent)!important;
+  background-size:100% 1px!important;background-repeat:no-repeat!important;background-position:center top!important;
+}
+.tgShell :is(.groupModal,.uploadComposeModal,.avatarCropModal,.appSettingsSheet,.floatingSettingsPanel)>header {background-position:center bottom!important}
+.tgShell .privacyActions::before {display:none!important}
+.tgShell hr {border:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent-amethyst-300),var(--accent-blue-400),transparent);opacity:.5}
+.tgShell :is(.settingsSaveRow,.peerProfileMeta,.peerSharedList>div,.groupMemberRow,.hamProfile) {
+  border-block-color:transparent!important;
+  background-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent-amethyst-300) 55%,transparent),color-mix(in srgb,var(--accent-blue-400) 55%,transparent),transparent)!important;
+  background-size:100% 1px!important;background-repeat:no-repeat!important;background-position:center bottom!important;
+}
+.tgShell .settingsSaveRow {background-color:transparent!important;background-position:center top!important}
+.tgShell .peerProfileMeta {background-image:linear-gradient(90deg,transparent,var(--stroke-strong),transparent),linear-gradient(90deg,transparent,var(--stroke-strong),transparent)!important;background-position:center top,center bottom!important}
+.tgShell .groupMemberRow:last-child {background-image:none!important}
+.tgShell[data-render-quality="low"] :is(.workspacePanel [data-cursor-surface],.actionModal)::before {display:none!important}
+.tgShell[data-render-quality="medium"] .actionModal::before {display:none!important}
+@media(prefers-reduced-motion:reduce){.tgShell .actionModal::before{display:none!important}}
+.tgShell .actionModal .tiltButton::before {display:none!important}
+.tgShell[data-render-quality="low"] button:is(.danger,.dangerBtn,.settingsMobileLogout),
+.tgShell[data-render-quality="low"] button:is(.danger,.dangerBtn,.settingsMobileLogout):is(:hover,:focus-visible,:active),
+.tgShell[data-render-quality="low"] button:is(.danger,.dangerBtn,.settingsMobileLogout) :is(.settingsPageIcon,.ctxMenuIcon) {box-shadow:none!important}
+.tgShell[data-render-quality="medium"] button:is(.danger,.dangerBtn,.settingsMobileLogout):is(:hover,:focus-visible) {box-shadow:inset 0 -2px 0 #66172e,0 2px 5px #0005!important;transform:translateY(1px) scale(.98)!important}
+.tgShell[data-render-quality="medium"] button:is(.danger,.dangerBtn,.settingsMobileLogout) :is(.settingsPageIcon,.ctxMenuIcon) {box-shadow:none!important}
+.tgShell[data-render-quality="medium"] :is(.settingsToggleBtn>span,.channelToggleRow em i,.binarySwitchTrack::before) {transition:transform 120ms ease!important}
+.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout):focus-visible {outline:2px solid #ff617f!important;outline-offset:3px!important}
+
+.discoveryResult{animation:settingsReveal 180ms ease-out}.tgShell[data-render-quality="low"] .discoveryResult{animation:none}
+@media(prefers-reduced-motion:reduce){.discoveryResult{animation:none}}
+.albumOpen{display:block;width:100%;height:100%;padding:0!important;border:0!important;background:transparent!important;cursor:zoom-in}.albumCellMore{position:absolute;top:6px;right:6px;width:28px;height:28px;display:grid;place-items:center;padding:0!important;border:1px solid #ffffff35!important;border-radius:9px!important;background:#0008!important;color:white!important;font-size:20px;line-height:1;cursor:pointer}
+/* Profile surfaces keep their actions and a single continuous glow inside the card. */
+.tgShell .peerProfileBack {padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));overflow:hidden}
+.tgShell .peerProfileModal {width:min(460px,100%);max-height:none;min-width:0;gap:12px;padding:20px;overflow:hidden!important;isolation:isolate;scrollbar-gutter:auto;transform:none!important}
+.tgShell .peerProfileModal:hover {transform:none!important}
+.tgShell .peerProfileModal::before {inset:0!important;width:auto!important;height:auto!important;border-radius:inherit;z-index:2;background:radial-gradient(ellipse 220px 160px at calc(var(--pmx,.5) * 100%) calc(var(--pmy,.5) * 100%),color-mix(in srgb,var(--accent-amethyst-300) 18%,transparent),transparent 80%);pointer-events:none}
+.tgShell .peerProfileModal> * {position:relative;z-index:1;min-width:0}
+.tgShell .peerProfileHead {padding:0;overflow:visible!important}
+.tgShell .peerProfileHead>div {min-width:0}
+.tgShell .peerProfileHead strong {overflow-wrap:anywhere;unicode-bidi:plaintext;font-size:1.15rem}
+.tgShell .peerProfileActions {display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;overflow:visible!important}
+.tgShell .peerProfileActions button {flex:1 1 120px;min-width:0;height:auto;min-height:42px;padding:10px 12px;white-space:normal;overflow-wrap:anywhere;transform:none!important}
+.tgShell .peerProfileActions button:active:not(:disabled) {transform:scale(.975)!important}
+.tgShell .peerProfileMeta {padding:12px 0;gap:10px;overflow:visible!important}
+.tgShell .peerProfileMeta>div {grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:start}
+.tgShell .peerProfileMeta span {overflow-wrap:anywhere;unicode-bidi:plaintext;font-size:.88rem;line-height:1.45}
+.tgShell .peerSharedList {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0;overflow:visible!important}
+.tgShell .peerSharedList h4 {grid-column:1/-1;font-size:.85rem}
+.tgShell .peerSharedList>div {display:flex;flex-direction:column-reverse;gap:5px;padding:6px 0;border:0!important;background:none!important;font-size:.72rem;min-width:0;overflow-wrap:anywhere}
+.tgShell .peerSharedList strong {font-size:1rem}
+.avatarFullCircle {--avatar-status:#a8afc1;width:min(420px,76vw,72dvh);aspect-ratio:1;padding:5px;border:3px solid var(--avatar-status);border-radius:50%;box-shadow:0 12px 48px #0006;overflow:hidden;background:#151722}
+.avatarFullCircle[data-status="online"] {--avatar-status:#59dba3}
+.avatarFullCircle[data-status="busy"] {--avatar-status:#f27688}
+.avatarFullCircle[data-status="away"] {--avatar-status:#f0cb70}
+.avatarFullCircle img {display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+@media(max-width:520px),(max-height:600px) {
+ .tgShell .peerProfileModal {gap:10px;padding:16px}
+ .tgShell .peerProfileHead .av {width:52px;height:52px;flex:0 0 52px}
+ .tgShell .peerProfileMeta {gap:7px;padding:10px 0}
+ .tgShell .peerProfileMeta>div {grid-template-columns:64px minmax(0,1fr);gap:8px}
+}
+@media(max-height:460px) {
+ .tgShell .peerProfileModal {width:min(640px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;padding:12px}
+ .tgShell .peerProfileModal>header {grid-column:1/-1}
+ .tgShell .peerProfileHead {grid-column:1;grid-row:2}
+ .tgShell .peerProfileActions {grid-column:1;grid-row:3}
+ .tgShell .peerProfileMeta {grid-column:2;grid-row:2/4;border:0;background:none!important;padding:0}
+ .tgShell .peerSharedList {grid-column:1/-1}
+}
+
+/* Image failures and decoding share the same stable, lightweight silhouette. */
+.avatarImageFrame { position:relative; display:block; width:100%; height:100%; overflow:hidden; border-radius:inherit; flex-shrink:0; }
+.avatarImageFrame > img { display:block; width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+.avatarImageFrame > .avatarImageActual { position:absolute; inset:0; }
+.discoveryResult > .avatarImageFrame { width:40px; height:40px; border-radius:50%; }
+.tgShell .messageDeliveryStatus svg { color:inherit!important; }
+.tgShell .messageDeliveryStatus:is([data-delivery-state="sent"],[data-delivery-state="delivered"]) { color:#b7bfcc; filter:none; }
+
+.avatarImageFrame > .avatarImagePlaceholder {display:block;position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;max-height:none;border-radius:inherit;background:linear-gradient(135deg,var(--avatar-placeholder-light),var(--avatar-placeholder-end));}
+.tgShell {--avatar-placeholder-light:color-mix(in srgb,var(--accent-amethyst-500) 28%,white);--avatar-placeholder-end:color-mix(in srgb,var(--accent-blue-400) 55%,white);--avatar-placeholder-ink:color-mix(in srgb,var(--accent-amethyst-500) 35%,#10162a);}
+.tgShell[data-color-theme="black_glass"] {--avatar-placeholder-light:#fff;--avatar-placeholder-end:#e8eaf0;--avatar-placeholder-ink:#777f8e;}
+.avatarImageFrame.settingsAvatar {width:92px;height:92px;}
+@media(max-width:700px){.avatarImageFrame.settingsAvatar{width:82px;height:82px;}}
+
+/* The emoji library takes the existing sidebar, leaving messages unobscured. */
+.chatSidebarContents {display:contents}
+.desktopEmojiSlot {height:100%;min-height:0;width:100%;display:flex}
+.tgSidebar.showEmojiLibrary .chatSidebarContents {display:none}
+.tgShell .emojiLibrary {display:flex;flex-direction:column;min-height:0;min-width:0;width:100%;height:100%;overflow:hidden;background:var(--surface-1);border-radius:inherit;color:var(--text-primary);text-align:start}
+.emojiLibrary>header {display:flex;justify-content:space-between;align-items:center;padding:12px;flex-shrink:0}
+.emojiLibrary>nav {display:flex;gap:3px;padding:6px 8px;overflow-x:auto;flex-shrink:0;border-bottom:1px solid color-mix(in srgb,var(--accent-blue-400) 20%,transparent);scrollbar-width:thin}
+.emojiLibrary>nav button {display:grid;place-items:center;min-width:33px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--text-muted);cursor:pointer}
+.emojiLibrary>nav button:hover,.emojiLibraryGrid button:hover {background:color-mix(in srgb,var(--accent-amethyst-500) 20%,transparent);color:var(--text-primary)}
+.emojiLibrary>nav .emojiRecentTab {font-size:11px;min-width:max-content;padding:0 8px}
+.emojiLibrary>nav svg {width:21px;height:21px}
+.emojiLibraryScroll {flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 9px 16px;scrollbar-width:thin}
+.emojiLibraryScroll section {scroll-margin-top:8px;}
+.emojiLibraryScroll h4 {font-size:12px;padding:15px 4px 8px;margin:0;color:var(--text-muted)}
+.emojiLibraryScroll p {font-size:12px;color:var(--text-muted);padding:8px}
+.emojiLibraryGrid {display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:3px;direction:ltr}
+.emojiLibraryGrid button {font-family:"Noto Color Emoji","Segoe UI Emoji",sans-serif;font-size:25px;line-height:1;min-width:0;height:38px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;cursor:pointer}
+.mobileEmojiSlot {height:min(300px,38dvh);min-height:0;overflow:hidden;border-radius:16px}
+.upgradedUpload {max-height:calc(100dvh - 32px);overflow-y:auto;position:relative;width:min(500px,100%);box-sizing:border-box}
+.uploadPreviewGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:32dvh;overflow-y:auto;border-radius:16px;background:var(--surface-0)}
+.uploadPreviewGrid.single {grid-template-columns:minmax(0,1fr)}
+.uploadPreviewItem {min-width:0;min-height:90px;display:grid;place-items:center;overflow:hidden}
+.uploadPreviewItem img,.uploadPreviewItem video {max-width:100%;width:100%;height:160px;object-fit:contain;display:block}
+.uploadPreviewGrid.single img,.uploadPreviewGrid.single video {height:min(260px,32dvh)}
+.uploadDocumentPreview {padding:16px;min-width:0;display:grid;gap:7px;text-align:center;overflow-wrap:anywhere}
+.uploadQualityOptions {display:grid;gap:10px;padding:16px 0 10px;font-size:13px}
+.uploadQualityOptions label {display:flex;align-items:center;gap:9px;cursor:pointer}
+.uploadQualityOptions input {appearance:auto!important;width:18px!important;height:18px!important;min-width:18px;accent-color:var(--accent-amethyst-500);margin:0;flex-shrink:0}
+.uploadQualityOptions small {color:var(--text-muted);direction:ltr;text-align:start}
+.uploadCaptionEmoji {margin:6px 0;font-size:23px}
+.tgShell .emojiLibrary.compact {height:min(260px,30dvh);border-radius:14px;border:1px solid var(--tg-border)}
+@media(max-width:920px){.tgSidebar.showEmojiLibrary .chatSidebarContents{display:contents}.desktopEmojiSlot{display:none}}
+@media(min-width:921px){.tgShell .tgSidebar.showEmojiLibrary {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}}.desktopEmojiSlot {min-width:0;max-width:100%;overflow:hidden}.emojiLibrary>nav button {flex-shrink:0}.emojiLibrary,.emojiLibrary>nav,.emojiLibraryScroll {box-sizing:border-box}
+
+.tgShell .upgradedUpload>footer {position:sticky;bottom:0;z-index:3;display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-end;gap:10px;padding:12px 0 0;background:var(--surface-1);}.tgShell .upgradedUpload>footer button {width:auto!important;min-width:82px;flex:0 0 auto;}@media(max-width:480px){.uploadPreviewGrid.single img,.uploadPreviewGrid.single video{height:min(180px,26dvh)}.upgradedUpload .uploadComposeField textarea{min-height:64px!important}.uploadQualityOptions{font-size:12px;gap:8px;padding:10px 0}.upgradedUpload>header{margin-bottom:8px}}
+
+.emojiLibraryGrid button img{display:block;width:28px;height:28px;object-fit:contain;pointer-events:none}.emojiAccessibleGlyph{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tgShell .tgMain {grid-template-columns:minmax(0,1fr)}.tgComposerWrap,.mobileEmojiSlot {min-width:0;max-width:100%;box-sizing:border-box}.mobileEmojiSlot {width:100%}
+
+.emojiLibrary>nav button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent-amethyst-500) 24%,transparent);color:var(--text-primary)}

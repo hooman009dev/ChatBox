@@ -1,0 +1,5 @@
+'use client';
+import {useEffect} from 'react';
+export function useConversationActivity(userId:string|undefined,chatId:string|undefined,enabled:boolean){
+ useEffect(()=>{if(!userId)return;let stopped=false;const send=(active:boolean)=>{void fetch('/api/chats/view',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({chatId:active?chatId:null}),keepalive:!active}).catch(()=>{});};const update=()=>{if(!stopped)send(Boolean(enabled&&chatId&&!document.hidden&&document.hasFocus()));};update();const timer=setInterval(update,5000);const hide=()=>send(false);document.addEventListener('visibilitychange',update);window.addEventListener('focus',update);window.addEventListener('blur',hide);window.addEventListener('pagehide',hide);return()=>{stopped=true;clearInterval(timer);document.removeEventListener('visibilitychange',update);window.removeEventListener('focus',update);window.removeEventListener('blur',hide);window.removeEventListener('pagehide',hide);send(false);};},[userId,chatId,enabled]);
+}

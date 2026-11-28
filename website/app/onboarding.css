@@ -1,0 +1,392 @@
+/* Welcome stages share the original fixed ambient layer. Only the artwork moves. */
+.brandIntro {animation:none}
+.introWordmark {animation:introWord calc(var(--intro-wordDuration) * var(--intro-scale)) calc(var(--intro-wordStart) * var(--intro-scale)) cubic-bezier(.2,.8,.2,1) forwards,introHide calc(var(--intro-exitDuration) * var(--intro-scale)) calc(var(--intro-exitStart) * var(--intro-scale)) ease-out forwards}
+.introLogo {transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.brandIntro:not([data-phase="intro"]) .introLogoStage {animation:none;transform:rotate(0)}
+.brandIntro:not([data-phase="intro"]) .introLogoHalo {animation:none;opacity:.6;transform:scale(1)}
+.brandIntro:not([data-phase="intro"]) .introLightPurple {animation:none;opacity:calc(var(--intro-light-peak) * .65);transform:translate(calc(-50% + 32vw),calc(-50% - 27vh)) scale(1.35)}
+.brandIntro:not([data-phase="intro"]) .introLightCyan {animation:none;opacity:calc(var(--intro-light-peak) * .65);transform:translate(calc(-50% - 32vw),calc(-50% + 17vh)) scale(1.35)}
+.brandIntro:not([data-phase="intro"]) :is(.introLightMeeting,.introLightPulse) {display:none}
+.brandIntro:not([data-phase="intro"]) .introLogo {transform:translateY(-100px) scale(.66)}
+.brandIntro:not([data-phase="intro"]) .introWordmark {animation:none;opacity:0;transform:translateY(0);transition:opacity .45s}
+.brandIntro:not([data-phase="intro"]) .introOriginal {animation:none;opacity:1}
+.brandIntro:not([data-phase="intro"]) :is(.introTrace,.introTraceTip,.introDot,.introGloss) {display:none}
+.brandIntro[data-phase="offer"] .introLogo {transform:translateY(-170px) scale(.45);opacity:.38}
+.brandIntro[data-phase="tour"] .introComposition {display:none}
+.onboardingGlass,.tourSpeech {border:1px solid #b4a6e64d;border-radius:25px;background:linear-gradient(135deg,#302a466e,#131421b5);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 22px 70px #0005,inset 0 1px 0 #ffffff12;color:#f5f0ff;padding:28px;animation:welcomeCardIn .5s ease-out both}
+.languageCard {position:absolute;top:calc(50% + 30px);width:min(620px,calc(100% - 36px));direction:ltr}
+.languageCard header {display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;gap:20px;font-size:clamp(12px,2vw,17px);font-weight:650;line-height:1.7}
+.languageCard header span:first-child {text-align:left}
+.languageCard header span:last-child {text-align:right}
+.languageCard header i {display:block;height:26px;background:linear-gradient(transparent,#b6a0d7,transparent)}
+.languageChoices {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.languageChoices button {display:flex;align-items:center;gap:16px;padding:20px;border:1px solid #ba9be13f;border-radius:16px;background:#887ac710;color:#f8f5ff;cursor:pointer;font:inherit;text-align:start;transition:background .2s,border-color .2s,transform .2s}
+.languageChoices button span {display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#a16bd43b,#27c7e22b);font-size:20px;color:#dfe1ff}
+.languageChoices button:hover {background:#887ac729;border-color:#bc9ae6;transform:translateY(-2px)}
+.brandIntro button:focus-visible {outline:2px solid #54ddef;outline-offset:4px}
+.onboardingOffer {position:absolute;display:flex;align-items:center;gap:8px;width:min(820px,calc(100% - 36px));top:50%;transform:translateY(-25%)}
+.onboardingOffer .onboardingGlass {flex:1}
+.onboardingOffer h2 {margin:12px 0;font-size:26px;line-height:1.5}
+.onboardingOffer p {font-size:15px;line-height:1.85;color:#cfcae1;margin:0 0 24px}
+.guideCharacter {position:relative;width:210px;flex-shrink:0;aspect-ratio:3/4;pointer-events:none;filter:drop-shadow(0 12px 20px #0004)}
+.guideSprite {position:relative;width:100%;height:100%}
+.guideFrame {position:absolute;background-repeat:no-repeat;opacity:0;animation:guideFrameOne 5.4s steps(1,end) infinite both}
+.guideFrame:nth-of-type(2) {animation-name:guideFrameTwo}
+.guideFrame:nth-of-type(3) {animation-name:guideFrameThree}
+.guideFrame:nth-of-type(4) {animation-name:guideFrameFour}
+.guideSprite>img:not(.guideFallback) {position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.guideSprite .guideFallback {display:block;width:100%;height:100%;object-fit:contain;border-radius:30px}
+.guideQuestion {position:absolute;top:0;right:12%;color:#f1b5ff;font-size:50px;font-weight:750;text-shadow:0 0 22px #c865d990;animation:guideQuestion 1.4s ease-in-out 1}
+.tourProgress {font-size:11px;font-weight:700;letter-spacing:1.6px;color:#b9acdd}
+.tourButtons {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brandIntro .tourButtons button {font:inherit;font-size:13px;min-height:42px;border-radius:12px;padding:10px 16px;cursor:pointer;flex:0 1 auto;width:auto;transform:none;box-shadow:none}
+.brandIntro .primaryBtn {border:1px solid #b496e9;background:linear-gradient(135deg,#7255b4,#5255a5);color:white}
+.brandIntro .secondaryBtn {border:1px solid #ae9cca55;background:#ffffff06;color:#e3ddf0}
+.brandIntro .tourButtons button:disabled {opacity:.35;cursor:default}
+.brandIntro .tourButtons button:hover:not(:disabled) {filter:brightness(1.15)}
+.onboardingTour {position:absolute;inset:0;background:#0c0c15;overflow:hidden;isolation:isolate}
+.tourWorkspace.tgShell {position:absolute;inset:16px 390px 16px 16px;width:auto!important;height:auto!important;min-height:0;min-width:0;display:flex!important;background:#161722;border:1px solid #aaa0cf25;border-radius:22px;overflow:hidden;margin:0;max-width:none;direction:ltr;container-type:size}
+.demoRail.tgAppRail {position:relative;inset:auto;width:76px;flex:0 0 76px;display:flex;flex-direction:column;align-items:center;padding:18px 8px;gap:24px;background:#10111b;border-inline-end:1px solid #aa9fce1a}
+.demoRail .tgRailBrand {width:43px;height:43px;padding:0;display:block}
+.demoRail .tgRailPrimary {display:flex;flex-direction:column;width:100%;gap:12px}
+.demoNav {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:64px;flex-shrink:0;border-radius:13px;color:#9392b1;font-size:10px}
+.demoNav.active {background:#8262cd24;color:#c9b0ff}
+.demoNav .railSolidIcon {width:23px;height:23px}
+.demoRail .tgRailLabel {display:block;position:static;opacity:1;max-height:none;transform:none;font-size:10px;line-height:1.3}
+.demoOwnAvatar {margin-top:auto}
+.tourWorkspace .avatar {display:block;width:44px;height:44px;min-width:44px;border-radius:14px;overflow:hidden;flex-shrink:0}
+.demoSidebar.tgSide {display:flex;flex-direction:column;position:relative;inset:auto;width:290px;flex:0 0 290px;max-width:34%;height:100%;border-inline-end:1px solid #aa9fce20;background:#181925;overflow:auto;padding:12px 0}
+.demoSideHeader {display:flex;align-items:center;justify-content:space-between;padding:6px 20px}
+.demoSideHeader h2 {margin:0;font-size:20px}
+.demoSearch {display:flex;align-items:center;gap:10px;border-radius:12px;padding:14px;background:#ffffff06;color:#aaa6c3;border:1px solid #a195c225;margin:12px 16px}
+.tourWorkspace .tgChatList {overflow:visible;padding:0 8px;flex:none}
+.tourWorkspace .chatListSectionLabel {font-size:10px;padding:12px;color:#a9a0c7}
+.tourWorkspace .tgChatRow {display:flex;align-items:center;gap:12px;padding:13px 10px;min-height:70px;width:100%;border-radius:14px;color:#f0edfa;background:transparent;position:relative;transform:none}
+.tourWorkspace .tgChatRow.active {background:#9a77de20}
+.tourWorkspace .chatMeta {min-width:0;flex:1}
+.tourWorkspace .chatTop {display:flex;align-items:center;justify-content:space-between;gap:5px}
+.tourWorkspace .chatTop strong {font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tourWorkspace .chatTopTrail {display:flex;align-items:center;gap:5px;font-size:10px;color:#b6adcc}
+.tourWorkspace .chatPinBadge svg {width:14px;height:14px}
+.tourWorkspace .chatPreviewRow {display:flex;align-items:center;gap:5px;margin-top:5px}
+.tourWorkspace .chatPreviewRow p {margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#a9a5be}
+.tourWorkspace .chatUnreadBadge {margin-inline-start:auto;font-size:10px;padding:3px 6px;background:#a38dde;color:#181925;border-radius:10px}
+.tourWorkspace .emojiTextImage {width:1.2em;height:1.2em}
+.demoContent {position:relative;min-width:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:22px;color:#ece9f8;background:radial-gradient(ellipse at 80% 0,#7b57aa14,transparent 60%),#151622}
+.demoNotice {display:flex;align-items:center;gap:8px;font-size:10px;color:#b5adca;margin-bottom:20px;line-height:1.7}
+.demoNotice span {width:6px;height:6px;background:#ae85eb;border-radius:50%;flex-shrink:0}
+.demoPage {max-width:780px;margin:0 auto;padding-bottom:30px}
+.demoPage h2 {font-size:24px;margin:8px 0 24px}
+.demoPage h3 {font-size:14px;color:#cac2df;margin-top:25px}
+.demoChat {display:flex;flex-direction:column;min-height:calc(100% - 42px);gap:22px}
+.demoChat header {display:flex;align-items:center;gap:12px;padding:10px 0 16px;border-bottom:1px solid #aa9fce25}
+.demoChat header>div {flex:1}
+.demoChat header strong {display:block;font-size:16px}
+.demoChat header small {display:flex;align-items:center;gap:5px;font-size:11px;margin-top:5px;color:#65d7b8}
+.demoChat header small svg {width:13px;height:13px}
+.demoMessages {display:flex;align-items:flex-start;flex-direction:column;gap:22px;flex:1;padding:16px 0 25px}
+.demoDate {align-self:center;color:#9a94af;background:#292736;padding:5px 12px;border-radius:20px;font-size:10px}
+.demoBubble {position:relative;max-width:90%;background:#272738;border:1px solid #bc9cdb17;border-radius:17px 17px 17px 4px;padding:14px 16px;font-size:13px;line-height:1.85;box-shadow:0 3px 8px #0002}
+.demoBubble.mine {align-self:flex-end;background:#63499266;border-radius:17px 17px 4px 17px}
+.demoBubble time {display:block;text-align:end;font-size:9px;color:#b9aecb;margin-top:5px}
+.demoReply {display:flex;flex-direction:column;border-inline-start:3px solid #ba96ee;background:#9d76df16;border-radius:6px;padding:8px;margin-bottom:9px;font-size:11px;color:#c9b7e8}
+.demoReply strong {font-size:10px}
+.demoReaction {display:inline-flex;align-items:center;gap:5px;background:#49405d;border:1px solid #d7b9ff3b;border-radius:12px;padding:2px 8px;font-size:10px;position:absolute;bottom:-14px;inset-inline-start:14px}
+.demoComposer {display:flex;align-items:center;gap:14px;padding:15px;background:#242535;border:1px solid #cbbce926;border-radius:16px;color:#b4acc9}
+.demoComposer span {flex:1;font-size:12px}
+.demoGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.demoSearchColumns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;direction:ltr}
+.demoSearchColumns>section {direction:inherit}
+.tourWorkspace[data-site-language="fa"] .demoSearchColumns>section {direction:rtl}
+.demoPerson {display:flex;align-items:center;gap:12px;background:#ffffff04;border:1px solid #c0add920;border-radius:14px;padding:14px;margin-bottom:12px;min-width:0}
+.demoPerson>div {min-width:0;flex:1}
+.demoPerson strong {display:block;font-size:13px}
+.demoPerson small {display:block;color:#a49db9;font-size:11px;line-height:1.6;margin-top:4px;overflow-wrap:anywhere}
+.demoSetting.settingsMeta {display:flex;align-items:flex-start;gap:14px;padding:17px;margin:0 0 12px;border:1px solid #c0add923;border-radius:14px;background:#ffffff04;min-height:0;color:#eee8fc}
+.demoSetting>svg {width:22px;height:22px;min-width:22px;color:#b39cd8;margin-top:2px}
+.demoSetting>div {min-width:0;flex:1}
+.demoSetting strong {display:block;font-size:13px;line-height:1.7}
+.demoSetting small {display:block;color:#a79ebc;font-size:11px;line-height:1.9;margin-top:4px}
+.demoActionRow {display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.tourWorkspace button:disabled {opacity:1;cursor:default;transform:none;box-shadow:none}
+.tourWorkspace button {display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:11px;background:#9580bd16;color:#cfbde8;border:1px solid #b29bcc40;border-radius:9px;padding:9px 12px;width:auto;flex:none}
+.demoProfileColumns {display:grid;grid-template-columns:180px minmax(0,1fr);direction:ltr;gap:20px}
+.demoProfileSummary {display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;padding:20px 8px;direction:ltr}
+.demoProfileSummary .avatar {width:140px;height:140px;border-radius:30px}
+.demoProfileSummary strong {font-size:18px}
+.demoProfileSummary small {font-size:11px;color:#b0a3c7}
+.demoProfileSummary .presenceCurrent {font-size:11px;padding:8px}
+.demoProfileColumns>div {direction:inherit}
+.tourWorkspace[data-site-language="fa"] .demoProfileColumns>div {direction:rtl}
+.demoField {display:block;margin:0 0 18px;font-size:12px;color:#c9bfdc}
+.demoField input {display:block;width:100%;margin-top:8px;background:#ffffff05;border:1px solid #c4b4dd30;border-radius:10px;padding:12px;color:#e5dcef;font:inherit;opacity:1;-webkit-text-fill-color:#e5dcef}
+.demoDiscovery {margin-top:25px;padding:15px;border:1px solid #a582dc33;border-radius:15px;background:#9670d108}
+.demoLink {overflow-wrap:anywhere;padding:10px;font-size:10px;color:#ae93da;background:#09081333;border-radius:10px}
+.demoSession {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:12px;border:1px solid #d1b7f723;border-radius:10px;font-size:12px}
+.tourWorkspace .demoDanger {background:#742a3220;border-color:#e5798560;color:#f6a6af;margin-top:5px}
+.tourDimmer {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;stroke:none!important}
+.tourSpotlight {position:absolute;pointer-events:none;border:2px solid #bfa0f6;border-radius:16px;box-shadow:0 0 28px #a55ff040;z-index:2;opacity:0;transition:opacity .18s}
+.tourSpotlight[data-arrived="true"] {opacity:1}
+.tourGuide {position:absolute;inset:18px 24px 18px auto;width:342px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;z-index:2;max-height:calc(100% - 36px)}
+.tourGuide .guideCharacter {width:180px;flex-shrink:1;min-height:130px;max-height:27vh;margin-bottom:-10px;align-self:flex-start}
+.tourSpeech {width:100%;padding:24px;overflow:hidden;max-height:76vh;flex-shrink:0;display:flex;flex-direction:column;min-height:0}
+.tourSpeechBody {min-height:0;overflow:auto;overscroll-behavior:contain;flex:1 1 auto;scrollbar-width:thin}
+.tourSpeech :is(.tutorialMusicControls,.tourProgress,h2,.tourButtons,.tourExit) {flex-shrink:0}
+.tourSpeech h2 {font-size:23px;line-height:1.5;margin:14px 0 10px;outline:none}
+.tourSpeech p {font-size:13px;line-height:1.95;color:#d1c9e3;margin:0 0 24px}
+.tourExit {display:block;border:0;background:transparent;font:inherit;font-size:11px;color:#b9adcc;cursor:pointer;padding:12px 0 0;margin-top:10px}
+.onboardingReplay {border-color:#b698db50!important;background:#946edb10!important}
+/* Keep the original frame speed, then hold the final pose for four seconds. */
+.brandIntro[data-quality="medium"] .guideFrame {animation-duration:5.6s;animation-name:guideFrameOneMedium}
+.brandIntro[data-quality="medium"] .guideFrame:nth-of-type(2) {animation-name:guideFrameTwoMedium}
+.brandIntro[data-quality="medium"] .guideFrame:nth-of-type(3) {animation-name:guideFrameThreeMedium}
+.brandIntro[data-quality="medium"] .guideFrame:nth-of-type(4) {animation-name:guideFrameFourMedium}
+.brandIntro:is([data-quality="low"],.introReduced) .guideFrame {animation:none;opacity:0}
+.brandIntro:is([data-quality="low"],.introReduced) .guideFrame:nth-of-type(4) {opacity:1}
+.brandIntro:is([data-quality="low"],.introReduced) .guideQuestion {animation:none}
+.brandIntro[data-quality="low"] :is(.onboardingGlass,.tourSpeech) {backdrop-filter:none;-webkit-backdrop-filter:none;background:#1c1b2a}
+.introReduced .introLogo {transition:none}
+@keyframes guideFrameOne {0% {opacity:1}6.4814814815%,100% {opacity:0}}
+@keyframes guideFrameTwo {0%,12.962962963%,100% {opacity:0}6.4814814815% {opacity:1}}
+@keyframes guideFrameThree {0%,19.4444444444%,100% {opacity:0}12.962962963% {opacity:1}}
+@keyframes guideFrameFour {0% {opacity:0}19.4444444444%,100% {opacity:1}}
+@keyframes guideFrameOneMedium {0% {opacity:1}7.1428571429%,100% {opacity:0}}
+@keyframes guideFrameTwoMedium {0%,14.2857142857%,100% {opacity:0}7.1428571429% {opacity:1}}
+@keyframes guideFrameThreeMedium {0%,21.4285714286%,100% {opacity:0}14.2857142857% {opacity:1}}
+@keyframes guideFrameFourMedium {0% {opacity:0}21.4285714286%,100% {opacity:1}}
+@keyframes guideQuestion {50% {transform:translateY(-5px) rotate(5deg)}}
+@keyframes welcomeCardIn {from {opacity:0;translate:0 16px}to {opacity:1;translate:0 0}}
+@media (max-width:1200px) and (min-width:761px) {
+  .tourWorkspace.tgShell {right:350px;left:10px;top:10px;bottom:10px}
+  .tourGuide {right:14px;width:312px}
+  .demoSidebar.tgSide {flex-basis:220px;width:220px;max-width:40%}
+  .demoContent {padding:16px}
+  .demoProfileColumns {grid-template-columns:130px minmax(0,1fr);gap:12px}
+  .demoProfileSummary .avatar {width:110px;height:110px}
+}
+@media (max-width:760px) {
+  .brandIntro:not([data-phase="intro"]) .introLogo {transform:translateY(-105px) scale(.7)}
+  .languageCard {top:calc(50% + 5px);padding:20px}
+  .languageCard header {gap:12px;font-size:12px}
+  .languageChoices {gap:10px}
+  .languageChoices button {padding:14px;gap:10px;font-size:13px;justify-content:center}
+  .languageChoices button span {width:30px;height:34px;font-size:16px}
+  .onboardingOffer {top:45%;transform:translateY(-27%);flex-direction:column;gap:0}
+  .onboardingOffer .guideCharacter {width:130px;height:165px;margin-bottom:-10px}
+  .onboardingOffer .onboardingGlass {padding:22px;width:100%}
+  .onboardingOffer h2 {font-size:22px}
+  .onboardingOffer p {font-size:13px}
+  .brandIntro[data-phase="offer"] .introComposition {opacity:.15}
+  .tourWorkspace.tgShell {inset:8px 8px var(--tour-guide-height,330px);border-radius:16px;flex-direction:row}
+  .tourWorkspace.tgShell {padding:0!important}
+  .tourWorkspace.tgShell>.demoRail.tgAppRail {position:relative!important;inset:auto!important;width:50px!important;height:100%!important;flex-basis:50px;padding:12px 5px!important;gap:10px;flex-direction:column;z-index:0!important}
+  .tourWorkspace .demoRail .tgRailBrand {width:32px;height:32px;display:block!important}
+  .demoNav {height:48px;font-size:8px;gap:4px}
+  .demoNav .railSolidIcon {width:19px;height:19px}
+  .demoRail .tgRailLabel {font-size:8px}
+  .demoOwnAvatar .avatar {width:32px;height:32px;min-width:32px}
+  .tourWorkspace .demoRail .tgRailPrimary {display:flex!important;flex-direction:column;gap:6px}
+  .demoSidebar.tgSide {flex:1;width:auto;max-width:none}
+  .onboardingTour[data-step="chats"] .demoConversation,.onboardingTour[data-step="complete"] .demoConversation {display:none}
+  .onboardingTour[data-step="conversation"] .demoSidebar {display:none}
+  .demoContent {padding:14px}
+  .demoNotice {font-size:9px;margin-bottom:10px}
+  .demoChat {gap:10px;min-height:calc(100% - 30px)}
+  .demoMessages {gap:15px;padding:5px 0 20px}
+  .demoBubble {font-size:11px;padding:10px 12px}
+  .demoComposer {padding:12px;gap:9px}
+  .demoGrid,.demoSearchColumns {grid-template-columns:minmax(0,1fr)}
+  .demoProfileColumns {grid-template-columns:minmax(0,1fr)}
+  .demoProfileSummary {padding:5px;gap:8px}
+  .demoProfileSummary .avatar {width:85px;height:85px;border-radius:20px}
+  .demoProfileSummary strong {font-size:15px}
+  .demoPage h2 {font-size:20px;margin-bottom:14px}
+  .tourGuide {inset:auto 8px max(8px,env(safe-area-inset-bottom));width:auto;max-height:none;display:block}
+  .tourGuide .guideCharacter {position:absolute;right:0;top:-70px;width:72px;height:96px;min-height:0;max-height:none;margin:0}
+  .tourSpeech {padding:16px 20px;max-height:50vh;border-radius:20px}
+  .tourSpeech h2 {font-size:19px;margin:8px 0}
+  .tourSpeech p {font-size:12px;line-height:1.8;margin-bottom:14px}
+  .tourProgress {font-size:9px}
+  .tourExit {padding-top:6px;margin-top:5px}
+  .tourSpotlight {border-radius:12px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .brandIntro :is(.guideFrame,.guideQuestion,.onboardingGlass,.tourSpeech) {animation:none!important}
+  .brandIntro .guideFrame {opacity:0}
+  .brandIntro .guideFrame:nth-of-type(4) {opacity:1}
+  .brandIntro :is(.introLogo,.tourSpotlight,.languageChoices button) {transition:none!important}
+}
+@supports not (backdrop-filter:blur(1px)) {.onboardingGlass,.tourSpeech {background:#1c1b2a}}
+
+/* The section title and active rail item remain lit independently of the spotlight. */
+.tourWorkspaceHeader {position:absolute;top:0;left:76px;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:linear-gradient(100deg,#29223e,#1c2538);border-bottom:1px solid #a992e95e;box-shadow:0 4px 22px #76519b20;z-index:3;animation:tourSectionIn .45s ease-out 1}
+.tourWorkspaceHeader>div {display:flex;align-items:center;gap:12px;min-width:0}
+.tourWorkspaceHeader h2 {font-size:19px;color:#f4eeff;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.tourWorkspaceHeader svg {color:#d0baff;width:24px;height:24px;flex-shrink:0;filter:drop-shadow(0 0 7px #b48de640)}
+.tourWorkspace .demoContent {margin-top:64px;overflow:hidden;scroll-behavior:smooth;scrollbar-width:none}
+.tourWorkspace .demoContent::-webkit-scrollbar,.tourWorkspace .demoSidebar::-webkit-scrollbar {display:none}
+.tourWorkspace .demoSidebar.tgSide {height:calc(100% - 64px);margin-top:64px;overflow:hidden;scrollbar-width:none}
+.demoSidebar .demoSideHeader {display:none}
+.demoRail .demoNav.active {color:#f0e6ff;background:linear-gradient(135deg,#74569f80,#47679c55);box-shadow:inset 0 0 0 1px #c1a1ee60,0 0 16px #9872d520;animation:tourSectionIn .45s ease-out 1}
+.onboardingTour[data-page="privacy"] .demoPage>[data-tour-target]:not([data-tour-current="true"]) {display:none}
+.onboardingTour[data-page="privacy"] .demoPage {padding-bottom:0}
+.onboardingTour[data-step="discovery"] .demoProfileColumns {display:block}
+.onboardingTour[data-step="discovery"] :is(.demoProfileSummary,[data-tour-target="profile-form"]) {display:none}
+.onboardingTour[data-step="discovery"] .demoDiscovery {margin-top:0}
+.onboardingTour[data-step="security"] [data-tour-target="security"] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.onboardingTour[data-step="security"] .demoSetting {margin-bottom:0}
+.onboardingTour .demoChat {min-height:100%}
+.tutorialMusicControls {display:flex;align-items:center;gap:12px;border-bottom:1px solid #b9a2d629;padding-bottom:12px;margin-bottom:14px;direction:ltr}
+.tutorialMusicControls button {display:flex;align-items:center;gap:7px;border:0;background:transparent;color:#d2c6e6;padding:2px;font:inherit;font-size:11px;cursor:pointer;flex:0 0 auto}
+.tutorialMusicControls svg {width:19px;height:19px}
+.tutorialMusicControls input {width:100%;min-width:0;max-width:110px;accent-color:#ad96e8;cursor:pointer;height:16px}
+.tourSpeechBody p {white-space:pre-line;margin:0 0 14px}
+.tourSpeechBody p:last-child {margin-bottom:18px}
+
+/* The guide owns a real header cell, so its body can never sit behind the card. */
+.tourGuide{justify-content:center}
+.tourGuide .tourSpeech{max-height:100%;padding:20px;background:linear-gradient(145deg,#242039f5,#101326f5);border-color:#a48bdf52;box-shadow:0 18px 64px #0006,inset 0 1px #ffffff0d}
+.tourGuideHeader{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:14px;flex:none;margin-bottom:14px}
+.tourGuideHeading{min-width:0}
+.tourGuide .tourGuideHeader .guideCharacter{position:relative;inset:auto;width:90px;height:120px;min-height:120px;max-height:none;margin:0;align-self:center;flex:none}
+.tourGuideHeader h2{font-size:21px;margin:10px 0 0;overflow-wrap:anywhere}
+.tourGuide .tourSpeechBody{scrollbar-gutter:stable;padding-inline-end:3px}
+.tourGuide .tourButtons{display:grid;grid-template-columns:1fr 1fr;padding-top:12px;border-top:1px solid #b4a6e623;margin-top:6px;gap:10px}
+.tourGuide .tourButtons button{width:100%;min-height:44px;padding:10px 8px}
+@media(max-width:760px){
+  .tourGuide{inset:auto 10px max(10px,env(safe-area-inset-bottom));max-height:min(59dvh,500px);display:flex}
+  .tourGuide .tourSpeech{padding:16px;max-height:min(59dvh,500px);border-radius:22px}
+  .tourGuideHeader{grid-template-columns:72px minmax(0,1fr);gap:12px;margin-bottom:10px}
+  .tourGuide .tourGuideHeader .guideCharacter{width:72px;height:96px;min-height:96px}
+  .tourGuideHeader h2{font-size:18px;line-height:1.6;margin:6px 0 0}
+  .tourGuide .tutorialMusicControls{padding-bottom:8px;margin-bottom:10px;justify-content:space-between}
+  .tourGuide .tourSpeech p{font-size:13px;line-height:1.85;margin-bottom:12px}
+  .tourGuide .tourExit{min-height:32px;margin:4px 0 0;padding:4px}
+  .onboardingOffer{top:50%;transform:translateY(-50%);gap:12px;max-height:calc(100dvh - 32px)}
+  .onboardingOffer .guideCharacter{width:108px;height:144px;margin:0}
+  .onboardingOffer .onboardingGlass{min-height:0;overflow:auto}
+}
+@media(max-height:560px) and (min-width:600px){
+  .tourWorkspace.tgShell{inset:8px calc(min(350px,46vw) + 16px) 8px 8px}
+  .tourGuide{inset:8px 8px 8px auto;width:min(350px,46vw);max-height:calc(100dvh - 16px);display:flex}
+  .tourGuide .tourSpeech{max-height:100%;padding:12px 16px}
+  .tourGuideHeader{grid-template-columns:54px minmax(0,1fr);gap:12px;margin-bottom:8px}
+  .tourGuide .tourGuideHeader .guideCharacter{width:54px;height:72px;min-height:72px}
+  .tourGuideHeader h2{font-size:16px;line-height:1.4;margin:4px 0}
+  .tourGuide .tourButtons{padding-top:8px}
+  .tourGuide .tourButtons button{min-height:38px}
+  .onboardingOffer{flex-direction:row;width:min(700px,calc(100% - 32px));gap:18px}
+  .onboardingOffer .guideCharacter{width:100px;height:134px}
+}
+@keyframes tourSectionIn {from {filter:brightness(1.4)}to {filter:brightness(1)}}
+@media(max-width:760px) {
+  .tourWorkspaceHeader {left:50px;height:54px;padding:0 14px}
+  .tourWorkspaceHeader h2 {font-size:16px}
+  .tourWorkspaceHeader svg {width:20px;height:20px}
+  .tourWorkspace .demoContent {margin-top:54px;padding:12px}
+  .tourWorkspace .demoSidebar.tgSide {margin-top:54px;height:calc(100% - 54px)}
+  .tourWorkspace .demoSidebar .tgChatRow {min-height:58px;padding:9px 10px}
+  .tourWorkspace .chatListSectionLabel {padding:7px 12px}
+  .demoSidebar .demoSearch {padding:9px;margin:6px 12px}
+  .onboardingTour[data-page="privacy"] .demoSetting {padding:11px;margin-bottom:8px;gap:10px}
+  .onboardingTour[data-page="privacy"] .demoSetting strong {font-size:12px}
+  .onboardingTour[data-page="privacy"] .demoSetting small {font-size:10px}
+  .onboardingTour[data-step="discovery"] .demoDiscovery {padding:10px}
+  .onboardingTour[data-step="discovery"] .demoSetting {padding:10px;margin-bottom:8px}
+  .onboardingTour[data-step="discovery"] .demoActionRow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0 0;gap:6px}
+  .onboardingTour[data-step="discovery"] .demoActionRow button {min-width:0;width:100%;justify-content:center;padding:8px 5px;font-size:10px;gap:5px}
+  .onboardingTour[data-step="discovery"] .demoActionRow svg {width:16px;height:16px;flex-shrink:0}
+  .tutorialMusicControls {padding-bottom:8px;margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .tourWorkspace .demoContent {scroll-behavior:auto}
+  .tourWorkspaceHeader,.demoRail .demoNav.active {animation:none}
+}
+@container (max-height:650px) {
+  .tourWorkspace .demoRail .tgRailPrimary {gap:6px}
+  .tourWorkspace .demoNav {height:42px;gap:4px}
+  .tourWorkspace .demoRail .tgRailLabel {font-size:8px}
+}
+@container (max-height:380px) {
+  .tourWorkspace .demoRail .tgRailBrand,.tourWorkspace .demoOwnAvatar {display:none!important}
+  .tourWorkspace .demoRail .tgRailPrimary {gap:4px}
+  .tourWorkspace .demoNav {height:32px;gap:2px}
+  .tourWorkspace .demoNav .railSolidIcon {width:16px;height:16px}
+  .tourWorkspace .demoRail .tgRailLabel {font-size:7px}
+}
+
+.tutorialChoices {font-size:12px;line-height:1.7}
+.tutorialChoices fieldset {border:0;padding:0;margin:14px 0 0;min-width:0}
+.tutorialChoices legend {font-size:13px;font-weight:700;margin-bottom:7px}
+.tutorialChoices fieldset>div {display:grid;gap:6px}
+.tutorialChoices label {display:flex;align-items:flex-start;gap:9px;background:#ffffff06;border:1px solid #ffffff1c;border-radius:10px;padding:9px;cursor:pointer}
+.tutorialChoices label[data-selected=true] {background:#5bd8ec15;border-color:#7dd9f6}
+.tutorialChoices input[type=radio] {appearance:auto;accent-color:#80dcf0;width:15px;height:15px;flex:none;margin:4px 0 0}
+.tutorialChoices label span {min-width:0}.tutorialChoices strong,.tutorialChoices small {display:block}.tutorialChoices small {font-size:11px;color:#b9c8da;line-height:1.65;margin-top:2px}
+.tutorialSaveNote {padding:9px 12px;border-inline-start:2px solid #76dce8;background:#76dce80b;border-radius:7px}
+.tutorialSummary {margin:7px 0;display:grid;gap:5px}.tutorialSummary>div {display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #ffffff0e}.tutorialSummary dt {font-size:11px}.tutorialSummary dd {margin:0;color:#94e8f2;font-size:11px;text-align:end}
+.tutorialSaveError {color:#ffb0ba!important}.tutorialChoices button {width:auto;padding:7px 10px;border:1px solid #7bd6e55c;border-radius:9px;background:#7bd6e515;color:inherit;cursor:pointer}.tutorialApplyConfirm button {margin-inline-end:6px}.tutorialApplyConfirm {padding:10px;border:1px solid #7bd6e544;border-radius:10px;margin-top:10px}
+.demoNotifications {position:absolute;z-index:2;top:75px;left:10px;max-width:calc(100% - 20px);background:#162339f5;border:1px solid #70dae84d;border-radius:15px;padding:15px;font-size:12px;box-shadow:0 14px 35px #0005}.demoChat {position:relative}.demoNotifications p {font-size:11px}.demoSearch .notificationBell {pointer-events:none;margin-inline-start:auto}
+
+/* Keep tour controls contained in the preview, independent of the real app's mobile rail. */
+.tourWorkspace .demoSidebar .demoSearch {min-width:0;gap:8px;padding:8px;margin:10px 10px;box-sizing:border-box}
+.tourWorkspace .demoSearchPrompt {display:flex;align-items:center;gap:8px;min-width:0;flex:1;font-size:12px}
+.tourWorkspace .demoSearchPrompt>svg {width:20px;height:20px;flex:0 0 20px}
+.tourWorkspace .demoSearchLabel {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tourWorkspace .demoSearch>[data-tour-target="notifications"] {display:flex;align-items:center;flex:0 0 40px;min-width:40px}
+.tourWorkspace .demoSearch .notificationBell {display:grid;place-items:center;width:40px;height:40px;min-width:40px;max-width:40px;flex:0 0 40px;padding:0;margin:0;border-radius:12px;overflow:visible}
+@container(max-width:640px) {
+ .tourWorkspace .demoSidebar .demoSearch {background:transparent;border-color:transparent;justify-content:space-between;padding:6px;gap:6px;margin:8px}
+ .tourWorkspace .demoSidebar .demoSearchPrompt {flex:0 0 40px;width:40px;height:40px;justify-content:center;border:1px solid #a195c230;border-radius:12px;background:#ffffff06}
+ .tourWorkspace .demoSidebar .demoSearchLabel {display:none}
+}
+@media(min-width:761px) and (max-width:920px) {
+ .tourWorkspace.tgShell>.demoRail.tgAppRail {position:absolute!important;inset:auto 0 0!important;width:100%!important;height:68px!important;min-height:68px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;padding:8px!important;gap:0!important;border:0;border-top:1px solid #aa9fce25;z-index:4!important;transform:none!important}
+ .tourWorkspace .demoRail .tgRailBrand,.tourWorkspace .demoRail .demoOwnAvatar {display:none!important}
+ .tourWorkspace .demoRail .tgRailPrimary {display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:1fr;align-items:center;justify-items:center;gap:4px!important;width:100%!important;min-width:0;height:100%;padding:0!important;position:static;transform:none}
+ .tourWorkspace .demoRail .demoNav {display:flex;flex-direction:column;align-items:center;justify-content:center;width:48px;height:48px;min-width:0;max-width:100%;padding:4px;gap:3px;box-sizing:border-box;border-radius:12px!important;align-self:center;transform:none}
+ .tourWorkspace .demoRail .demoNav .railSolidIcon {width:21px;height:21px;flex-shrink:0}
+ .tourWorkspace .demoRail .tgRailLabel {display:block;position:static!important;width:100%;font-size:8px;line-height:1.2;text-align:center;white-space:nowrap;opacity:1!important;max-height:none!important;transform:none!important;margin:0;padding:0}
+ .tourWorkspace .tourWorkspaceHeader {left:0;right:0}
+ .tourWorkspace .demoContent {margin-bottom:68px}
+ .tourWorkspace .demoSidebar.tgSide {height:calc(100% - 132px);max-width:42%;min-width:132px}
+}
+
+/* A synchronous registration gate prevents even one frame of the real workspace. */
+html[data-chatbox-welcome-pending] .tgShell:not([data-onboarding-demo]) {visibility:hidden!important;pointer-events:none!important}
+.brandIntro[data-phase="loading"] .introComposition {display:none}
+.brandIntro[data-phase="loading"] .introLightPurple {animation:accountArrivalPurple 8s ease-in-out infinite alternate;opacity:.8}
+.brandIntro[data-phase="loading"] .introLightCyan {animation:accountArrivalCyan 7s ease-in-out infinite alternate;opacity:.85}
+.accountWelcomeLoading {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(560px,calc(100% - 32px));text-align:center;gap:18px;z-index:1;padding:24px 0}
+.accountArrivalStage {position:relative;width:clamp(190px,36vmin,340px);aspect-ratio:1;isolation:isolate}
+.accountArrivalStage .chatboxMark {position:relative;z-index:2;display:block;width:100%;height:100%;overflow:visible;animation:accountArrivalLogo 4s ease-in-out infinite}
+.accountArrivalHalo {mask-image:radial-gradient(ellipse at center,#000 15%,transparent 70%);position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(ellipse at 25% 55%,#20d6f429,transparent 58%),radial-gradient(ellipse at 72% 34%,#d84cf036,transparent 62%);animation:accountArrivalHalo 4s ease-in-out infinite}
+.accountArrivalOrbit {position:absolute;inset:-12%;border-radius:50%;border:1px solid #927beb1c;animation:accountArrivalOrbit 6s linear infinite}
+.accountArrivalOrbit i {position:absolute;top:50%;left:-3px;width:6px;height:6px;border-radius:50%;background:#46defa;box-shadow:0 0 14px 4px #46defa77}
+.accountArrivalOrbit i+ i {left:auto;right:-3px;background:#e071f5;box-shadow:0 0 14px 4px #e071f577}
+.accountArrivalDots {position:absolute;inset:auto 30% -17px;display:flex;justify-content:center;gap:10px}
+.accountArrivalDots i {width:7px;height:7px;border-radius:50%;background:#67e7fa;animation:accountArrivalDot 1.2s ease-in-out infinite}
+.accountArrivalDots i:nth-child(2) {background:#a794ff;animation-delay:160ms}.accountArrivalDots i:nth-child(3) {background:#e983fa;animation-delay:320ms}
+.accountWelcomeLoading h1 {font-size:clamp(32px,6vmin,52px);line-height:1.1;margin:20px 0 4px;font-weight:750;letter-spacing:-2px;color:#faf6ff;direction:ltr}
+.accountArrivalMessage {min-height:3.4em;margin:0;max-width:90%;font-size:15px;line-height:1.8;color:#e0d7ef;animation:accountArrivalTextCycle 4.8s ease-in-out both}
+.accountArrivalMessage[data-steady="true"] {animation:accountArrivalText 700ms ease-out both}
+.accountArrivalProgress {width:min(250px,65%);height:3px;background:#b8a7df20;border-radius:99px;overflow:hidden}
+.accountArrivalProgress>span {display:block;height:100%;width:100%;transform:scaleX(var(--arrival-progress));transform-origin:left;background:linear-gradient(90deg,#21d9f2,#a986ff,#e56af1);transition:transform 180ms linear;box-shadow:0 0 14px #a486ff99}
+.accountWelcomeLoading .tutorialMusicControls {width:auto;min-width:200px;margin-top:7px;border:1px solid #b4a6e628;border-radius:14px;padding:10px 14px;background:#b4a6e608}
+.accountArrivalRetry {padding:10px 18px;border-radius:12px;font:inherit;cursor:pointer}
+.accountWelcomeLoading[data-fading="true"] {animation:accountArrivalExit 1s ease-in both}
+@keyframes accountArrivalPurple {from{transform:translate(calc(-50% + 32vw),calc(-50% - 25vh)) scale(1.1)}to{transform:translate(calc(-50% - 18vw),calc(-50% + 12vh)) scale(1.5)}}
+@keyframes accountArrivalCyan {from{transform:translate(calc(-50% - 30vw),calc(-50% + 18vh)) scale(1.35)}to{transform:translate(calc(-50% + 25vw),calc(-50% - 14vh)) scale(1.1)}}
+@keyframes accountArrivalLogo {50%{transform:translateY(-7px) scale(1.025)}}
+@keyframes accountArrivalHalo {50%{opacity:.6;transform:scale(1.12)}}
+@keyframes accountArrivalOrbit {to{transform:rotate(360deg)}}
+@keyframes accountArrivalDot {50%{opacity:.35;transform:translateY(-4px)}}
+@keyframes accountArrivalText {from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes accountArrivalTextCycle {0%{opacity:0;transform:translateY(5px)}16%,85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-3px)}}
+@keyframes accountArrivalExit {to{opacity:0;transform:scale(1.025)}}
+.brandIntro[data-quality="medium"] .accountArrivalStage .chatboxMark {animation:none}
+.brandIntro[data-quality="medium"] .accountArrivalOrbit i {box-shadow:none}
+.brandIntro:is([data-quality="low"],.introReduced) :is(.accountArrivalStage .chatboxMark,.accountArrivalHalo,.accountArrivalOrbit,.accountArrivalDots i,.accountArrivalMessage) {animation:none!important}
+.brandIntro:is([data-quality="low"],.introReduced)[data-phase="loading"] .introLight {animation:none!important}
+@media(max-height:620px){.accountWelcomeLoading{gap:10px;padding:12px 0}.accountArrivalStage{width:clamp(120px,28vh,210px)}.accountWelcomeLoading h1{margin-top:16px;font-size:32px}.accountArrivalMessage{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.brandIntro[data-phase="loading"] :is(.introLight,.accountArrivalStage .chatboxMark,.accountArrivalHalo,.accountArrivalOrbit,.accountArrivalDots i,.accountArrivalMessage,.accountWelcomeLoading){animation:none!important}.accountArrivalProgress>span{transition:none}}

@@ -1,0 +1,6 @@
+libav.js webcodecs variant 6.10.9.0, distributed unchanged from @libav.js/variant-webcodecs 6.10.9.
+Copyright the libav.js and FFmpeg contributors. License: LGPL-2.1.
+Source, build configuration and license: https://github.com/Yahweasel/libav.js
+FFmpeg source and LGPL license: https://ffmpeg.org/download.html and https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+No server upload is used to inspect local movie tracks.
+The full LGPL-2.1 license is included in COPYING.LGPL-2.1.txt.

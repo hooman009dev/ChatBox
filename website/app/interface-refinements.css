@@ -1,0 +1,112 @@
+/* Shared controls use the account's palette, even when portalled outside a card. */
+.cbChevron{width:18px!important;height:18px!important;flex:0 0 18px;fill:none;stroke:currentColor;transform-origin:50% 50%;transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+.cbChevron[data-open=true]{transform:rotate(180deg)}
+.presenceCurrent>.cbChevron{margin-inline-start:auto}
+.cbFloatingMenu{z-index:40000!important;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:7px;border:1px solid var(--stroke-strong,#ffffff30);border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent-amethyst-400,#ae7bff) 8%,var(--surface-2,#192134)),var(--surface-1,#111724));color:var(--text-primary,#edf4ff);box-shadow:0 18px 55px #0006,inset 0 1px #ffffff10;font-family:inherit;scrollbar-width:thin;animation:cbMenuArrive .22s cubic-bezier(.2,.8,.2,1) both}
+.cbFloatingMenu>button{display:flex!important;align-items:center;gap:10px;width:100%!important;min-height:42px;padding:10px 12px!important;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13px;text-align:start;cursor:pointer}
+.cbFloatingMenu>button:is(:hover,:focus-visible),.cbFloatingMenu>button[aria-selected=true]{background:color-mix(in srgb,var(--accent-amethyst-400,#ae7bff) 15%,transparent);border-color:var(--stroke-strong,#ffffff30);outline:none}
+.cbFloatingMenu>button:disabled{opacity:.4;cursor:default}.cbMenuCheck{width:17px;height:17px;fill:none;stroke:var(--accent-amethyst-300,#bda1ff);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-inline-start:auto}
+@keyframes cbMenuArrive{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:none}}
+/* Native disclosure activation and keyboard semantics are retained. */
+.tgShell details>summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;min-height:38px}
+.tgShell details>summary::-webkit-details-marker{display:none}
+.tgShell details>summary::after{content:''!important;width:18px!important;height:18px!important;flex:0 0 18px;margin-inline-start:auto;border:0!important;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(0)!important;transform-origin:center;transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+.tgShell details[open]>summary::after{transform:rotate(180deg)!important}
+.tgShell details[open]>*:not(summary){animation:cbDisclosureContent .24s ease both}
+@keyframes cbDisclosureContent{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
+/* Light follows the pointer, with a quiet colored halo behind Amethyst. */
+.cbLinkGuardBackdrop{background:color-mix(in srgb,var(--surface-0,#070a14) 78%,transparent);padding:max(12px,env(safe-area-inset-top)) 16px;perspective:1200px}
+.cbLinkGuard{box-sizing:border-box;width:min(460px,100%);padding:26px 24px 24px;isolation:isolate;background:radial-gradient(ellipse at var(--guard-x,50%) var(--guard-y,10%),color-mix(in srgb,var(--accent-amethyst-400,#a575ee) 13%,transparent),transparent 75%),linear-gradient(155deg,var(--surface-2,#1a2035),var(--surface-1,#101526));border-color:var(--stroke-strong,#ffffff30);box-shadow:0 30px 100px #0008,0 0 65px color-mix(in srgb,var(--accent-amethyst-500,#7755dc) 13%,transparent),inset 0 1px #ffffff12;transform:rotateX(var(--guard-rx,0deg)) rotateY(var(--guard-ry,0deg));transition:transform .2s ease;scrollbar-width:none}
+.cbLinkGuard::-webkit-scrollbar,.cbLinkAddress::-webkit-scrollbar{display:none}
+.cbLinkArtwork{position:relative;width:160px;height:150px;margin:0 auto 16px;display:grid;place-items:center;isolation:isolate}
+.cbLinkArtwork::before{content:'';position:absolute;inset:16px -14px -6px;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--accent-amethyst-400,#ad83ff) 35%,transparent),color-mix(in srgb,var(--accent-blue-400,#6bd5f0) 13%,transparent) 48%,transparent 72%);filter:blur(12px);z-index:-1}
+.cbLinkArtwork img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 10px 16px #0004)}
+.cbLinkAddress{max-height:min(180px,25dvh);padding:13px 15px;font-size:12px;line-height:1.8;scrollbar-width:none;user-select:text;touch-action:pan-y;background:color-mix(in srgb,var(--surface-0,#080b16) 55%,transparent);border:1px solid var(--stroke-soft,#ffffff15);text-align:start}
+.cbLinkGuard .cbRemember{gap:10px;margin:20px 0}
+.cbAnimatedCheck{position:relative;display:inline-grid;place-items:center;width:22px;height:22px;flex:0 0 22px}
+.cbLinkGuard .cbAnimatedCheck input{appearance:none;width:22px;height:22px;margin:0;border-radius:7px;border:1px solid color-mix(in srgb,var(--text-muted,#a4adc4) 36%,transparent);background:var(--surface-0,#0b1020);cursor:pointer;transition:background .22s,border-color .22s,box-shadow .22s}
+.cbAnimatedCheck svg{position:absolute;width:17px;height:17px;fill:none;stroke:white;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.cbAnimatedCheck path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .32s cubic-bezier(.4,0,.2,1)}
+.cbLinkGuard .cbAnimatedCheck input:checked{background:var(--accent-amethyst-500,#8059db);border-color:transparent;box-shadow:0 0 14px color-mix(in srgb,var(--accent-amethyst-400,#ad83ff) 25%,transparent);animation:cbCheckPress .3s ease}
+.cbAnimatedCheck input:checked+svg path{stroke-dashoffset:0}
+.cbAnimatedCheck input:focus-visible{outline:2px solid var(--accent-amethyst-300,#c2a6ff);outline-offset:4px}
+@keyframes cbCheckPress{40%{transform:scale(.84)}75%{transform:scale(1.08)}to{transform:scale(1)}}
+.cbLinkGuardActions>a{background:var(--control-gradient,linear-gradient(135deg,#8559db,#627fe5));box-shadow:0 7px 22px color-mix(in srgb,var(--accent-amethyst-500,#8059db) 22%,transparent)}
+.cbLinkGuardActions>*{transition:translate .18s,filter .18s;cursor:pointer}.cbLinkGuardActions>*:hover{translate:0 -2px;filter:brightness(1.08)}
+/* Do not let moving card lights paint hairlines over editable fields. */
+.tgShell .profileEditor :is(.settingsProfile,.settingsBlock)[data-cursor-active=true]{transform:none!important}
+.tgShell .profileEditor :is(input,textarea){background:var(--surface-1)!important;background-image:none!important;box-shadow:none!important;isolation:isolate}
+.tgShell .profileEditor .settingsBlock::before{z-index:-1!important;border:0!important;mask:none!important}
+.tgShell .profileEditor>.settingsProfile{z-index:2}.tgShell .profileEditor>.settingsBlock{z-index:1}
+.tgShell .profileEditor .settingsMeta{background-image:none!important}
+.tgShell .loginVerificationSettings{min-width:0;overflow:visible}
+.cbMovieNotice{overflow:visible!important;max-height:none!important;flex-shrink:0;min-height:0;scrollbar-width:none;overflow-wrap:anywhere;line-height:1.65}
+.cbMovieReadiness{overflow:visible!important;max-height:none!important;flex-wrap:wrap}
+/* Polished compact notices, with the same SVG family as the site. */
+.appToast{padding:13px 15px;border-radius:18px;gap:12px;max-width:min(420px,calc(100vw - 28px));background:linear-gradient(135deg,color-mix(in srgb,var(--accent-amethyst-400,#ad83ff) 10%,var(--surface-2,#192134)),var(--surface-1,#101526));border-color:var(--stroke-strong,#ffffff26);box-shadow:0 15px 45px #0005,inset 0 1px #ffffff12}
+.appToast .toastSymbol{width:34px;height:34px;border:0;border-radius:12px;background:color-mix(in srgb,currentColor 12%,transparent)}
+.toastSymbol svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.appToast button{width:28px;height:28px;display:grid;place-items:center;border-radius:50%}.appToast button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+/* Mobile landscape gets an actual layout instead of an orientation blocker. */
+.portraitChatGuard{display:none!important}
+@media(max-width:950px) and (orientation:landscape) and (max-height:600px){
+ .tgShell[data-workspace-page][data-color-theme]{height:100dvh!important;min-height:0!important;grid-template-columns:64px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;padding-bottom:0!important}
+ .tgShell[data-workspace-page][data-color-theme] .tgAppRail{display:flex!important;position:relative!important;inset:auto!important;width:64px!important;height:100dvh!important;flex-direction:column!important;padding:6px!important;gap:4px;overflow-y:auto;overflow-x:hidden}
+ .tgShell[data-workspace-page][data-color-theme] .tgAppRail button{min-height:38px!important;width:46px!important;flex-shrink:0;margin:0!important}.tgShell[data-workspace-page][data-color-theme] .tgAppRail button .railLabel{display:none}
+ .tgShell[data-workspace-page][data-color-theme] .tgMain{grid-column:2!important;grid-row:1!important;min-width:0;height:100dvh!important;max-height:100dvh!important}
+ .tgShell[data-workspace-page][data-color-theme] .workspacePanel{max-height:100dvh!important;padding-bottom:16px!important}.tgShell[data-workspace-page][data-color-theme] .workspacePanel>header{min-height:52px!important}
+ .tgShell[data-workspace-page][data-color-theme] .workspacePanel.profileEditor{grid-template-columns:minmax(170px,.75fr) minmax(260px,1.4fr)!important;gap:14px!important;padding:0 14px 16px!important}
+ .tgShell[data-workspace-page][data-color-theme] .profileEditor>.settingsProfile{grid-column:1!important;width:100%;padding:18px 12px!important}.tgShell[data-workspace-page][data-color-theme] .profileEditor>.settingsBlock{grid-column:2!important;margin:0!important;width:100%!important}.tgShell[data-workspace-page][data-color-theme] .profileEditor>header{grid-column:1/-1!important}
+ .tgShell[data-workspace-page][data-color-theme] .profileEditor .settingsAvatar{width:82px!important;height:82px!important}.tgShell[data-workspace-page][data-color-theme] .profileEditor h4{font-size:22px!important}
+ .tgShell[data-workspace-page][data-color-theme]>.tgSidebar.open{inset:0 0 0 64px!important;width:auto!important}
+ .tgShell[data-workspace-page][data-color-theme] .tgRailPrimary{display:flex!important;flex-direction:column!important;width:100%;gap:4px}.tgShell[data-workspace-page][data-color-theme] .tgAppRail .tgRailLabel{display:none!important}
+ .tgShell[data-workspace-page][data-color-theme]>.tgSidebar.open{height:100dvh!important;max-height:100dvh!important;max-width:none!important;min-height:0!important;width:auto!important}
+ .tgShell[data-workspace-page][data-color-theme][data-chat-list-open=true]>.tgMain:not(.sectionMain){visibility:hidden}
+ .tgShell[data-workspace-page][data-color-theme]>.tgMain:not(.sectionMain){grid-template-rows:60px minmax(0,1fr) auto!important}
+ .tgShell[data-workspace-page][data-color-theme] .tgChatRow{min-width:0!important;max-width:100%!important}
+ .tgShell[data-workspace-page][data-color-theme] .chatMeta,.tgShell[data-workspace-page][data-color-theme] .chatPreviewRow{min-width:0!important;overflow:hidden}
+ .tgShell[data-workspace-page][data-color-theme] .chatPreviewRow p{min-width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .cbLinkGuard{display:grid;grid-template-columns:110px 1fr;column-gap:18px;align-items:center;width:min(660px,100%);padding:18px;max-height:calc(100dvh - 24px)}
+ .cbLinkArtwork{grid-column:1;grid-row:1/4;width:110px;height:120px;margin:0}.cbLinkArtwork img{width:110px;height:120px}.cbLinkGuard h2,.cbLinkGuard p,.cbLinkAddress{grid-column:2}.cbLinkGuard h2{font-size:18px}.cbLinkGuard p{font-size:11px;margin-bottom:8px}.cbLinkAddress{max-height:80px}.cbLinkGuard .cbRemember,.cbLinkGuardActions{grid-column:1/-1}.cbLinkGuard .cbRemember{margin:12px 0}
+}
+@media(prefers-reduced-motion:reduce){.cbFloatingMenu,.tgShell details[open]>*:not(summary),.cbAnimatedCheck input:checked{animation:none!important}.cbChevron,.cbAnimatedCheck path,.cbLinkGuard,.cbLinkGuardActions>*{transition:none!important}.cbLinkGuard{transform:none!important}}
+html[data-render-quality=low] :is(.cbFloatingMenu,.cbLinkGuard){animation:none;backdrop-filter:none;transform:none}
+html[data-render-quality=low] .tgShell details[open]>*:not(summary){animation:none!important}
+.tgShell[data-wallpaper=custom] .tgMain:not(.sectionMain)::before{mask-image:none!important;background-image:var(--custom-wallpaper)!important;background-position:center!important;background-size:var(--custom-wallpaper-size,cover)!important;background-repeat:var(--custom-wallpaper-repeat,no-repeat)!important;filter:none!important;mix-blend-mode:normal!important;opacity:1!important}
+.tgShell[data-wallpaper=custom] .tgMain:not(.sectionMain)::after{background:linear-gradient(#0002,#0004)!important}
+.wallpaperCard>.secondaryBtn{margin-top:16px}
+.wallpaperCropBack{position:fixed;inset:0;z-index:30000;display:grid;place-items:center;padding:16px;background:#040713c9;backdrop-filter:blur(12px)}
+.wallpaperCrop{width:min(700px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;background:var(--surface-1,#12182a);border:1px solid var(--stroke-strong,#ffffff30);border-radius:24px;padding:22px;box-shadow:0 30px 80px #0007;color:var(--text-primary,#edf4ff)}
+.wallpaperCrop header,.wallpaperCrop footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.wallpaperCrop h3{margin:0;font-size:18px}.wallpaperCrop p{font-size:13px;color:var(--text-secondary);line-height:1.8}.wallpaperCrop button{font:inherit;color:inherit;border:1px solid var(--stroke-soft);border-radius:12px;background:var(--surface-2);padding:10px 15px;cursor:pointer}
+.wallpaperCrop:focus{outline:none}.wallpaperCrop input[type=range]{accent-color:var(--accent-amethyst-400)}
+.wallpaperCropBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,.8fr);gap:24px;align-items:center}.wallpaperCropFrame{position:relative;overflow:hidden;max-height:48dvh;max-width:100%;width:auto;justify-self:center;border:1px solid var(--stroke-strong);border-radius:16px;background:var(--surface-0);touch-action:none;cursor:grab;min-width:100px;min-height:100px}.wallpaperCropFrame:active{cursor:grabbing}.wallpaperCropFrame img{position:absolute;left:50%;top:50%;max-width:none;pointer-events:none;user-select:none}.wallpaperCropGuides{position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.1%,#ffffff38 33.3%,transparent 33.5%,transparent 66.4%,#ffffff38 66.6%,transparent 66.8%),linear-gradient(transparent 33.1%,#ffffff38 33.3%,transparent 33.5%,transparent 66.4%,#ffffff38 66.6%,transparent 66.8%);pointer-events:none}
+.wallpaperCropControls{display:grid;gap:20px;min-width:0}.wallpaperCropControls label{display:grid;gap:10px;font-size:13px}.wallpaperCropControls input{width:100%}.wallpaperCrop footer{margin-top:20px;justify-content:flex-end}.wallpaperCrop button:disabled{opacity:.5;cursor:default}
+.uploadPreparationProgress{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--accent-amethyst-400) 8%,var(--surface-1));font-size:12px}.uploadPreparationProgress small{font-size:11px;color:var(--text-muted);line-height:1.7}.uploadPreparationProgress progress{width:100%;height:5px;accent-color:var(--accent-amethyst-400)}
+@media(max-width:520px){.wallpaperCropBody{grid-template-columns:1fr}.wallpaperCropFrame{max-height:35dvh}.wallpaperCropControls{gap:12px}.wallpaperCrop{padding:18px}.wallpaperCropBody{gap:16px}}
+
+/* Wallpaper gallery and its upload action share a responsive, vertically centered row. */
+.wallpaperBody{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;direction:rtl}
+.wallpaperBody .wallpaperGrid{min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))}
+.wallpaperActions{align-self:center;max-width:120px}.wallpaperActions .secondaryBtn{white-space:normal;width:100%;line-height:1.7}
+.wallpaperPersonal{position:relative;min-width:0}.wallpaperPersonal .wallpaperOption{width:100%;height:100%;padding-bottom:45px}
+.wallpaperRemove{position:absolute;bottom:7px;inset-inline:7px;display:flex;justify-content:center;padding:6px;border-radius:9px;font:inherit;font-size:11px;cursor:pointer}
+.wallpaperRemove:disabled{opacity:.65;cursor:wait}
+:where(button,[role=button],[role=radio],[role=switch],.settingsCard,.settingsQualityCard,.tgChatRow){-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:where(input,textarea,[contenteditable=true],[contenteditable=true] *,.msgText,.msgText *){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+@media(max-width:480px){.wallpaperBody{gap:10px}.wallpaperActions{max-width:88px}.wallpaperBody .wallpaperGrid{grid-template-columns:repeat(auto-fit,minmax(min(98px,100%),1fr))}.wallpaperActions .secondaryBtn{font-size:11px;padding:10px 8px}}
+.appDownloadBack{position:fixed;inset:0;z-index:32000;display:grid;place-items:center;padding:18px;background:#030610b8;backdrop-filter:blur(14px)}
+.appDownloadDialog{position:relative;box-sizing:border-box;width:min(600px,100%);max-height:calc(100dvh - 36px);overflow:auto;padding:24px;text-align:center;border:1px solid var(--stroke-strong,#ffffff30);border-radius:26px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--accent-amethyst-400) 17%,transparent),transparent 65%),var(--surface-1,#12152a);color:var(--text-primary);box-shadow:0 28px 90px #0008}
+.appDownloadClose{position:absolute;top:14px;inset-inline-end:14px;display:grid!important;place-items:center!important;box-sizing:border-box;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;line-height:1!important;border-radius:50%;border:1px solid var(--stroke-soft);background:var(--surface-2);color:inherit;cursor:pointer}
+.appDownloadClose svg{display:block;width:20px!important;height:20px!important;margin:0!important;transform:none!important}
+.tgShell:is([data-render-quality="high"],[data-render-quality="ultra"]) .appDownloadDialog{animation:appDownloadPop 260ms cubic-bezier(.2,.8,.2,1)}
+.tgShell[data-render-quality="medium"] .appDownloadDialog{animation:appDownloadFade 140ms ease-out}
+.tgShell[data-render-quality="ultra"] .appDownloadClose:active{transform:scale(.9);transition:transform 100ms ease-out}
+@keyframes appDownloadPop{0%{opacity:0;transform:translateY(16px) scale(.94)}80%{opacity:1;transform:translateY(-1px) scale(1.005)}100%{opacity:1;transform:none}}
+@keyframes appDownloadFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tgShell .appDownloadDialog{animation:none!important}.tgShell .appDownloadClose:active{transform:none;transition:none}}
+.appDownloadMascot{height:220px;width:220px;max-width:70%;object-fit:contain;display:block;margin:0 auto 12px}.appDownloadDialog h2{font-size:22px;margin:8px 0}.appDownloadDialog p{color:var(--text-secondary);font-size:13px;line-height:1.9;margin:8px auto 20px;max-width:430px}
+.appDownloadChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.appDownloadChoice{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;position:relative;border:1px solid var(--stroke-strong);border-radius:18px;background:var(--surface-2);color:inherit;padding:20px 10px;text-decoration:none;min-width:0;transition:border-color .18s,background .18s}
+.appDownloadChoice[data-recommended=true],.appDownloadChoice:hover{border-color:var(--accent-amethyst-400);background:color-mix(in srgb,var(--accent-amethyst-400) 12%,var(--surface-2))}.appDownloadChoice svg{width:34px;height:34px;color:var(--accent-amethyst-400)}.appDownloadChoice strong{font-size:13px}.appDownloadChoice small{font-size:11px;color:var(--text-secondary)}.appDownloadChoice span{font-size:10px;color:var(--accent-amethyst-300)}.appDownloadLater{margin-top:20px;min-width:120px}
+@media(max-width:480px){.appDownloadDialog{padding:20px 14px}.appDownloadMascot{height:180px}.appDownloadDialog h2{font-size:19px}.appDownloadChoice{padding:16px 6px}.appDownloadChoice strong{font-size:11px}.wallpaperBody .wallpaperGrid{grid-template-columns:repeat(auto-fit,minmax(min(74px,100%),1fr));gap:8px}.wallpaperBody .wallpaperThumb{height:48px}.wallpaperBody .wallpaperOption{padding:7px;font-size:11px}}
+@media(max-height:560px) and (orientation:landscape){.appDownloadDialog{padding-inline-start:190px;min-height:260px}.appDownloadMascot{position:absolute;inset-inline-start:12px;top:40px;width:160px;height:200px}.appDownloadDialog h2{font-size:17px}.appDownloadChoice{padding:12px 6px}}
+.nativeApplicationSettings h4{margin:0 0 10px}.nativeApplicationSettings p,.nativePreferenceRow small{font-size:13px;line-height:1.8;color:var(--text-secondary)}.nativePreferenceRow{display:flex;align-items:center;justify-content:space-between;gap:20px}.nativePreferenceRow>div{display:grid;gap:8px;min-width:0}.nativePreferenceRow button{flex-shrink:0;min-width:72px;border:1px solid var(--stroke-strong);border-radius:14px;background:var(--surface-1);color:var(--text-primary);padding:10px}.nativePreferenceRow button[aria-checked=true]{background:var(--accent-amethyst-500);color:var(--on-control,#fff)}.nativeDownloadDirectory{overflow-wrap:anywhere;unicode-bidi:plaintext;padding:12px;background:var(--surface-0);border-radius:12px}.nativePreferenceActions{display:flex;flex-wrap:wrap;gap:10px}.nativeApplicationSettings .resetUnsavedChoice{margin-top:18px}html[data-native-workspace] *{-webkit-tap-highlight-color:transparent!important}html[data-native-workspace] :is(button,[role=button],[role=radio],[role=switch],.tgChatRow) *{-webkit-user-select:none;user-select:none}

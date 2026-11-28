@@ -1,0 +1,93 @@
+.introDebug {position:fixed;left:14px;bottom:16px;z-index:18000;font-family:inherit;direction:ltr}
+.introDebugTrigger {display:flex;align-items:center;gap:7px;border:1px solid #b99aff66;border-radius:12px;background:#191426ed;color:#e8dcff;padding:9px 12px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px #0005}
+.introDebugTrigger span {font-size:20px;line-height:16px;color:#cfb2ff}
+.introDebugMenu {width:210px;padding:10px;margin-bottom:8px;background:#191426;border:1px solid #b99aff55;border-radius:16px;box-shadow:0 10px 28px #0007}
+.introDebugMenu strong {display:block;padding:6px 8px;font-size:11px;color:#baa2e8}
+.introDebugMenu button {display:block;width:100%;text-align:start;direction:rtl;background:transparent;border:0;border-radius:9px;color:#f2ecff;padding:12px 9px;font:inherit;font-size:12px;cursor:pointer}
+.introDebugMenu button:hover,.introDebugMenu button:focus-visible {background:#8c5ed02b}
+.brandIntro {position:fixed;inset:0;z-index:30000;display:grid;place-items:center;isolation:isolate;background:#09070f;color:#f8f3ff;overflow:hidden;animation:introExit calc(var(--intro-exitDuration) * var(--intro-scale)) calc(var(--intro-exitStart) * var(--intro-scale)) ease-in both}
+.introAmbient {position:absolute;inset:0;z-index:-1;overflow:hidden;contain:paint;pointer-events:none}
+.introAmbient::after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,transparent 18%,#09070f80 85%)}
+.introLight {--intro-light-peak:.95;position:absolute;left:50%;top:calc(50% + clamp(62px,12vmin,120px));width:clamp(300px,58vmin,700px);height:clamp(260px,48vmin,580px);border-radius:50%;opacity:0}
+.introLightPurple {background:radial-gradient(ellipse,#af3ef65c,#802dcc2b 33%,transparent 69%);animation:introPurpleApproach calc(var(--intro-lightApproachDuration) * var(--intro-scale)) calc(var(--intro-lightStart) * var(--intro-scale)) cubic-bezier(.25,.1,.25,1) both,introPurpleSettle calc(var(--intro-lightSettleDuration) * var(--intro-scale)) calc(var(--intro-wordStart) * var(--intro-scale)) cubic-bezier(.2,.7,.2,1) forwards}
+.introLightCyan {background:radial-gradient(ellipse,#16d8f95c,#147ca82b 34%,transparent 69%);animation:introCyanApproach calc(var(--intro-lightApproachDuration) * var(--intro-scale)) calc(var(--intro-lightStart) * var(--intro-scale)) cubic-bezier(.25,.1,.25,1) both,introCyanSettle calc(var(--intro-lightSettleDuration) * var(--intro-scale)) calc(var(--intro-wordStart) * var(--intro-scale)) cubic-bezier(.2,.7,.2,1) forwards}
+.introLightMeeting {position:absolute;left:50%;top:calc(50% + clamp(62px,12vmin,120px));width:44vmin;height:28vmin;margin:-14vmin 0 0 -22vmin;background:radial-gradient(ellipse,#8878dc38,transparent 68%);opacity:0;animation:introMeetingBloom calc(.85s * var(--intro-scale)) calc(var(--intro-wordStart) * var(--intro-scale)) ease-out both}
+.introLightPulse {--pulse-color:#43d8f8;position:absolute;left:50%;top:43%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;background:radial-gradient(circle,transparent 18%,color-mix(in srgb,var(--pulse-color) 19%,transparent) 43%,transparent 69%);opacity:0;animation:introLightBeat calc(1.05s * var(--intro-scale)) calc(var(--pulse-delay) * var(--intro-scale)) ease-out both}
+.introLightPulse1 {--pulse-color:#8b79ff}
+.introLightPulse2 {--pulse-color:#dd67ff}
+.brandIntro[data-quality="medium"] .introLight {--intro-light-peak:.5}
+.brandIntro[data-quality="medium"] :is(.introLightMeeting,.introLightPulse) {display:none}
+.introComposition {display:grid;justify-items:center;gap:24px;transform:translateY(-10px)}
+.introLogoStage {position:relative;isolation:isolate;width:clamp(180px,33vmin,310px);aspect-ratio:1;transform-origin:center;transform:rotate(var(--intro-neutral-angle));animation:introLogoTilt calc(var(--intro-tiltDuration) * var(--intro-scale)) calc(var(--intro-tiltStart) * var(--intro-scale)) cubic-bezier(.2,.7,.2,1) forwards}
+.introLogo {position:relative;z-index:1;display:block;width:100%;height:auto;overflow:visible}
+.introLogoHalo {position:absolute;inset:-38%;z-index:0;pointer-events:none;background-image:radial-gradient(ellipse closest-side at center,#09d7f24d,transparent 100%),radial-gradient(ellipse closest-side at center,#c248f34d,transparent 100%),radial-gradient(ellipse closest-side at center,#5969f52b,transparent 100%);background-size:68% 92%,68% 92%,80% 80%;background-position:left center,right center,center bottom;background-repeat:no-repeat;opacity:0;animation:introLogoHalo calc(var(--intro-tiltDuration) * var(--intro-scale)) calc(var(--intro-tiltStart) * var(--intro-scale)) ease-out forwards}
+.brandIntro[data-quality="medium"] .introLogoHalo {display:none}
+.introTrace {fill:none;stroke:#b956df;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:introTrace calc(var(--intro-traceDuration) * var(--intro-scale)) calc(var(--intro-traceStart) * var(--intro-scale)) linear forwards,introHide calc(var(--intro-fillDuration) * var(--intro-scale)) calc(var(--intro-fillStart) * var(--intro-scale)) ease-in-out forwards}
+.introTraceTip {fill:none;stroke:#f0caff;stroke-width:15;stroke-linecap:round;stroke-dasharray:.014 .986;stroke-dashoffset:1;opacity:0;animation:introTrace calc(var(--intro-traceDuration) * var(--intro-scale)) calc(var(--intro-traceStart) * var(--intro-scale)) linear forwards,introTipLight calc(var(--intro-traceDuration) * var(--intro-scale)) calc(var(--intro-traceStart) * var(--intro-scale)) ease-in-out both}
+.introDot {opacity:0;transform:scale(0);transform-box:view-box;animation:introDotPop calc(.42s * var(--intro-scale)) calc(var(--dot-delay) * var(--intro-scale)) cubic-bezier(.22,.8,.3,1) forwards,introHide calc(var(--intro-fillDuration) * var(--intro-scale)) calc(var(--intro-fillStart) * var(--intro-scale)) ease-in-out forwards}
+.introSpark {fill:none;stroke:#fff8;stroke-width:8;stroke-linecap:round;animation:introHide calc(.27s * var(--intro-scale)) calc(var(--dot-delay) * var(--intro-scale)) ease-out forwards}
+.introOriginal {opacity:0;animation:introFade calc(var(--intro-fillDuration) * var(--intro-scale)) calc(var(--intro-fillStart) * var(--intro-scale)) ease-in-out forwards}
+.introGloss {display:none;pointer-events:none}
+.brandIntro:is(:is([data-quality="high"],[data-quality="ultra"]),[data-quality="medium"]) .introGloss {display:block}
+.brandIntro[data-quality="medium"] .introGloss {opacity:.65}
+.introGlossSweep {opacity:0;animation:introGlossPass calc(var(--intro-tiltDuration) * var(--intro-scale)) calc(var(--intro-tiltStart) * var(--intro-scale)) cubic-bezier(.2,.7,.3,1) both}
+.brandIntro:is([data-quality="high"],[data-quality="ultra"]) .introOriginal {filter:drop-shadow(0 0 15px #7851b838)}
+.introWordmark {position:relative;isolation:isolate;font-family:var(--font-body,Arial),sans-serif;font-size:clamp(36px,6vmin,58px);font-weight:750;letter-spacing:-1.5px;line-height:1.15;opacity:0;transform:translateY(12px);animation:introWord calc(var(--intro-wordDuration) * var(--intro-scale)) calc(var(--intro-wordStart) * var(--intro-scale)) cubic-bezier(.2,.8,.2,1) forwards}
+.introWordmarkLetters {position:relative;z-index:1;display:block}
+.introAppIdentity{position:absolute;top:calc(100% + 28px);display:grid;justify-items:center;gap:8px;direction:ltr;pointer-events:none}
+.introNativeWordmark{display:flex;align-items:baseline;justify-content:center;gap:.24em;direction:ltr;white-space:nowrap}
+.brandIntro .introNativeWordmark{animation:introWord calc(var(--intro-wordDuration) * var(--intro-scale)) calc(var(--intro-wordStart) * var(--intro-scale)) cubic-bezier(.2,.8,.2,1) forwards,introHide calc(var(--intro-exitDuration) * var(--intro-scale)) calc(var(--intro-exitStart) * var(--intro-scale)) ease-out forwards,introNativeShift calc(.6s * var(--intro-scale)) calc(var(--intro-appStart) * var(--intro-scale)) cubic-bezier(.22,.75,.25,1) both}
+@keyframes introNativeShift{from{translate:var(--intro-suffix-offset,0px) 0}to{translate:0 0}}
+.introAppName{color:transparent;background:linear-gradient(115deg,#bd63ff 6%,#795aff 42%,#347fff 70%,#19d8e8 100%);background-clip:text;-webkit-background-clip:text}
+.introAppName,.introAppIdentity>small{opacity:0;transform:translateY(8px);animation:introWord calc(.5s * var(--intro-scale)) calc(var(--intro-appStart) * var(--intro-scale)) ease-out forwards}
+.introAppName{font-size:.72em;font-weight:650;letter-spacing:-.035em}
+.introAppName{animation-delay:calc((var(--intro-appStart) + .15s) * var(--intro-scale))}
+.introAppIdentity>small{font-size:12px;letter-spacing:.08em;color:#b9b5d5;animation-delay:calc((var(--intro-appStart) + .45s) * var(--intro-scale))}
+.brandIntro:not([data-phase="intro"]) .introAppIdentity{display:none}
+.introReduced :is(.introAppIdentity>*,.introAppName){animation:none;opacity:1;transform:none}
+.introReduced .introNativeWordmark{translate:0 0!important}
+/* No floor panel: only reflected lettering and feathered light. */
+.introWordmarkReflection,.introWordmarkLightCatch,.introWordmarkFlare {display:none;position:absolute;pointer-events:none}
+.brandIntro:is(:is([data-quality="high"],[data-quality="ultra"]),[data-quality="medium"]) :is(.introWordmarkFlare,.introWordmarkLightCatch) {display:block}
+.brandIntro:is(:is([data-quality="high"],[data-quality="ultra"]),[data-quality="medium"]) .introWordmarkReflection {display:block}
+.brandIntro[data-quality="medium"] .introWordmarkReflection {filter:none;color:#c9e6ff99}
+.introWordmarkReflection {inset:0;top:calc(162% - 5px);height:100%;transform:scaleY(-.62);transform-origin:center 0;color:#c9e6ff;opacity:0;filter:blur(.7px);mask-image:linear-gradient(to top,#0009,transparent 75%);animation:introFloorReflection calc(var(--intro-tiltDuration) * var(--intro-scale)) calc(var(--intro-tiltStart) * var(--intro-scale)) ease-in-out both}
+.introWordmarkLightCatch {inset:0;z-index:2;color:transparent;background-image:radial-gradient(ellipse 50px 24px at center bottom,#fff 0%,#d8eeff99 22%,transparent 100%);background-size:250% 100%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text;opacity:0;animation:introLetterLight calc(var(--intro-tiltDuration) * var(--intro-scale)) calc(var(--intro-tiltStart) * var(--intro-scale)) linear both}
+.introWordmarkFlare {left:0;right:0;top:calc(100% - 7px);height:1px;z-index:3}
+.introWordmarkLightSource {position:absolute;left:-10%;top:0;width:3px;height:3px;opacity:0;background:#fff;box-shadow:0 0 6px 2px #fff,0 0 15px 6px #d8eeff99,0 0 34px 11px #9dccff33;border-radius:50%;animation:introWordmarkShine calc(var(--intro-tiltDuration) * var(--intro-scale)) calc(var(--intro-tiltStart) * var(--intro-scale)) linear both}
+.introWordmarkLightSource::before {content:"";position:absolute;width:240px;height:7px;left:-118.5px;top:-2px;background:radial-gradient(ellipse closest-side,#fff9,#d5ebff38 28%,transparent 100%)}
+.introWordmarkLightSource::after {content:"";position:absolute;width:215px;height:60px;left:-106px;top:1px;background:radial-gradient(ellipse closest-side,#c2e3ff30,#9fcdff12 40%,transparent 100%);transform:skewX(-18deg);filter:blur(2px)}
+.brandIntro[data-quality="medium"] .introWordmarkLightSource {box-shadow:0 0 7px 2px #fff9,0 0 20px 6px #b9ddff44}
+.brandIntro[data-quality="medium"] .introWordmarkLightSource::after {height:36px;width:140px;left:-68.5px;filter:none;opacity:.6}
+.introSkip {position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));border:1px solid #b9a3d333;border-radius:99px;background:#ffffff06;color:#cbbfdb;padding:10px 16px;font:inherit;font-size:12px;cursor:pointer}
+.introSkip:focus-visible,.introDebug button:focus-visible {outline:2px solid #c7a0f9;outline-offset:3px}
+.brandIntro[data-quality="low"] :is(.introAmbient,.introTraceTip,.introLogoHalo) {display:none}
+.introReduced {animation:none}
+.introReduced :is(.introTrace,.introTraceTip,.introDot,.introAmbient,.introGloss,.introLogoHalo,.introWordmarkFlare,.introWordmarkReflection,.introWordmarkLightCatch) {display:none!important;animation:none!important}
+.introReduced .introLogoStage {animation:none!important;transform:none}
+.introReduced .introOriginal {animation:none!important;opacity:1;filter:none!important}
+.introReduced .introWordmark {animation:none!important;opacity:1;transform:none}
+@keyframes introTrace {0% {stroke-dashoffset:1}12.5% {stroke-dashoffset:.94}40.625% {stroke-dashoffset:.64}68.75% {stroke-dashoffset:.3}100% {stroke-dashoffset:0}}
+@keyframes introDotPop {0% {opacity:0;transform:scale(0)}60% {opacity:1;transform:scale(1.18)}100% {opacity:1;transform:scale(1)}}
+@keyframes introFade {to {opacity:1}}
+@keyframes introHide {to {opacity:0}}
+@keyframes introWord {to {opacity:1;transform:translateY(0)}}
+@keyframes introExit {from {opacity:1}to {opacity:0}}
+@keyframes introLogoTilt {from {transform:rotate(var(--intro-neutral-angle))}to {transform:rotate(0deg)}}
+@keyframes introLogoHalo {0% {opacity:0;transform:scale(.88)}60% {opacity:.85;transform:scale(1.08)}100% {opacity:.6;transform:scale(1)}}
+@keyframes introTipLight {0%,100% {opacity:0}5%,90% {opacity:.9}}
+@keyframes introGlossPass {0% {opacity:0;transform:translateX(-80px)}12% {opacity:1}82% {opacity:1}100% {opacity:0;transform:translateX(1720px)}}
+@keyframes introWordmarkShine {0% {opacity:0;left:-10%}12% {opacity:.6}35% {opacity:1}70% {opacity:.85}100% {opacity:0;left:110%}}
+@keyframes introLetterLight {0% {opacity:0;background-position:100% 0}12%,80% {opacity:1}100% {opacity:0;background-position:0% 0}}
+@keyframes introFloorReflection {0% {opacity:0}25% {opacity:.23}65% {opacity:.18}100% {opacity:.07}}
+@keyframes introPurpleApproach {0% {opacity:0;transform:translate(calc(-50% - 60vw),-50%) scale(.8)}18% {opacity:var(--intro-light-peak)}100% {opacity:var(--intro-light-peak);transform:translate(-50%,-50%) scale(1)}}
+@keyframes introCyanApproach {0% {opacity:0;transform:translate(calc(-50% + 60vw),-50%) scale(.8)}18% {opacity:var(--intro-light-peak)}100% {opacity:var(--intro-light-peak);transform:translate(-50%,-50%) scale(1)}}
+@keyframes introPurpleSettle {0% {opacity:var(--intro-light-peak);transform:translate(-50%,-50%) scale(1)}30% {opacity:var(--intro-light-peak);transform:translate(calc(-50% + 19vw),-50%) scale(1.05)}100% {opacity:calc(var(--intro-light-peak) * .65);transform:translate(calc(-50% + 32vw),calc(-50% - 27vh)) scale(1.35)}}
+@keyframes introCyanSettle {0% {opacity:var(--intro-light-peak);transform:translate(-50%,-50%) scale(1)}30% {opacity:var(--intro-light-peak);transform:translate(calc(-50% - 19vw),-50%) scale(1.05)}100% {opacity:calc(var(--intro-light-peak) * .65);transform:translate(calc(-50% - 32vw),calc(-50% + 17vh)) scale(1.35)}}
+@keyframes introMeetingBloom {0% {opacity:0;transform:scale(.75)}25% {opacity:.7}100% {opacity:0;transform:scale(1.6)}}
+@keyframes introLightBeat {0% {opacity:0;transform:scale(.55)}25% {opacity:.85}100% {opacity:0;transform:scale(3.8)}}
+@media(max-width:920px){.introDebug{bottom:calc(80px + env(safe-area-inset-bottom));left:10px}.introComposition{gap:20px}}
+@media(max-width:920px){.introDebug{bottom:calc(148px + env(safe-area-inset-bottom))}}
+
+.brandIntro[data-paused="true"],.brandIntro[data-paused="true"] *,.brandIntro[data-paused="true"] *::before,.brandIntro[data-paused="true"] *::after{animation-play-state:paused!important}
+.introLogo{shape-rendering:geometricPrecision}

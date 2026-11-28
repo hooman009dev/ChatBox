@@ -1,0 +1,19 @@
+/* Foregrounds belong to the selected solid fill, rather than to the surrounding dark page. */
+[data-color-theme]{--on-accent:#ffffff;--on-secondary:#080b10;--on-control:#080b10;--on-saved:#080b10}
+[data-color-theme=cyan],[data-color-theme=rose],[data-color-theme=orange],[data-color-theme=green],[data-color-theme=aurora],[data-color-theme=red],[data-color-theme=sunset]{--on-accent:#080b10}
+[data-color-theme=black_glass]{--on-accent:#ffffff}
+.tgShell .groupSearchList>button:is(.selected,:hover){color:var(--on-secondary,#080b10)!important}
+.tgShell .groupSearchList>button:is(.selected,:hover) :is(.groupUserMeta,.groupUserMeta strong,.groupUserMeta span,em){color:inherit!important;opacity:1}
+.tgShell .groupSelectedList button,.tgShell .groupSelectedList button :is(span,small){color:var(--on-secondary,#080b10)!important}
+.cbLinkGuard .cbAnimatedCheck input:checked+svg{stroke:var(--on-accent,#ffffff)}
+.tgShell .avatarPresetGrid b,.tgShell .chatUnreadBadge{color:var(--on-accent,#ffffff)!important}
+.tgShell .settingsToggleBtn.active>span{background:var(--on-accent,#ffffff)!important}
+.tgShell .callQualityControl button[aria-pressed=true]{color:var(--on-accent,#ffffff)}
+input[type=checkbox]:checked{background:var(--accent-amethyst-500)!important;color:var(--on-accent,#ffffff)!important}
+.tgShell input[type=checkbox]:checked::before,input[type=checkbox]:checked::after{border-color:var(--on-accent,#ffffff)!important}
+.tgShell input[type=checkbox]:checked::after{content:none!important}
+.cbAnimatedCheck input::before,.cbAnimatedCheck input::after{content:none!important;display:none!important}
+.tgShell .languageSegmented button:is(.active,:hover){color:var(--on-control,#080b10)!important}
+.tgShell :is(.newFab,.notificationBell),.tgShell .sendCircle:not(.rec){color:var(--on-control,#080b10)!important}
+.tgShell .savedMessagesAvatar{color:var(--on-saved,#080b10)!important}
+.tgShell .savedMessagesIcon{stroke:var(--on-saved,#080b10)!important}

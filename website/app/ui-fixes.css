@@ -1,0 +1,335 @@
+/* Shared controls: no platform scrollbar arrows, including admin pages. */
+*::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button:single-button,
+*::-webkit-scrollbar-button:double-button { display:none!important;width:0!important;height:0!important }
+*::-webkit-scrollbar-corner { background:transparent }
+*::-webkit-scrollbar-track { border-radius:999px;background:color-mix(in srgb,var(--surface-2,#171923) 90%,transparent) }
+*::-webkit-scrollbar-thumb { border-radius:999px;background:linear-gradient(180deg,var(--accent-amethyst-300,#b79afa),var(--accent-blue-400,#58b8ef));border:2px solid var(--surface-2,#171923) }
+*::-webkit-scrollbar-thumb:hover { background:linear-gradient(180deg,var(--accent-amethyst-200,#d7bfff),var(--accent-blue-300,#92d9ff)) }
+[data-render-quality="low"] *::-webkit-scrollbar-thumb { background:var(--accent-amethyst-300) }
+[data-enhanced-scrollbar="true"] { scrollbar-color:auto!important;scrollbar-width:auto!important }
+[data-enhanced-scrollbar="true"]::-webkit-scrollbar-thumb,
+[data-enhanced-scrollbar="true"]::-webkit-scrollbar-track { background:transparent!important;border-color:transparent!important }
+.enhancedScroll { position:fixed;width:9px;border-radius:999px;background:#161925bd;z-index:16001;touch-action:none }
+.enhancedScrollThumb { position:absolute;left:1px;width:7px;border-radius:999px;background:linear-gradient(180deg,var(--scroll-a),var(--scroll-b));cursor:grab;transition:filter 120ms;outline-offset:3px }
+.enhancedScroll.low .enhancedScrollThumb { background:var(--scroll-a);filter:none }
+.enhancedScrollThumb:hover,.enhancedScrollThumb:focus-visible { filter:brightness(1.2) }
+.enhancedScrollThumb:active { cursor:grabbing }
+.enhancedScroll.high .enhancedScrollThumb { box-shadow:0 0 9px color-mix(in srgb,var(--scroll-a) 50%,transparent) }
+.scrollLightTrail { position:absolute;left:1px;width:7px;border-radius:999px;background:linear-gradient(color-mix(in srgb,var(--scroll-a) 50%,transparent),color-mix(in srgb,var(--scroll-b) 35%,transparent));box-shadow:0 0 10px color-mix(in srgb,var(--scroll-a) 45%,transparent);animation:scrollTrailFade 400ms ease-out forwards;pointer-events:none }
+@keyframes scrollTrailFade { from {opacity:.6} to {opacity:0;filter:blur(3px)} }
+
+/* Ten categories, including Recent, fit without horizontal overflow. */
+.tgShell .emojiLibrary>nav { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,36px);gap:5px;overflow:hidden;padding:8px;direction:ltr }
+.tgShell .emojiLibrary>nav button,.tgShell .emojiLibrary>nav .emojiRecentTab { width:100%;min-width:0;height:36px;padding:2px;font-size:10px }
+.inlineEmoji { display:inline-block!important;width:1.25em!important;height:1.25em!important;max-width:none!important;object-fit:contain;vertical-align:-.22em;margin:0 .025em;border-radius:0!important;box-shadow:none!important;user-select:all }
+.tgShell .messageEditor { flex:1;min-width:0;width:100%;min-height:46px;box-sizing:border-box;resize:none;border:0;outline:none;background:transparent;color:var(--text-primary);padding:11px 16px;font:inherit;font-size:15px;line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;overflow-y:auto;overflow-x:hidden;scrollbar-width:none!important;overscroll-behavior:contain;cursor:text }
+.messageEditor::-webkit-scrollbar { display:none!important;width:0!important;height:0!important }
+.messageEditor:empty::before { content:attr(data-placeholder);color:var(--text-muted);pointer-events:none }
+.messageEditor[aria-disabled="true"] { opacity:.6;cursor:default }
+.messageEditor .inlineEmoji { width:22px!important;height:22px!important;vertical-align:-4px }
+.messageEditor::selection { background:color-mix(in srgb,var(--accent-amethyst-300) 40%,transparent) }
+.messageEditor,.messageEditor * { -webkit-user-select:text;user-select:text }
+.messageEditor .inlineEmoji { -webkit-user-select:all;user-select:all }
+.tgShell .tgComposerField { min-width:0;display:flex;align-items:center;overflow:hidden }
+.tgShell .tgComposer { align-items:flex-end }
+.tgShell .emojiLibraryGrid button { display:flex;align-items:center;justify-content:center;padding:0;width:100%;height:40px;min-width:0;line-height:1 }
+.tgShell .emojiLibraryGrid button .inlineEmoji { display:block!important;width:28px!important;height:28px!important;margin:0;vertical-align:initial;flex:0 0 28px }
+
+/* A single checkbox appearance for confirmations, uploads and permissions. */
+.tgShell input[type="checkbox"] { appearance:none!important;-webkit-appearance:none!important;display:inline-grid!important;place-content:center!important;flex:0 0 18px!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;margin:0!important;padding:0!important;border:1.5px solid color-mix(in srgb,var(--accent-amethyst-300) 65%,var(--text-muted))!important;border-radius:5px!important;background:var(--surface-2)!important;box-shadow:none!important;transform:none!important;cursor:pointer;vertical-align:middle;transition:background 120ms,border-color 120ms }
+.tgShell input[type="checkbox"]::before { content:"";width:9px;height:5px;border:solid var(--text-primary);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform 100ms }
+.tgShell input[type="checkbox"]:checked { background:color-mix(in srgb,var(--accent-amethyst-500) 70%,var(--surface-2))!important;border-color:var(--accent-amethyst-300)!important }
+.tgShell input[type="checkbox"]:checked::before { transform:translateY(-1px) rotate(-45deg) scale(1) }
+.tgShell input[type="checkbox"]:focus-visible { outline:2px solid var(--accent-blue-300);outline-offset:3px }
+.tgShell input[type="checkbox"]:disabled { opacity:.5;cursor:default }
+.tgShell .deleteChoiceRow input::after { display:none!important }
+
+.tgShell .ctxMenu.tiltSurface { transform:none!important }
+.tgShell .peerProfileHead { direction:ltr;display:flex;align-items:center;gap:12px }
+.tgShell .peerProfileHead>.peerCloseLeft { order:0;flex:0 0 34px;width:34px;height:34px }
+.tgShell .peerProfileHead>div:last-child { min-width:0;text-align:start;unicode-bidi:plaintext }
+
+/* Action buttons fit their label. Navigation and result cards fit a bounded column. */
+.tgShell .workspacePanel :is(.workspaceAction,.privacyMainActionBtn,.privacyRowAction,.privacyRowCompactAction,.privacyActions button,.privacySaveRow button,.settingsLinkActions button,.qualityRecommendation button,.friendRequestActions button,.presenceCurrent,.presenceDropdownOptions button) { width:max-content!important;max-width:100%;justify-self:start;align-self:center;flex:0 0 auto }
+.tgShell .qualityRecommendation button { white-space:nowrap;padding:7px 10px;gap:7px }
+.tgShell .workspacePanel[aria-label="Privacy and security"] .appSettingsList { max-width:760px }
+.tgShell .privacyNavBtn { width:min(100%,430px)!important;justify-self:start;min-width:0 }
+.tgShell .privacyCompactGrid { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px }
+.tgShell .floatingSettingsPanel { width:min(560px,calc(100vw - 32px))!important;max-width:100% }
+.tgShell .privacySessionCard { flex-wrap:wrap;gap:12px }
+.tgShell .privacySessionCard>div { min-width:0;flex:1 }
+.tgShell .workspacePanel:is([aria-label="Friends"],[aria-label="Friend requests"],[aria-label="Channels"],[aria-label="Search"]) .appSettingsList { max-width:760px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-content:start;align-items:start;justify-items:stretch }
+.tgShell .workspacePanel .friendRequestsLauncher { width:100%;max-width:360px;justify-self:start }
+.tgShell :is(.workspacePanel,.floatingSettingsPanel) :is(.discoveryResult,.workspaceChannel,.friendListRow,.friendRequestCard) { min-width:0;max-width:360px;width:100%;min-height:68px;box-sizing:border-box;margin:0;padding:10px 12px;border-radius:14px }
+.tgShell .discoveryPanel { min-width:0;width:100%;max-width:740px;grid-column:1/-1 }
+.tgShell .discoveryResults { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start }
+.tgShell .discoveryResults>section { min-width:0;display:grid;gap:8px;align-content:start }
+.tgShell .discoveryPanel>.discoveryResults { grid-template-columns:minmax(0,1fr) }
+.tgShell .discoveryPanel[data-mode="all"]>.discoveryResults { grid-template-columns:repeat(2,minmax(0,1fr));direction:ltr }
+.tgShell .discoveryPanel[data-mode="all"] .discoveryUsers { grid-column:1;grid-row:1 }
+.tgShell .discoveryPanel[data-mode="all"] .discoveryChannels { grid-column:2;grid-row:1 }
+.tgShell .discoveryCards { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0 }
+.tgShell .discoveryPanel[data-mode="all"] .discoveryCards { grid-template-columns:minmax(0,1fr) }
+.tgShell .discoveryCards .discoveryResult { max-width:none;width:100%;gap:10px;text-align:start }
+.tgShell .discoveryResults>p { grid-column:1/-1 }
+.tgShell .discoveryResults .discoveryMore { width:max-content!important;max-width:100%;justify-self:center }
+.tgShell .workspacePanel[aria-label="Channels"] .channelsWorkspaceList { display:block;max-width:800px;width:100%;padding:24px }
+.subscribedChannelsPanel { margin-bottom:24px }
+.subscribedChannelsPanel>h4 { margin:0 0 12px;color:var(--text-secondary);font-size:14px }
+.channelCardGrid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0 }
+.tgShell .channelCardGrid .workspaceChannel { width:100%;max-width:none;min-height:68px;gap:12px;align-items:center }
+.tgShell .channelCardGrid .workspaceChannel>span { flex:1 }
+.tgShell .channelCardGrid .workspaceChannel>.avatar { width:44px;height:44px;min-width:44px;flex:0 0 44px }
+.tgShell :is(.workspaceChannel,.discoveryResult) small { margin:0!important }
+.channelDiscoveryPanel { display:grid;gap:12px;align-content:start;min-width:0 }
+.channelDiscoveryPanel>.discoveryPanel { margin-top:0 }
+.tgShell .discoveryResults :is(.discoveryAvatar,.discoveryResult>.avatarImage) { width:44px;height:44px;flex:0 0 44px }
+.tgShell .discoveryResult>span:not(.discoveryAvatar),.tgShell .workspaceChannel>span { min-width:0;overflow:hidden }
+.tgShell .discoveryResult strong,.tgShell .workspaceChannel strong { white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+.tgShell .discoveryResult small { overflow:hidden;text-overflow:ellipsis;white-space:nowrap }
+.tgShell .workspaceEmpty { grid-column:1/-1 }
+.tgShell .workspaceEmpty>button { width:max-content!important;max-width:100% }
+
+/* Profile information stays on the left, with the narrower form on the right. */
+.tgShell .workspacePanel.profileEditor { display:grid;grid-template-columns:minmax(200px,260px) minmax(280px,440px);grid-template-rows:auto minmax(0,max-content);align-content:start;justify-content:center;gap:20px;overflow-y:auto;padding:0 20px 24px;direction:ltr }
+.tgShell .profileEditor>header { grid-column:1/-1;width:calc(100% + 40px);margin:0 -20px;z-index:10;direction:inherit }
+.tgShell .profileEditor>.settingsProfile { grid-column:1;align-self:start;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 18px;margin:0;overflow:visible;min-width:0 }
+.tgShell .profileEditor>.settingsProfile .profileSummary { width:100%;display:grid;gap:10px;text-align:center;justify-items:center }
+.tgShell .profileEditor>.settingsBlock { grid-column:2;width:100%;min-width:0;max-width:440px;margin:0;padding:16px;overflow:visible }
+.tgShell .profileEditor .settingsAvatar.avatarImageFrame { border-radius:50%!important;overflow:hidden!important }
+.tgShell .profileEditor>.settingsBlock { align-self:start;display:flex;flex-direction:column;gap:8px }
+.tgShell .profileEditor .settingsMeta { flex:0 0 auto;height:auto;min-height:0 }
+.tgShell .profileEditor .settingsPrivacyCard { margin-top:6px }
+.tgShell .profileEditor .settingsMeta { min-width:0;margin:0;padding:6px 8px }
+.tgShell .profileEditor .settingsMeta>div { min-width:0;width:100% }
+.tgShell .profileEditor .settingsMeta :is(input,textarea) { min-width:0;width:100%;box-sizing:border-box }
+.tgShell .presenceDropdown { position:relative;display:inline-grid;gap:8px;min-width:140px;max-width:100%;z-index:5 }
+.tgShell .presenceCurrent,.tgShell .presenceDropdownOptions button { display:flex!important;align-items:center;gap:9px;font:inherit;font-size:13px;padding:9px 12px;border:1px solid var(--stroke-soft);border-radius:12px;background:var(--surface-2);color:var(--text-primary);cursor:pointer }
+.tgShell .presenceCurrent { width:100%!important }
+.tgShell .presenceCurrent>span:last-child { margin-inline-start:auto }
+.tgShell .presenceDropdownOptions { position:absolute;top:calc(100% + 8px);left:0;right:0;display:grid;gap:5px;padding:7px;border:1px solid var(--stroke-strong);border-radius:15px;background:var(--surface-1);box-shadow:0 12px 32px #0005;z-index:20 }
+.tgShell .presenceDropdownOptions button { width:100%!important;animation:presenceStep 170ms ease-out both }
+.tgShell .presenceDropdownOptions button:hover { background:var(--surface-3);border-color:var(--accent-amethyst-300) }
+.presenceGlyph { width:20px!important;height:20px!important;flex:0 0 20px;fill:currentColor }
+.presenceGlyph.online { color:#49e6ab;filter:drop-shadow(0 0 3px #25cb7c66) }
+.presenceGlyph.busy { color:#ff7187;filter:drop-shadow(0 0 3px #f7597055) }
+.presenceGlyph.away { color:#ffcf64;filter:drop-shadow(0 0 3px #ffb93f66) }
+.presenceGlyph.offline { color:#97a9c7 }
+.presenceCutout { fill:none;stroke:#381521;stroke-width:3;stroke-linecap:round }
+.presenceHighlight { fill:#c4ffed }
+.presenceMenuError { color:#ff8f9f;max-width:220px;overflow-wrap:anywhere }
+@keyframes presenceStep { from { opacity:0;transform:translateY(-6px) } to { opacity:1;transform:none } }
+
+/* Keep the quality guide open and make its selected tier visible. */
+.tgShell .qualityGuidance { position:relative;isolation:isolate;max-height:calc(100dvh - 40px);overflow:auto;transition:box-shadow 180ms,border-color 180ms,transform 160ms }
+.tgShell .qualityGuidance[data-tier="low"] { box-shadow:0 12px 30px #0004!important;transform:none!important }
+.tgShell .qualityGuidance[data-tier="medium"] { border-color:var(--accent-amethyst-300);box-shadow:0 0 24px color-mix(in srgb,var(--accent-amethyst-300) 20%,transparent)!important }
+.tgShell .qualityGuidance:is([data-tier="high"],[data-tier="ultra"]) { transform:perspective(900px) rotateX(var(--guide-rx,0deg)) rotateY(var(--guide-ry,0deg))!important;border-color:var(--accent-blue-300);box-shadow:0 0 36px color-mix(in srgb,var(--accent-amethyst-300) 30%,transparent)!important }
+.tgShell .qualityGuidance:is([data-tier="high"],[data-tier="ultra"])::before { content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--guide-x,50%) var(--guide-y,50%),color-mix(in srgb,var(--accent-blue-300) 19%,transparent),transparent 65%);animation:guideBreathe 3s ease-in-out infinite }
+.tgShell .qualityGuidanceOptions button[aria-pressed="true"] { border-color:var(--accent-amethyst-300)!important;background:color-mix(in srgb,var(--accent-amethyst-500) 25%,var(--surface-2))!important }
+.tgShell .qualityGuidanceOptions button[aria-pressed="false"] { border-color:var(--stroke-soft)!important;background:var(--surface-2)!important }
+.tgShell .uploadComposeField .messageEditor { max-height:140px!important;min-height:64px;border:1px solid var(--stroke-soft);border-radius:12px;background:var(--surface-2) }
+.qualityLiveDescription { min-height:3em;line-height:1.6 }
+.qualityInlineWarning { padding:10px 12px;border:1px solid #c49b4f66;border-radius:12px;background:#ad862811 }
+.qualityInlineWarning p { font-size:13px;margin:0 0 10px }
+.qualityInlineWarning footer { display:flex;gap:10px;flex-wrap:wrap }
+@keyframes guideBreathe { 50% { opacity:.6 } }
+@media(max-width:920px) {
+  .tgShell .workspacePanel.profileEditor { grid-template-columns:minmax(0,1fr);gap:14px;padding:0 14px 20px }
+  .tgShell .profileEditor>header { width:calc(100% + 28px);margin:0 -14px }
+  .tgShell .profileEditor>.settingsProfile,.tgShell .profileEditor>.settingsBlock { grid-column:1;max-width:440px;width:100%;justify-self:center;box-sizing:border-box }
+  .tgShell .workspacePanel:is([aria-label="Friends"],[aria-label="Friend requests"],[aria-label="Channels"],[aria-label="Search"]) .appSettingsList { grid-template-columns:minmax(0,1fr);padding:14px }
+  .tgShell .discoveryResults { grid-template-columns:minmax(0,1fr) }
+  .tgShell .qualityGuidanceOptions { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .tgShell .qualityGuidanceBack { padding:12px }
+}
+@media(max-width:600px) {
+  .tgShell .discoveryCards,.channelCardGrid { grid-template-columns:minmax(0,1fr) }
+  .tgShell .discoveryPanel[data-mode="all"]>.discoveryResults { grid-template-columns:minmax(0,1fr) }
+  .tgShell .discoveryPanel[data-mode="all"] :is(.discoveryUsers,.discoveryChannels) { grid-column:1;grid-row:auto }
+  .tgShell .discoveryPanel[data-mode="all"] .discoveryUsers { order:0 }
+  .tgShell .discoveryPanel[data-mode="all"] .discoveryChannels { order:1 }
+  .tgShell .workspacePanel[aria-label="Channels"] .channelsWorkspaceList { padding:14px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scrollLightTrail { display:none }
+  .tgShell .qualityGuidance:is([data-tier="high"],[data-tier="ultra"]) { transform:none!important }
+  .tgShell .qualityGuidance::before,.tgShell .presenceDropdownOptions button { animation:none!important }
+  .qualityGuidance,.enhancedScrollThumb { transition:none!important }
+}
+
+/* Search focus belongs to the rounded container, never to an inner rectangular input. */
+.tgShell :is(.tgSearch,.discoveryInput,.search-box) input:is(:focus,:focus-visible),
+.tgShell :is(input[type="search"],.siteSearchField):is(:focus,:focus-visible) {outline:none!important;box-shadow:none!important}
+.tgShell :is(.tgSearch,.discoveryInput):focus-within {outline:none!important;box-shadow:none!important;border-color:var(--stroke-strong)}
+.tgShell .siteSearchField:focus {border-color:var(--stroke-strong)}
+
+/* Reserve space above and inside profile fields for Persian glyphs and the focus ring. */
+.tgShell .profileEditor .settingsInput>div {display:flex;flex-direction:column;gap:10px}
+.tgShell .profileEditor .settingsInput>div>small,
+.tgShell .myAccountEditCard label>small {display:block;line-height:1.8;padding-block:2px}
+.tgShell .myAccountEditCard label {gap:10px}
+.tgShell :is(.profileEditor .settingsInput,.myAccountEditCard) :is(input,textarea) {padding:12px 14px;line-height:1.8;box-sizing:border-box;margin-top:0;min-height:48px}
+.tgShell :is(.profileEditor .settingsInput,.myAccountEditCard) textarea {min-height:100px}
+.tgShell :is(.profileEditor .settingsInput,.myAccountEditCard) :is(input,textarea):focus-visible {outline-offset:3px}
+
+/* The real chat list keeps search and notifications on one line at every width. */
+.tgShell .tgSidebar .tgSideTop {display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start;gap:12px!important;min-width:0;box-sizing:border-box}
+.tgShell .tgSidebar .tgSideTop .tgSearch {flex:0 1 calc(43ch + 48px)!important;width:calc(43ch + 48px)!important;max-width:calc(100% - 54px)!important;min-width:0!important;margin:0!important;box-sizing:border-box}
+.tgShell .tgSidebar #notification-bell-slot {display:flex;align-items:center;justify-content:center;flex:0 0 40px;min-width:40px}
+.tgShell .tgSidebar #notification-bell-slot>span {display:flex}
+.tgShell .tgSidebar #notification-bell-slot .notificationBell {margin:0;padding:0;width:40px;min-width:40px;flex-shrink:0}
+.tgShell .privacyActionGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;align-items:stretch}
+.tgShell .privacyActionGrid>.privacyNavBtn {margin:0;min-width:0;height:100%;box-sizing:border-box;background-image:radial-gradient(ellipse at 8% 10%,color-mix(in srgb,var(--accent-amethyst-300) 13%,transparent),transparent 70%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--accent-amethyst-300) 7%,transparent),transparent 65%);background-size:100% 100%;overflow:hidden}
+.tgShell .privacyActionGrid>.deleteAccountNavBtn {background-image:radial-gradient(ellipse at 8% 10%,#e54b6720,transparent 70%),radial-gradient(ellipse at 100% 100%,#a7344d12,transparent 65%)}
+@media(max-width:640px){.tgShell .privacyActionGrid{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* Preserve the layout and shapes: cover only private content, never a black screen. */
+@media(min-width:921px){
+ .tgShell .workspacePanel.profileEditor {grid-template-columns:minmax(200px,1fr) minmax(280px,1.4fr);justify-content:stretch;box-sizing:border-box}
+ .tgShell .profileEditor>.settingsProfile {width:100%;max-width:260px;justify-self:end;box-sizing:border-box}
+ .tgShell .profileEditor>.settingsBlock {justify-self:start;box-sizing:border-box}
+}
+.tgShell .profileEditor>header {min-width:0;box-sizing:border-box;justify-self:stretch;flex-wrap:nowrap}
+.tgShell .profileEditor>header h3 {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tgShell .profileEditor>header .iconCircle {flex:0 0 42px;width:42px;height:42px}
+.tgShell .workspacePanel>.appSettingsSheet {min-width:0;box-sizing:border-box}
+.tgShell .workspacePanel>.appSettingsSheet>header {width:100%;min-width:0;box-sizing:border-box}
+.tgShell[data-site-language="fa"] :is(.ctxMenu,.actionModal) {direction:rtl;text-align:start}
+.tgShell[data-site-language="fa"] .ctxMenu button {text-align:start;justify-content:flex-start}
+.tgShell :is(.deleteModalPrompt,.deleteChoiceRow) bdi {unicode-bidi:isolate;overflow-wrap:anywhere}
+.tgShell .deleteChoiceRow>span {min-width:0;line-height:1.8}
+.unsavedChangesBack {position:fixed;inset:0;z-index:18000;display:grid;place-items:center;padding:24px;background:#080715ae;backdrop-filter:blur(10px)}
+.unsavedChangesDialog {position:relative;width:min(440px,100%);max-height:calc(100dvh - 48px);overflow:auto;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--accent-amethyst-300) 40%,var(--stroke-soft));border-radius:24px;padding:24px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--accent-amethyst-500) 20%,transparent),transparent 65%),var(--surface-2);box-shadow:0 22px 70px #0007,0 0 28px color-mix(in srgb,var(--accent-amethyst-500) 10%,transparent);text-align:center;color:var(--text-primary)}
+.unsavedClose {position:absolute;inset:12px 12px auto auto!important;display:grid;place-items:center;font-size:24px!important;line-height:1}
+.unsavedMascot {display:block;width:auto;height:clamp(130px,25vh,220px);max-width:90%;object-fit:contain;margin:0 auto 8px;animation:unsavedMascotFloat 3s ease-in-out infinite}
+.unsavedChangesDialog h2 {font-size:20px;line-height:1.6;margin:10px 0}
+.unsavedChangesDialog p {font-size:14px;line-height:1.9;color:var(--text-secondary);margin:10px 0 18px}
+.unsavedRemember {display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;line-height:1.8;margin:18px 0}
+.unsavedChangesDialog footer {display:flex;justify-content:center;gap:12px;padding-top:18px;border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent-amethyst-300) 50%,transparent),transparent) 1}
+.unsavedChangesDialog footer button {font:inherit;padding:10px 18px;border-radius:12px;cursor:pointer}
+.unsavedChangesDialog .unsavedError {color:#ffabb9}
+.tgShell .resetUnsavedChoice {display:inline-flex;align-items:center;justify-content:center;gap:7px;justify-self:start;align-self:start;width:fit-content;max-width:100%;min-height:34px;font:inherit;font-size:12px;line-height:1.6;padding:6px 10px;border-radius:10px;margin-block:10px}
+.tgShell .resetUnsavedChoice>.uiIcon {width:15px;height:15px;flex:0 0 15px;margin:0}
+
+/* Keep the incoming bubble's shaded base continuous, including tall captions. */
+.tgShell .msgBubble.in:not(.selected) {
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent-blue-500) 80%,var(--surface-3)) 0%,color-mix(in srgb,var(--accent-blue-500) 39%,var(--surface-3)) 54%,color-mix(in srgb,var(--surface-3) 82%,var(--surface-0)) 100%);
+  background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;
+  box-shadow:0 12px 28px color-mix(in srgb,var(--surface-0) 35%,transparent),inset 0 -22px 32px -12px color-mix(in srgb,var(--surface-0) 48%,transparent),inset 0 1px 0 #ffffff0a;
+}
+.tgShell .chatPinBadge {display:grid;place-items:center;box-sizing:border-box;width:22px;height:22px;min-width:22px;min-height:22px;flex:0 0 22px;padding:0;margin:0;border-radius:50%;line-height:0;background:color-mix(in srgb,var(--accent-amethyst-300) 28%,var(--surface-2));border-color:color-mix(in srgb,var(--accent-amethyst-300) 50%,transparent)}
+.tgShell .chatPinBadge>svg.uiIcon {display:block;position:static;width:12px;height:12px;min-width:12px;min-height:12px;max-width:12px;max-height:12px;flex:0 0 12px;padding:0;margin:0;transform:none;grid-area:1/1}
+.tgShell .tgChatRow.pinned:not(.active) {background:linear-gradient(115deg,color-mix(in srgb,var(--accent-amethyst-500) 24%,var(--surface-2)),color-mix(in srgb,var(--accent-blue-400) 13%,var(--surface-1)));border-color:color-mix(in srgb,var(--accent-amethyst-300) 48%,transparent);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--accent-amethyst-300) 68%,transparent),0 3px 15px color-mix(in srgb,var(--accent-amethyst-500) 10%,transparent)}
+.tgShell .tgChatRow.pinned:not(.active):hover {background:linear-gradient(115deg,color-mix(in srgb,var(--accent-amethyst-500) 34%,var(--surface-2)),color-mix(in srgb,var(--accent-blue-400) 21%,var(--surface-1)));border-color:var(--accent-amethyst-300)}
+.tgShell .tgChatRow.pinned.active .chatPinBadge {background:color-mix(in srgb,var(--accent-amethyst-300) 40%,var(--surface-2));border-color:var(--accent-amethyst-300)}
+.helpReplayPrompt {display:grid;justify-items:start;gap:14px;width:min(100%,480px);padding:20px 0}
+.helpReplayPrompt>.uiIcon {width:34px;height:34px;color:var(--accent-amethyst-300)}
+.helpReplayPrompt h2 {margin:0;font-size:20px;line-height:1.6}
+.helpReplayPrompt p {margin:0;color:var(--text-secondary);font-size:14px;line-height:1.9}
+.tgShell .helpReplayPrompt>button {width:fit-content;max-width:100%;margin:0}
+@keyframes unsavedMascotFloat {50%{transform:translateY(-5px)}}
+[data-render-quality="low"] .unsavedMascot {animation:none}
+@media(prefers-reduced-motion:reduce){.unsavedMascot{animation:none}}
+
+.floatingSettingsPanel:has(.helpReplayPrompt) {width:min(500px,calc(100vw - 28px))}.floatingSettingsPanel .helpReplayPrompt {padding:4px 0;gap:16px}.floatingSettingsPanel .helpReplayPrompt>button {width:fit-content}
+.chatMuteAction {display:flex!important;align-items:center;gap:8px}.chatMuteAction>span:first-of-type {flex:1}.chatMuteAction>.uiIcon {width:17px;height:17px;flex:0 0 17px}
+.muteDurationMenu {position:fixed;z-index:12000;width:185px;max-width:calc(100vw - 16px);padding:6px;border:1px solid var(--stroke-strong);background:var(--surface-elevated);backdrop-filter:blur(22px);border-radius:14px;box-shadow:var(--shadow-elevated)}
+.tgShell .muteDurationMenu button {display:block;width:100%;text-align:start;color:var(--text-primary);background:transparent;border:0;box-shadow:none;padding:9px 12px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer}.tgShell .muteDurationMenu button:hover,.tgShell .muteDurationMenu button:focus-visible {background:color-mix(in srgb,var(--accent-amethyst-300) 18%,transparent)}
+.chatMutedBadge {display:inline-flex;align-items:center;justify-content:center;opacity:.72}.tgShell .chatMutedBadge>.uiIcon {width:14px;height:14px;flex:0 0 14px;margin:0}.chatDraftLabel {color:#ff7b8e!important;font-weight:700}.messageEdited {font-size:10px;opacity:.75;margin-inline-end:5px}
+.notificationPermissionNote {padding:0 16px;font-size:12px;line-height:1.8;color:var(--text-secondary)}.notificationPanel .enableBrowserNotifications {margin:12px;align-self:flex-start;border-color:var(--accent-amethyst-300)}
+
+.tgShell .floatingSettingsPanel .helpReplayPrompt>.onboardingReplay {display:inline-flex;align-items:center;gap:9px;padding:11px 15px;min-height:42px;border:1px solid color-mix(in srgb,var(--accent-amethyst-300) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--accent-amethyst-500) 16%,var(--surface-2));color:var(--text-primary);font:inherit;cursor:pointer}
+.tgShell .floatingSettingsPanel .helpReplayPrompt>.onboardingReplay:hover {background:color-mix(in srgb,var(--accent-amethyst-500) 27%,var(--surface-2))}.helpReplayPrompt>.onboardingReplay .uiIcon {width:18px;height:18px;flex:0 0 18px}.tgShell .floatingSettingsPanel .helpReplayPrompt>.secondaryBtn {padding:9px 14px;border-radius:12px;min-height:40px}
+
+.ctxMenu button:has(>.uiIcon){display:flex;align-items:center;gap:9px}
+.ctxMenu button>.uiIcon{width:18px;height:18px;flex:0 0 18px}
+/* Recording stays explicit even in a red theme; cancellation never submits audio. */
+.tgComposer[data-recording="true"] { --recording-control:#dd3450; --recording-ring:rgba(255,86,118,.36); }
+[data-color-theme="red"] .tgComposer[data-recording="true"] { --recording-control:#11151c; --recording-ring:rgba(225,235,250,.35); }
+.tgComposer[data-recording="true"] .sendCircle.rec { background:var(--recording-control);color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:0 0 0 4px var(--recording-ring),0 0 22px var(--recording-ring);animation:none; }
+.voiceRecordingState { direction:ltr;flex:1;width:100%;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;min-width:0; }
+.voiceRecordingLabel { display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font-size:13px;font-weight:650;color:var(--text-primary); }
+.voiceRecordingDot { width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#ff526c;box-shadow:0 0 0 4px rgba(255,82,108,.16);animation:voiceRecordingBlink 1.3s ease-in-out infinite; }
+.voiceRecordingTime { font-size:13px;font-variant-numeric:tabular-nums;color:var(--text-primary);flex-shrink:0; }
+.voiceRecordingState .voiceComposerLive { direction:ltr;flex:1;min-width:0;padding:4px 0;height:30px;overflow:hidden; }
+.tgShell .tgComposer .voiceRecordingCancel { flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--tg-border);border-radius:50%;background:var(--surface-2);color:var(--text-primary);cursor:pointer; }
+.voiceRecordingCancel:hover { background:color-mix(in srgb,var(--status-danger) 18%,var(--surface-2));border-color:var(--status-danger); }
+.tgShell .tgComposer .voiceRecordingCancel svg { width:21px;height:21px; }
+.voiceRecordingState .voiceComposerBar { min-height:0;max-height:none;height:100%;width:100%;max-width:3px;justify-self:center;background:color-mix(in srgb,var(--text-primary) 76%,transparent); }
+@keyframes voiceRecordingBlink { 50% { opacity:.65;box-shadow:0 0 0 6px rgba(255,82,108,.05); } }
+[data-render-quality="low"] .voiceRecordingDot { animation:none; }
+.emojiSearchField { display:flex;align-items:center;gap:8px;flex-shrink:0;margin:0 10px 4px;padding:7px 10px;border:1px solid var(--tg-border);border-radius:12px;background:var(--surface-2); }
+.emojiSearchField:focus-within { border-color:var(--accent-blue-400); }
+.emojiSearchField>svg { width:17px;height:17px;flex-shrink:0;color:var(--text-muted); }
+.emojiSearchField input { flex:1;min-width:0;width:100%;height:25px;padding:0;border:0;outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:14px;appearance:none; }
+.emojiSearchField input::placeholder { color:var(--text-muted); }
+.emojiSearchField input::-webkit-search-cancel-button { appearance:none; }
+.emojiSearchField>button { flex-shrink:0;display:grid;place-items:center;width:26px;height:26px;padding:0;background:transparent;color:var(--text-primary);border:0;border-radius:8px;font-size:20px;cursor:pointer; }
+.emojiSearchField>button:hover { background:var(--surface-3); }
+@media(max-width:920px) { .voiceRecordingLabelText { display:none; } .voiceRecordingState { gap:10px;padding:8px 12px; } .voiceRecordingState .voiceComposerLive { height:28px;gap:1px; } }
+@media(prefers-reduced-motion:reduce) { .voiceRecordingDot { animation:none; } .voiceRecordingState .voiceComposerBar { transition:none; } }
+.tgMain>.tgHeader {position:relative;z-index:20;flex-shrink:0;isolation:isolate;background:var(--surface-1)!important;overflow:hidden}
+.chatMessagesFrame {position:relative;min-height:0;overflow:hidden;isolation:isolate}
+.chatMessagesFrame>.tgMessages {position:relative;min-height:0;overscroll-behavior-y:contain}
+.historyLoadingIndicator {position:absolute;top:9px;left:50%;z-index:5;max-width:calc(100% - 32px);padding:8px 14px;border:1px solid var(--stroke-soft);border-radius:99px;background:var(--surface-2);color:var(--text-secondary);font-size:12px;line-height:1.5;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-18px) scale(.9);transition:opacity 180ms ease,transform 420ms cubic-bezier(.18,1.5,.35,1)}
+.historyLoadingIndicator.visible {opacity:1;transform:translate(-50%,0) scale(1)}
+.emojiLibrary {position:relative}
+.emojiRecentMenu {position:absolute;inset:auto 12px 12px;z-index:8;display:flex;gap:8px;padding:10px;border:1px solid var(--stroke-soft);border-radius:12px;background:var(--surface-2);box-shadow:0 8px 25px #0007}
+.emojiRecentMenu button {color:var(--text-primary);background:transparent;border:0;padding:8px;font:inherit;cursor:pointer}
+.emojiRecentMenu button:first-child {flex:1;text-align:start}
+.imageViewerBack .albumViewerArrow {position:fixed;top:50%;z-index:12;display:grid;place-items:center;width:46px;height:46px;border:1px solid #ffffff40;border-radius:50%;background:#151323c9;color:white;cursor:pointer;transform:translateY(-50%)!important}
+.albumViewerArrow svg {width:26px;height:26px}.albumViewerArrow.previous{left:16px}.albumViewerArrow.next{right:16px}.albumViewerArrow:disabled{opacity:.25;cursor:default}
+.reactionMore svg {width:19px;height:19px}
+@media(prefers-reduced-motion:reduce){.historyLoadingIndicator{transition:none}}
+[data-render-quality="low"] .historyLoadingIndicator{transition:opacity 120ms}
+
+/* Keep the chat's native scrollbar draggable, discreet, and on the right. */
+.tgShell .tgMessages { direction:ltr;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text-primary) 24%,transparent) transparent;scrollbar-gutter:stable;-ms-overflow-style:auto; }
+.tgShell .tgMessages::-webkit-scrollbar { display:block;width:8px;height:0; }
+.tgShell .tgMessages::-webkit-scrollbar-track { background:transparent; }
+.tgShell .tgMessages::-webkit-scrollbar-thumb { border:2px solid transparent;border-radius:999px;background:color-mix(in srgb,var(--text-primary) 24%,transparent);background-clip:padding-box; }
+.tgShell .tgMessages::-webkit-scrollbar-thumb:hover { background:color-mix(in srgb,var(--text-primary) 42%,transparent);background-clip:padding-box; }
+.voiceWave { cursor:pointer;touch-action:none;user-select:none;direction:ltr; }
+.voiceWave[data-seeking="true"] { cursor:grabbing; }
+.voiceWave:focus-visible { outline:2px solid var(--accent-amethyst-300);outline-offset:3px; }
+.voiceWave[aria-disabled="true"] { cursor:default; }
+
+/* More belongs to the same physical row, including in Persian and small windows. */
+.msgReactionPicker.msgReactionPickerDock { display:flex;flex-flow:row nowrap;direction:ltr;box-sizing:border-box;max-width:calc(100vw - 16px);gap:3px; }
+.msgReactionPicker.msgReactionPickerDock>button { display:grid;place-items:center;flex:1 1 28px;min-width:0;width:28px;height:28px;padding:0; }
+.msgReactionPicker.msgReactionPickerDock>.reactionMore { color:var(--text-primary); }
+
+.tgShell .tgRailPrimary>.mobileProfileNav[aria-current="page"] { gap:4px!important; }
+
+.uploadCompressionSummary { display:grid;gap:7px;margin:12px 0 16px;padding:12px 14px;border:1px solid var(--stroke-soft);border-radius:14px;background:var(--surface-2);font-size:13px; }
+.uploadCompressionSummary>div { display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0; }
+.uploadCompressionSummary span {color:var(--text-secondary);overflow-wrap:anywhere;}
+.uploadCompressionSummary strong {flex-shrink:0;color:var(--text-primary);font-variant-numeric:tabular-nums;}
+.uploadCompressionSummary .compressionSavings {border-top:1px solid var(--stroke-soft);padding-top:7px;}
+.uploadCompressionSummary .compressionSavings strong {color:var(--accent-blue-300);}
+
+/* One raised, soft icon surface for all context-menu actions, including delete. */
+.tgShell .ctxMenu button{display:flex;align-items:center;gap:10px}
+.tgShell .ctxMenu .ctxMenuIcon{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;padding:0;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 23%,transparent)!important;background:radial-gradient(circle at 30% 15%,#ffffff25,transparent 55%),linear-gradient(145deg,#ffffff18,#ffffff03)!important;box-shadow:inset 0 1px 1px #ffffff30,0 4px 10px #0004!important;color:inherit;transition:transform .16s,box-shadow .16s}
+.tgShell .ctxMenu .ctxMenuIcon .uiIcon,.tgShell .ctxMenu .ctxMenuIcon svg{width:16px;height:16px;padding:0;border:0;background:transparent;box-shadow:none}
+.tgShell .ctxMenu button:hover .ctxMenuIcon{transform:translateY(-1px);box-shadow:inset 0 1px 2px #ffffff50,0 5px 14px #0005!important}
+.tgShell .ctxMenu button.danger{color:var(--status-danger);border:0;border-radius:0;background:transparent}
+.tgShell .ctxMenu button.danger:hover{background:color-mix(in srgb,var(--status-danger) 12%,var(--surface-3))}
+
+.tgShell .ctxMenu button.danger{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;color:var(--status-danger)!important}
+.tgShell .ctxMenu button.danger:is(:hover,:focus-visible){background:color-mix(in srgb,var(--status-danger) 12%,var(--surface-3))!important;box-shadow:none!important}
+.tgShell .ctxMenu button.danger .ctxMenuIcon{border-radius:10px!important;box-shadow:inset 0 1px 1px #ffffff30,0 4px 10px #0004!important}
+
+/* Menu rows and their highlight share the same rounded clipping boundary. */
+.tgShell .ctxMenu button{border-radius:10px!important;overflow:hidden}
+.tgShell .ctxMenu button.danger{border-radius:10px!important}
+.tgShell .ctxMenu button::before,.tgShell .ctxMenu button::after{border-radius:inherit;inset:0}
+.tgShell .ctxMenu button.danger:is(:hover,:focus-visible) .ctxMenuIcon{color:#fff!important;border-color:#b35564!important;background:radial-gradient(circle at 30% 15%,#ffffff20,transparent 60%),linear-gradient(145deg,#721c30,#3d0d1c)!important;box-shadow:inset 0 1px 1px #ffffff22,0 4px 10px #0004!important}
+.tgShell .ctxMenu button.danger:is(:hover,:focus-visible) .ctxMenuIcon svg{color:#fff!important}
+
+/* Editable fields retain the platform's long-press selection/paste controls. */
+input,textarea,[contenteditable=true],[contenteditable=true] *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;display:inline-grid;place-content:center;flex-shrink:0;width:16px;height:16px;border-radius:4px;border:1px solid var(--stroke-strong,#566173);background:#151b26;background:color-mix(in srgb,#111827 88%,var(--accent-amethyst-500) 12%);vertical-align:middle;cursor:pointer}
+input[type=checkbox]:checked{background:var(--accent-amethyst-500);border-color:var(--accent-amethyst-500)}input[type=checkbox]:checked::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}input[type=checkbox]:focus-visible{outline:2px solid var(--accent-amethyst-300);outline-offset:3px}input[type=checkbox]:disabled{opacity:.5;cursor:default}@media(forced-colors:active){input[type=checkbox]{appearance:auto}}

@@ -1,0 +1,48 @@
+import {releaseURL,checkRemoteArtifact,discoverRemoteArtifact} from './release-upstream';
+import {artifactMetadata} from './native-release';
+import {promises as fs,constants,createReadStream} from 'fs';
+import path from 'path';
+import {createHash,randomUUID} from 'crypto';
+import {validReleaseVersion,nativeRelease,type ReleasePlatform} from './native-release';
+import {ModerationError} from './moderation-service';
+import {openAdminDb,logAdminActivity} from './admin-db';
+const maximum=1073741824;
+async function checksum(file:string){const hash=createHash('sha256');for await(const chunk of createReadStream(file))hash.update(chunk);return hash.digest('hex');}
+async function directory(relative:string){let at=process.cwd();for(const part of relative.split('/')){at=path.join(at,part);try{const info=await fs.lstat(at);if(info.isSymbolicLink()||!info.isDirectory())throw new ModerationError('مسیر انتشار معتبر نیست.',409);}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;await fs.mkdir(at,{mode:0o700});}await fs.chmod(at,0o700);}return at;}
+async function regular(file:string){const info=await fs.lstat(file);if(info.isSymbolicLink()||!info.isFile())throw new ModerationError('فایل انتشار معتبر نیست.',409);return info;}
+function platform(value:unknown):ReleasePlatform{if(value!=='android'&&value!=='windows')throw new ModerationError('پلتفرم رو انتخاب کن.');return value;}
+export async function stageNativeArtifact(request:Request){
+ const url=new URL(request.url),target=platform(url.searchParams.get('platform')),version=url.searchParams.get('version');if(!validReleaseVersion(version))throw new ModerationError('نسخه رو مثل 1.1.1 وارد کن.');
+ const declared=Number(request.headers.get('content-length')||0);if(declared>maximum)throw new ModerationError('فایل باید کمتر از یک گیگابایت باشه.',413);if(!request.body)throw new ModerationError('فایل رو انتخاب کن.');
+ const root=await directory('.chatbox-ops/app-releases/.staging'),id=randomUUID(),temporary=path.join(root,id+'.part');let bytes=0,first=Buffer.alloc(0),complete=false;const hash=createHash('sha256'),file=await fs.open(temporary,constants.O_CREAT|constants.O_EXCL|constants.O_WRONLY|(constants.O_NOFOLLOW||0),0o600);
+ try{const reader=request.body.getReader();try{while(true){if(request.signal.aborted)throw Error('Upload cancelled');const item=await reader.read();if(item.done)break;bytes+=item.value.length;if(bytes>maximum)throw new ModerationError('فایل خیلی بزرگه.',413);if(first.length<4)first=Buffer.concat([first,Buffer.from(item.value)]).subarray(0,4);hash.update(item.value);await file.writeFile(item.value);}}finally{reader.releaseLock();}if(bytes<4||declared&&declared!==bytes)throw new ModerationError('آپلود کامل نشد؛ دوباره بفرست.');if(target==='windows'?first.subarray(0,2).toString()!=='MZ':first.readUInt32LE(0)!==0x04034b50)throw new ModerationError('نوع فایل با پلتفرم انتخاب‌شده یکی نیست.');await file.sync();await file.close();const sha256=hash.digest('hex'),name=target==='windows'?`ChatBox-Setup-${version}-${sha256.slice(0,12)}-x64.exe`:`ChatBox-${version}-${sha256.slice(0,12)}.apk`;const final=path.join(root,id+'.artifact');await fs.rename(temporary,final);const data={id,platform:target,version,file:name,size:bytes,sha256,uploadedAt:new Date().toISOString()};await fs.writeFile(path.join(root,id+'.json'),JSON.stringify(data),{mode:0o600,flag:'wx'});complete=true;return data;}finally{await file.close().catch(()=>{});if(!complete){await fs.unlink(temporary).catch(()=>{});await fs.unlink(path.join(root,id+'.artifact')).catch(()=>{});await fs.unlink(path.join(root,id+'.json')).catch(()=>{});}}
+}
+export async function publishNativeArtifact(adminId:string,body:Record<string,unknown>){
+ const target=platform(body.platform),root=await directory('.chatbox-ops/app-releases'),lock=path.join(root,'.publish.lock');let handle;
+ try{handle=await fs.open(lock,'wx',0o600);}catch{throw new ModerationError('یک انتشار دیگه در حال انجامه؛ کمی بعد دوباره بزن.',409);}
+ try{
+ const manifestPath=path.join(root,'manifest.json');let current:any={enabled:false,version:'1.1.0',files:{}};try{await regular(manifestPath);current=JSON.parse(await fs.readFile(manifestPath,'utf8'));}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}
+ for(const key of ['windows','android'])if(current.files?.[key]&&!current.files[key].version)current.files[key]={...current.files[key],version:current.version};
+ let entry=current.files?.[target];if(body.candidateId){if(typeof body.candidateId!=='string'||!/^[a-f0-9-]{36}$/.test(body.candidateId))throw new ModerationError('آپلود معتبر نیست.');const staging=await directory('.chatbox-ops/app-releases/.staging'),metadata=path.join(staging,body.candidateId+'.json'),artifact=path.join(staging,body.candidateId+'.artifact');await regular(metadata);entry=JSON.parse(await fs.readFile(metadata,'utf8'));if(entry.platform!==target||entry.id!==body.candidateId)throw new ModerationError('آپلود با این پلتفرم یکی نیست.');const stat=await regular(artifact);if(stat.size!==entry.size)throw new ModerationError('فایل آپلودشده ناقصه.');const folder=await directory('.chatbox-ops/app-releases/'+target),destination=path.join(folder,entry.file);try{await fs.copyFile(artifact,destination,constants.COPYFILE_EXCL);await fs.chmod(destination,0o600);}catch(error){if((error as NodeJS.ErrnoException).code!=='EEXIST')throw error;await regular(destination);}if((await regular(destination)).size!==entry.size||await checksum(destination)!==entry.sha256)throw new ModerationError('بررسی فایل آپلودشده پاس نشد؛ دوباره آپلود کن.',409);}
+ if(body.source==='remote'){
+  const version=body.version;if(!validReleaseVersion(version))throw new ModerationError('نسخهٔ فایل رو درست وارد کن.');
+  const file=target==='windows'?`ChatBox-Setup-${version}-x64.exe`:`ChatBox-${version}.apk`;
+  const downloadUrl=releaseURL(body.downloadUrl),declared=body.size!==undefined&&body.sha256!==undefined;
+  const automatic=declared?null:await discoverRemoteArtifact(downloadUrl,target);
+  const size=body.size??automatic?.size,sha256=body.sha256??automatic?.sha256;
+  if(body.size!==undefined&&automatic&&automatic.size>0&&body.size!==automatic.size)throw new ModerationError('حجم واردشده با اندازهٔ فایل لینک یکی نیست.');
+  const remote={file,version,size,sha256,source:'remote',downloadUrl,minimumVersion:'0.0.0',changelog:[],...(!sha256||!size?{signatureOnly:true}:{})};
+  if(!artifactMetadata(target,remote,version))throw new ModerationError('مشخصات فایل نصب معتبر نیست.');
+  if(declared)await checkRemoteArtifact(remote.downloadUrl,Number(remote.size),target);entry=remote;
+ }
+ if(!entry)throw new ModerationError('اول فایل این نسخه رو آپلود کن.');const version=entry.version||current.version;if(!validReleaseVersion(version))throw new ModerationError('نسخه معتبر نیست.');if(body.version&&body.version!==version)throw new ModerationError('شمارهٔ نسخه باید با نسخهٔ فایل آپلودشده یکی باشه.');
+ const readNotes=(value:unknown,fallback:unknown)=>{const notes=value===undefined?(fallback??[]):value;if(!Array.isArray(notes)||Buffer.byteLength(JSON.stringify(notes))>12000||notes.length>100||notes.some(line=>typeof line!=='string'||line.length>2000))throw new ModerationError('هر تغییر رو در یک خط کوتاه بنویس.');return notes as string[];};const changelog=readNotes(body.changelog,entry.changelog),changelogPremium=readNotes(body.changelogPremium,entry.changelogPremium);const security=body.security===undefined?entry.security===true:body.security===true,minimumVersion=security?version:(body.minimumVersion??entry.minimumVersion??'0.0.0');if(!validReleaseVersion(minimumVersion)||minimumVersion.split('.').map(Number).some((part,index,all)=>part>Number(version.split('.')[index])&&all.slice(0,index).every((value,previous)=>value===Number(version.split('.')[previous]))))throw new ModerationError('حداقل نسخه معتبر نیست.');
+ const buildNumber=body.buildNumber===undefined?entry.buildNumber:Number(body.buildNumber);if(buildNumber!==undefined&&(!Number.isSafeInteger(buildNumber)||buildNumber<1||buildNumber>2147483647))throw new ModerationError('شناسهٔ بیلد معتبر نیست.');
+ const next={...current,version,publishedAt:new Date().toISOString(),files:{...current.files,[target]:{file:entry.file,size:entry.size,sha256:entry.sha256,...(entry.signatureOnly?{signatureOnly:true}:{}),...(buildNumber?{buildNumber}:{}),version,minimumVersion,security,changelog,changelogPremium,...(entry.source==='remote'?{source:'remote',downloadUrl:entry.downloadUrl}:{})}}};next.enabled=Boolean(next.files.windows&&next.files.android);
+ const backups=await directory('.chatbox-ops/backups/application/release-manifests');if(await fs.stat(manifestPath).catch(()=>null))await fs.copyFile(manifestPath,path.join(backups,Date.now()+'-'+randomUUID()+'.json'),constants.COPYFILE_EXCL);
+ const pending=path.join(root,'.manifest-'+randomUUID()+'.json');await fs.writeFile(pending,JSON.stringify(next,null,2)+'\n',{mode:0o600,flag:'wx'});await fs.rename(pending,manifestPath);
+ const valid=await nativeRelease();if(next.enabled&&!valid){await fs.writeFile(manifestPath,JSON.stringify(current,null,2)+'\n',{mode:0o600});throw new ModerationError('بررسی فایل‌ها پاس نشد؛ انتشار قبلی حفظ شد.',409);}
+ const db=openAdminDb();try{logAdminActivity(db,{adminId,action:'publish_native_release',targetType:'app_release',targetId:target,details:JSON.stringify({version,security,sha256:entry.sha256})});}finally{db.close();}
+ return{ok:true,release:valid,notice:entry.signatureOnly?'انتشار ذخیره شد. برای این میزبان، اپ‌های قدیمی یک بار به ارتقای دستی نیاز دارن.':undefined};
+ }finally{await handle.close();await fs.unlink(lock);}
+}

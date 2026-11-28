@@ -1,0 +1,6 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {getCurrentAdmin} from '@/lib/admin-auth';
+import {openAdminDb} from '@/lib/admin-db';
+import {promises as fs} from 'node:fs';import path from 'node:path';
+export const runtime='nodejs';
+export async function GET(req:NextRequest,ctx:{params:Promise<{userId:string}>}){if(!await getCurrentAdmin())return new NextResponse(null,{status:401});const db=openAdminDb();try{const row=db.prepare('SELECT avatar_url FROM users WHERE id=?').get((await ctx.params).userId) as {avatar_url:string}|undefined;const url=row?.avatar_url||'';if(!/^\/(uploads\/avatars|avatars)\/[a-zA-Z0-9/_-]+\.(png|webp|jpg|jpeg|gif)$/.test(url))return new NextResponse(null,{status:404});const root=await fs.realpath(path.join(process.cwd(),'public')),target=await fs.realpath(path.join(root,url));if(!target.startsWith(root+path.sep))return new NextResponse(null,{status:404});const bytes=await fs.readFile(target),ext=path.extname(target).slice(1);return new NextResponse(new Uint8Array(bytes),{headers:{'Content-Type':'image/'+(ext==='jpg'?'jpeg':ext),'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});}catch{return new NextResponse(null,{status:404});}finally{db.close();}}

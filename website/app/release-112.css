@@ -1,0 +1,50 @@
+.peerProfileModal,.privacyModal{position:relative;isolation:isolate;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent-amethyst-400) 15%,transparent),transparent 65%),radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--accent-blue-400) 12%,transparent),transparent 60%),var(--surface-1)!important;box-shadow:0 24px 70px #0006,inset 0 0 30px color-mix(in srgb,var(--accent-amethyst-400) 5%,transparent)!important}
+.peerProfileModal .groupModalHead,.privacyModal .groupModalHead,.privacyModal .privacyBody{background:transparent!important;box-shadow:none!important}
+.peerProfileModal .sharedMediaSummary{display:grid;gap:0!important}
+.peerProfileModal .sharedMediaSummary button{display:flex;align-items:center;justify-content:space-between;gap:16px;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;min-height:44px;padding:10px 12px!important}
+.peerProfileModal .sharedMediaSummary button:hover,.peerProfileModal .sharedMediaSummary button:focus-visible{background:color-mix(in srgb,var(--accent-amethyst-400) 12%,transparent)!important}
+.peerProfileMeta>div{display:flex!important;gap:10px!important;align-items:baseline;justify-content:flex-start!important;flex-wrap:wrap}
+.peerProfileMeta>div small{flex:0 0 auto}.peerProfileMeta>div small::after{content:':'}.peerProfileMeta>div>span{min-width:0;overflow-wrap:anywhere}
+.ctxMenu{max-height:calc(100dvh - 16px);overflow-y:auto!important;overscroll-behavior:contain;transform:none!important}
+.cbRoomPerson[data-self=true].hasVideo .cbPersonAvatar{border-radius:12px}.cbRoomPerson[data-self=true] .cbCameraFlip{position:absolute;z-index:3;top:5px;right:5px;width:30px;height:30px;border:1px solid #ffffff30;border-radius:9px;background:#10121bcc;color:white;cursor:pointer}
+.isCallOnly .cbRoomPerson[data-self=true].hasVideo{width:var(--cb-preview-width,120px);max-width:calc(100% - 36px);position:absolute;right:18px;bottom:112px;top:auto;z-index:4}.isCallOnly .cbRoomPerson[data-self=true].hasVideo .cbPersonProfile{width:var(--cb-preview-width,120px);height:var(--cb-preview-height,90px);border-radius:12px}.isCallOnly .cbRoomPerson[data-self=true].hasVideo .cbPersonDetails{display:none}
+.cbSelfMedia{display:block;position:relative;width:100%;height:100%}.cbSelfMedia>video{width:100%;height:100%;object-fit:contain!important}.cbSelfMedia .cbSelfCamera{position:absolute;right:4px;bottom:4px;width:32%;height:32%;border-radius:6px;overflow:hidden}
+
+.cbCallToast{position:fixed;z-index:15050;top:20px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:14px 20px;border:1px solid var(--stroke-strong);border-radius:14px;background:var(--surface-2);color:var(--text-primary);box-shadow:0 8px 30px #0005}
+
+.appDownloadHint{position:fixed;left:85px;bottom:24px;z-index:1000;display:flex;align-items:center;gap:12px;width:min(430px,calc(100vw - 32px));padding:12px 16px;border-radius:20px;border:1px solid var(--stroke-strong);background:var(--surface-2);box-shadow:0 12px 40px #0005}.appDownloadHint img{width:80px;height:90px;object-fit:contain}.appDownloadHint p{flex:1;line-height:1.8;margin:0}@media(max-width:650px){.appDownloadHint{left:16px;bottom:90px}}
+
+.mobileAppDownload{display:none}@media(max-width:760px){.tgSideTop .mobileAppDownload{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;padding:6px;border:1px solid var(--stroke-soft);border-radius:12px;background:var(--surface-2);order:-1}.mobileAppDownload svg{width:26px;height:26px}}
+
+.tgShell .floatingSettingsPanel{background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent-amethyst-400) 14%,transparent),transparent 70%),radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--accent-blue-400) 12%,transparent),transparent 65%),var(--surface-1)!important;box-shadow:0 24px 80px #0007,inset 0 0 24px color-mix(in srgb,var(--accent-amethyst-400) 6%,transparent)!important;overflow:hidden;isolation:isolate}
+.tgShell .floatingSettingsPanel>header,.tgShell .floatingSettingsPanel>.floatingSettingsBody{background:transparent!important;box-shadow:none!important}
+.tgShell .floatingSettingsBody{padding:18px 20px!important;min-height:0}.tgShell .floatingSettingsBody .privacySelectedRow{display:flex;align-items:center;gap:10px;min-width:0}.tgShell .floatingSettingsBody .privacySelectedRow>*{min-width:0}.tgShell .floatingSettingsBody .privacySelectedRow input{flex:1}.tgShell .floatingSettingsBody .privacySelectedRow button{flex:0 0 auto;width:auto!important;white-space:nowrap}
+
+/* Keep intrinsic camera dimensions out of the avatar grid's sizing algorithm. */
+.cbRoom .hasVideo .cbPersonAvatar{position:relative;display:block;min-width:0;min-height:0}
+.cbRoom .hasVideo .cbSelfMedia{position:absolute;inset:0;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden}
+.cbRoom .hasVideo .cbSelfMedia>video,.cbRoom .cbSelfCamera>video{display:block;min-width:0;min-height:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important}
+.cbRoom.isMediaFocused .cbRoomPerson[data-focused-media=true]{inset:0!important;width:100%!important;height:100%!important;max-width:none!important}
+@media(max-height:520px){.isCallOnly .cbRoomPerson[data-self=true].hasVideo{width:var(--cb-preview-width,104px);right:12px;bottom:64px}.isCallOnly .cbRoomPerson[data-self=true].hasVideo .cbPersonProfile{width:var(--cb-preview-width,104px);height:var(--cb-preview-height,78px)}}
+
+.cbCallVideoLayer{display:block;position:relative;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;background:var(--surface-2)}
+.cbRoom .cbCallVideoLayer>video{display:block;position:absolute;inset:0;min-width:0;min-height:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important;background:transparent}
+.cbCallVideoLoading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px;pointer-events:none;font:600 11px/1.5 system-ui;color:var(--text-secondary)}
+.cbCallVideoLayer>video::-webkit-media-controls,.cbCallVideoLayer>video::-webkit-media-controls-start-playback-button{display:none!important}
+
+/* The outer dialog owns all ambient light; its content has no second card. */
+.tgShell .peerProfileBack .peerProfileModal>header{background:transparent!important;box-shadow:none!important}
+.tgShell .floatingSettingsPanel>.floatingSettingsBody>.settingsBlock,.tgShell .floatingSettingsPanel .floatingSettingsBody :is(.settingsMeta,.settingsInput){background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;transform:none!important;padding:0!important;overflow:visible!important}
+.tgShell .floatingSettingsPanel .floatingSettingsBody :is(.settingsBlock,.settingsMeta,.settingsInput)::before,.tgShell .floatingSettingsPanel .floatingSettingsBody :is(.settingsBlock,.settingsMeta,.settingsInput)::after{content:none!important;display:none!important}
+.tgShell .floatingSettingsPanel{outline:none;border-color:var(--stroke-strong)}
+.tgShell .trustedUsersEntry{display:grid;gap:14px;min-width:0;width:100%}
+.tgShell .trustedUsersLabel{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--text-secondary)}
+.tgShell .trustedUsersLabel>span{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--accent-blue-400) 15%,transparent);color:var(--text-primary);font-size:16px}
+.tgShell .trustedUsersInputRow{display:flex;align-items:center;gap:10px;min-width:0;width:100%}
+.tgShell .trustedUsersInputRow>input{flex:1 1 0;min-width:0;width:0;min-height:44px;padding:10px 12px;border:1px solid var(--stroke-strong);border-radius:12px;background:color-mix(in srgb,var(--surface-2) 70%,transparent);color:var(--text-primary);font:inherit}
+.tgShell .trustedUsersInputRow>.secondaryBtn{flex:0 0 auto!important;display:inline-flex!important;align-items:center;justify-content:center;min-width:0!important;width:auto!important;min-height:44px;padding:9px 14px!important;white-space:nowrap}
+.tgShell .trustedUsersEntry>.groupHint{margin:0;width:100%;max-width:none;line-height:1.9;font-size:12px;color:var(--text-secondary)}
+
+.cbMovieSourceAction{position:absolute;inset:48px 12px 16px;z-index:5;display:grid;place-items:center;pointer-events:none}
+.cbMoviePreparation{width:min(360px,100%);max-height:100%;overflow:auto;padding:18px;border:1px solid var(--stroke-strong);border-radius:18px;background:var(--surface-1);box-shadow:0 12px 35px #0005;pointer-events:auto;display:grid;gap:12px;text-align:start}
+.cbMoviePreparation b{font-size:14px}.cbMoviePreparation p{margin:0;font-size:12px;line-height:1.8;color:var(--text-secondary)}.cbMoviePreparation progress{width:100%;height:5px;accent-color:var(--cb-room-accent)}.cbMoviePreparation small{font-size:11px;color:var(--text-secondary)}.cbMoviePreparation button{justify-self:start;padding:10px 14px;border:1px solid var(--stroke-strong);border-radius:11px;background:color-mix(in srgb,var(--cb-room-accent) 18%,var(--surface-2));color:var(--text-primary);font:inherit}

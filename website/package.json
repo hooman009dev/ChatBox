@@ -1,0 +1,43 @@
+{
+  "name": "chatbox-abresabz-clone",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 35565",
+    "build": "next build",
+    "start": "next start -p 4010 -H 127.0.0.1",
+    "lint": "next lint",
+    "pm2:start": "pm2 start ecosystem.config.cjs --env production",
+    "pm2:restart": "pm2 restart ChatBox",
+    "pm2:stop": "pm2 stop ChatBox",
+    "pm2:delete": "pm2 delete ChatBox",
+    "pm2:logs": "pm2 logs ChatBox --lines 200"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "better-sqlite3": "^11.8.1",
+    "hls.js": "1.7.3",
+    "livekit-client": "2.23.0",
+    "livekit-server-sdk": "2.19.3",
+    "mediasoup": "3.31.0",
+    "mediasoup-client": "3.25.3",
+    "next": "15.5.28",
+    "nodemailer": "10.2.1",
+    "openid-client": "6.8.8",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "ws": "8.22.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "20.17.47",
+    "@types/nodemailer": "8.0.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/ws": "8.18.1",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "postcss": "8.5.30"
+  }
+}

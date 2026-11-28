@@ -1,0 +1,46 @@
+/* Theme previews use each card's own palette, including when another theme is selected. */
+.tgShell.tgShell.tgShell.tgShell.tgShell .workspacePanel .settingsThemeOption:is(:hover,:focus-visible){background:linear-gradient(135deg,color-mix(in srgb,var(--theme-a) 42%,#05070b),color-mix(in srgb,var(--theme-b) 30%,#05070b))!important;border-color:var(--theme-a)!important;color:#fff!important;box-shadow:0 0 20px color-mix(in srgb,var(--theme-a) 24%,transparent),inset 0 1px #ffffff18!important;outline:2px solid transparent;transform:translateY(-1px)!important}
+/* Static colored light works at every quality tier without a blur/compositing layer. */
+html[data-theme-edition=modern] .tgShell.tgShell.tgShell.tgShell.tgShell .workspacePanel{background:radial-gradient(ellipse 80% 65% at 0% 15%,color-mix(in srgb,var(--vivid-primary) 23%,transparent),transparent 80%),radial-gradient(ellipse 75% 70% at 100% 100%,color-mix(in srgb,var(--vivid-secondary) 19%,transparent),transparent 82%),var(--surface-0)!important}
+html[data-theme-edition=modern] .tgShell.tgShell.tgShell.tgShell.tgShell .workspacePanel :is(.settingsQualityCard,.settingsProfile,.settingsBlock,.settingsPageItem,.myAccountCard,.privacySessionCard,.privacyAlertCard,.workspaceEmpty,.workspaceChannel,.friendListRow,.friendRequestCard):not(:where(.floatingSettingsPanel *)):not(.danger):not(.dangerBtn){background:radial-gradient(ellipse 75% 130% at 0 0,color-mix(in srgb,var(--vivid-primary) 16%,transparent),transparent 75%),radial-gradient(ellipse 65% 100% at 100% 100%,color-mix(in srgb,var(--vivid-secondary) 12%,transparent),transparent 80%),var(--surface-1)!important;box-shadow:inset 0 1px color-mix(in srgb,var(--vivid-primary) 14%,transparent),0 10px 30px #0004!important}
+html[data-theme-edition=modern] .tgShell.tgShell.tgShell.tgShell.tgShell[data-color-theme=black_glass] .workspacePanel :is(.settingsQualityCard,.settingsProfile,.settingsBlock,.settingsPageItem,.myAccountCard):not(:where(.floatingSettingsPanel *)){border-color:#c9dded35!important;border-top-color:#e9f5ff50!important}
+html[data-theme-edition=modern] .tgShell[data-color-theme=green] .settingsToggleBtn.active{background:linear-gradient(135deg,#42ed00,#8dff00)!important;border-color:#8dff00!important;box-shadow:0 0 12px #8dff0026!important}
+html[data-theme-edition=modern] .tgShell[data-color-theme=green] .settingsToggleBtn.active>span{background:#081405!important}
+html[data-theme-edition=modern] .tgShell[data-color-theme=green] input[type=checkbox]:checked{background:#8dff00!important;border-color:#8dff00!important;box-shadow:0 0 9px #8dff0026}
+/* Destructive actions retain red depth in both editions, irrespective of accent fills. */
+.tgShell.tgShell.tgShell.tgShell.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout){background:linear-gradient(180deg,#b63b51,#792238)!important;border:1px solid #e66980!important;color:#fff1f4!important;box-shadow:inset 0 -3px #4d1025,0 4px 8px #0006!important;--cursor-color:#ff536d;--glow-soft:0 0 12px #ff345b33;--glow-medium:0 0 20px #ff345b66}
+.tgShell.tgShell.tgShell.tgShell.tgShell button:is(.danger,.dangerBtn,.settingsMobileLogout):is(:hover,:focus-visible){background:linear-gradient(180deg,#cb435c,#8c253d)!important;border-color:#ff8ba0!important;box-shadow:inset 0 -3px #66172e,0 5px 9px #0006,0 0 20px #ff345b55!important}
+/* Match the supplied bright orange bubble, with directional link colors. */
+html[data-theme-edition=modern] .tgShell.tgShell[data-color-theme=orange] .msgBubble.out:not(.selected){background:#ff6500!important;color:#fff!important;border-color:#ff971f!important}
+html[data-theme-edition=modern] .tgShell[data-color-theme=orange] .msgBubble.out .msgText a{color:#080b10!important;text-decoration-color:currentColor!important}
+html[data-theme-edition=modern] .tgShell[data-color-theme=orange] .msgBubble.in .msgText a{color:#ff9a24!important;text-decoration-color:currentColor!important}
+html[data-theme-edition=modern] .tgShell[data-color-theme=orange] .msgBubble.out .cbVoiceTimeline{--accent-amethyst-300:#ffcb71;--accent-blue-400:#ffb34b}
+.voiceRecordingState .recordingRibbon{display:block!important;height:40px!important;max-height:40px;padding:0!important;overflow:hidden;gap:0;background:none;border:0}
+.voiceRecordingState .recordingRibbon svg{display:block;width:100%;height:100%;overflow:visible}
+.recordingRibbonBase{stroke:var(--accent-amethyst-300);stroke-width:.8;opacity:.35;fill:none}
+/* One coherent sign-in card, two peer fields, and a shared explanatory footer. */
+.tgShell.tgShell .loginVerificationSettings{padding:0!important;border:1px solid var(--stroke-soft)!important;border-radius:18px;grid-column:1/-1;background:var(--surface-1);box-shadow:inset 0 1px #ffffff06}
+.tgShell .loginVerificationSettings>summary{padding:16px 18px!important;gap:12px;margin:0!important;min-height:74px;box-sizing:border-box}
+.loginVerificationIcon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--accent-amethyst-500) 14%,var(--surface-1));color:var(--accent-amethyst-300);border:1px solid var(--stroke-soft)}
+.loginVerificationIcon svg{width:20px;height:20px}
+.loginVerificationHeading{display:grid;gap:4px;min-width:0}.loginVerificationHeading strong{font-size:14px;font-weight:650}.loginVerificationHeading small{font-size:12px;font-weight:400;line-height:1.7;color:var(--text-muted)}
+.tgShell .loginVerificationBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px;border-top:1px solid var(--stroke-soft)}
+.tgShell .loginVerificationBody .emailSecuritySettings{display:contents}
+.tgShell.tgShell .loginVerificationBody :is(.settingsMeta,.privacySelectField){padding:0!important;margin:0!important;min-width:0;width:100%;border:0!important;background:transparent!important;box-shadow:none!important}
+.tgShell .loginVerificationBody :is(.settingsMeta,.privacySelectField)>div{display:grid;gap:10px;width:100%;padding:0!important}
+.tgShell .loginVerificationBody .settingsMeta small{display:block;color:var(--text-secondary);font-size:12px;line-height:1.6;min-height:20px}
+.tgShell .loginVerificationBody .siteSelect>button{min-height:46px!important;border-radius:12px!important;padding:10px 12px!important}
+.tgShell .loginVerificationBody .emailSecuritySettings>:is(small,details,p){grid-column:1/-1;margin:0;font-size:12px;line-height:1.9;color:var(--text-secondary)}
+.tgShell .loginVerificationBody .emailSecuritySettings>details{padding-top:12px;border-top:1px solid var(--stroke-soft)}
+.tgShell .loginVerificationBody .emailSecuritySettings summary{font-size:12px;min-height:28px;color:var(--accent-amethyst-300)}
+@media(max-width:600px){.tgShell .loginVerificationBody{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px}.tgShell .loginVerificationSettings>summary{padding:14px!important}.loginVerificationHeading small{font-size:11px}}
+/* Discovery cards remain visible at rest. The highlight stays within the rounded card. */
+html[data-theme-edition=modern] .tgShell.tgShell.tgShell .discoveryResult{background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--vivid-primary) 10%,transparent),transparent 80%),var(--surface-2)!important;border:1px solid var(--stroke-soft)!important;box-shadow:inset 0 1px #ffffff08!important;overflow:hidden;isolation:isolate;transform:none!important;transition:background-color .18s,border-color .18s,box-shadow .18s}
+html[data-theme-edition=modern] .tgShell.tgShell.tgShell .discoveryResult:is(:hover,:focus-visible){border-color:var(--stroke-strong)!important;box-shadow:inset 0 0 24px color-mix(in srgb,var(--vivid-primary) 15%,transparent)!important;transform:none!important}
+html[data-theme-edition=modern] .tgShell.tgShell.tgShell[data-color-theme=orange] .discoveryResult{background:radial-gradient(ellipse 90% 120% at 0 0,#ff8a0017,transparent 80%),#100a04!important;border-color:#ff9a0042!important}
+html[data-theme-edition=modern] .tgShell.tgShell.tgShell .discoveryResult::before{inset:0!important;border-radius:inherit!important;max-width:100%;box-shadow:none!important}
+/* The recording ribbon owns its SVG paint; generic composer icons must not outline it. */
+.voiceRecordingState .recordingRibbon svg{stroke:none!important;fill:none}
+.voiceRecordingState .recordingRibbon svg path{stroke:none!important}
+.voiceRecordingState .recordingRibbon svg .recordingRibbonBase{stroke:var(--accent-amethyst-300)!important;stroke-width:.8!important;fill:none!important}
+.tgShell .settingsSectionIntro{flex-shrink:0;max-height:none!important;height:auto!important}

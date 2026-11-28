@@ -1,0 +1,30 @@
+.cuptalkIntro[open] {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 24px; border: 0; color: #f4f0ff; background: #08091a;
+  overflow: hidden; isolation: isolate;
+}
+.cuptalkIntro::backdrop { background: #08091a; }
+.cuptalkIntroArtwork { z-index: 1; display: grid; justify-items: center; gap: 10px; }
+.cuptalkIntroArtwork img {
+  width: clamp(130px, 38vmin, 260px); height: auto;
+  animation: cuptalkResolve 1.8s ease-out both;
+}
+.cuptalkIntroArtwork span {
+  color: #c4b1ff; font: 800 clamp(29px, 9vmin, 54px)/1 system-ui,sans-serif;
+  letter-spacing: -.045em; animation: cuptalkName .5s 1.4s ease-out both;
+}
+.cuptalkIntroLight {
+  position: absolute; inset: -12%; pointer-events: none;
+  background: radial-gradient(ellipse at 43% 48%, #398ffc 0%, transparent 48%),
+              radial-gradient(ellipse at 56% 49%, #a247f3 0%, transparent 54%);
+  animation: cuptalkBloom 2.35s ease-in-out both;
+}
+@keyframes cuptalkBloom { 0% {opacity: 0;transform: scale(.55)} 30% {opacity: .32} 47% {opacity: .73;transform: scale(1)} 100% {opacity: .08} }
+@keyframes cuptalkResolve { 0%,27% {opacity: 0;filter: blur(18px) brightness(1.65);transform: scale(.93)} 54% {opacity: .88;filter: blur(8px) brightness(1.4)} 100% {opacity: 1;filter: none;transform: scale(1)} }
+@keyframes cuptalkName { from {opacity: 0;transform: translateY(8px)} to {opacity: 1;transform: none} }
+@media (prefers-reduced-motion: reduce) {
+  .cuptalkIntroLight { display: none; }
+  .cuptalkIntroArtwork img,.cuptalkIntroArtwork span { animation: cuptalkStill .18s ease-out both; }
+}
+@keyframes cuptalkStill { from {opacity: 0} to {opacity: 1} }

@@ -1,0 +1,40 @@
+html[data-color-theme]:not([data-theme-edition=modern]){--vivid-primary:var(--accent-amethyst-500);--vivid-secondary:var(--accent-blue-500);--vivid-incoming:var(--surface-2);--control-gradient:linear-gradient(135deg,var(--accent-amethyst-500),var(--accent-blue-500))}
+/* Palette tokens start on <html>, so authentication and body portals share the workspace. */
+html[data-color-theme] :is(.authWrap,.brandIntro,.onboardingTour){color:var(--text-primary);background:radial-gradient(ellipse 80% 70% at 0 0,color-mix(in srgb,var(--vivid-primary) 19%,transparent),transparent 80%),radial-gradient(ellipse 75% 65% at 100% 100%,color-mix(in srgb,var(--vivid-secondary) 16%,transparent),transparent 80%),var(--surface-0)!important}
+html[data-color-theme] :is(.authCard,.identityDialog,.onboardingGlass,.tourSpeech,.demoPerson,.demoSetting,.demoSession,.demoDiscovery){color:var(--text-primary)!important;border-color:var(--stroke-soft)!important;background:radial-gradient(ellipse 80% 130% at 0 0,color-mix(in srgb,var(--vivid-primary) 15%,transparent),transparent 78%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--vivid-secondary) 10%,transparent),transparent 80%),var(--surface-1)!important;box-shadow:inset 0 1px #ffffff0c,0 12px 30px #0004!important}
+html[data-color-theme] :is(.brandIntro,.identityDialog,.authWrap) .primaryBtn:not(.danger):not(.dangerBtn):not(.demoDanger):not(.warningBtn){background:var(--control-gradient)!important;color:var(--on-control)!important;border-color:var(--stroke-strong)!important}
+html[data-color-theme] :is(.brandIntro,.identityDialog,.authWrap) .secondaryBtn{background:var(--surface-2)!important;color:var(--text-primary)!important;border-color:var(--stroke-soft)!important}
+html[data-color-theme] :is(.tourWorkspaceHeader,.demoRail,.demoSidebar,.demoComposer,.demoDate,.demoField input,.demoSearch){background:var(--surface-1)!important;border-color:var(--stroke-soft)!important;color:var(--text-secondary)!important;-webkit-text-fill-color:currentColor}
+html[data-color-theme] .tourWorkspace.tgShell{background:var(--surface-0)!important;border-color:var(--stroke-strong)!important;color:var(--text-primary)!important}
+html[data-color-theme] .demoContent{color:var(--text-primary);background:radial-gradient(ellipse 90% 65% at 0 0,color-mix(in srgb,var(--vivid-primary) 15%,transparent),transparent 80%),var(--surface-0)!important}
+html[data-color-theme] :is(.demoNav.active,.tourWorkspace .tgChatRow.active){background:color-mix(in srgb,var(--vivid-primary) 22%,var(--surface-1))!important;color:var(--text-primary)!important}
+html[data-color-theme] .demoBubble{background:var(--vivid-incoming)!important;border-color:var(--stroke-soft)!important;color:var(--text-primary)!important}
+html[data-color-theme] .demoBubble.mine{background:var(--tg-own)!important;color:var(--experimental-message-text,#fff)!important}
+html[data-color-theme] :is(.demoReply,.demoReaction,.languageChoices button,.tutorialChoices select){background:var(--surface-2)!important;color:var(--text-primary)!important;border-color:var(--stroke-strong)!important}
+html[data-color-theme] :is(.demoLink,.demoSetting>svg,.demoNav,.tourProgress,.demoField,.tourWorkspace .chatListSectionLabel){color:var(--accent-amethyst-300)!important}
+html[data-color-theme] :is(.tourSpeech p,.onboardingOffer p,.demoSetting small,.demoPerson small,.demoBubble time,.tourWorkspace .chatTopTrail,.demoProfileSummary small,.demoPage h3,.tourWorkspace .chatPreviewRow p){color:var(--text-secondary)!important}
+html[data-color-theme] .tourSpotlight{border-color:var(--accent-amethyst-300)!important;box-shadow:0 0 20px color-mix(in srgb,var(--vivid-primary) 25%,transparent)!important}
+html[data-color-theme] .authAtmosphere{background:radial-gradient(ellipse at 10% 85%,color-mix(in srgb,var(--vivid-secondary) 16%,transparent),transparent 65%),radial-gradient(ellipse at 90% 10%,color-mix(in srgb,var(--vivid-primary) 19%,transparent),transparent 65%),var(--surface-0)!important}
+/* Safety meanings belong to the action, across dialogs, demos and authenticated pages. */
+html[data-color-theme][data-color-theme][data-color-theme] button:is(.danger,.dangerBtn,.demoDanger,.settingsMobileLogout){background:linear-gradient(180deg,#b63b51,#792238)!important;border:1px solid #e66980!important;color:#fff1f4!important;box-shadow:inset 0 -3px #4d1025,0 4px 8px #0006!important;--cursor-color:#ff536d;--glow-soft:0 0 12px #ff345b33;--glow-medium:0 0 20px #ff345b66}
+html[data-color-theme][data-color-theme][data-color-theme] button:is(.danger,.dangerBtn,.demoDanger,.settingsMobileLogout):is(:hover,:focus-visible){background:linear-gradient(180deg,#cb435c,#8c253d)!important;border-color:#ff8ba0!important;box-shadow:inset 0 -3px #66172e,0 5px 9px #0006,0 0 18px #ff345b44!important;outline-color:#ff8ba0!important}
+html[data-color-theme][data-color-theme][data-color-theme] button:is(.warningBtn,.warningButton){background:linear-gradient(180deg,#ffc354,#d98714)!important;border:1px solid #ffd28a!important;color:#1b1103!important;box-shadow:inset 0 -3px #8c510e,0 4px 8px #0004!important}
+html[data-color-theme] button:is(.danger,.dangerBtn,.demoDanger,.warningBtn,.warningButton)::before,html[data-color-theme] button:is(.danger,.dangerBtn,.demoDanger,.warningBtn,.warningButton)::after{content:none!important}
+/* Ambient light is painted inside the rounded surface, avoiding cropped floating blobs. */
+html[data-color-theme] :is(.onboardingGlass,.tourSpeech,.demoPerson,.demoSetting,.demoSession){isolation:isolate;overflow:clip}
+html[data-color-theme] :is(.authCard,.identityDialog){isolation:isolate}
+html[data-color-theme] .tourSpeech{overflow:hidden}
+html[data-color-theme] .demoPerson:is(:hover,:focus-visible){box-shadow:inset 0 0 24px color-mix(in srgb,var(--vivid-primary) 16%,transparent)!important}
+html[data-color-theme] .introLightPurple{background:radial-gradient(ellipse,color-mix(in srgb,var(--vivid-primary) 35%,transparent),transparent 74%)!important}
+html[data-color-theme] .introLightCyan{background:radial-gradient(ellipse,color-mix(in srgb,var(--vivid-secondary) 35%,transparent),transparent 74%)!important}
+html[data-color-theme] .introLightMeeting{background:radial-gradient(ellipse,color-mix(in srgb,var(--vivid-primary) 18%,transparent),transparent 74%)!important}
+html[data-color-theme] .introAmbient::after{background:radial-gradient(ellipse at 50% 44%,transparent 18%,color-mix(in srgb,var(--surface-0) 65%,transparent) 90%)!important}
+html[data-color-theme] :is(.demoPerson,.demoSetting,.demoSession){box-shadow:inset 0 1px #ffffff0c,inset 0 0 20px color-mix(in srgb,var(--vivid-primary) 8%,transparent)!important}
+html[data-color-theme] .onboardingTour .tourWorkspace button:disabled{opacity:1!important;filter:none!important;cursor:default!important}
+html[data-color-theme] .demoRail .demoNav.active{background:var(--control-gradient)!important;color:var(--on-control)!important;border-color:var(--stroke-strong)!important}
+html[data-color-theme] .tourWorkspace .chatboxMark stop:first-child{stop-color:var(--accent-amethyst-300)}
+html[data-color-theme] .tourWorkspace .chatboxMark stop:last-child{stop-color:var(--accent-blue-400)}
+html[data-color-theme] .tutorialMusicControls{border-color:var(--stroke-soft)}
+html[data-color-theme] .tutorialMusicControls input{accent-color:var(--accent-amethyst-500)}
+html[data-color-theme] .tutorialMusicControls button{color:var(--text-secondary)}
+html[data-color-theme] .tourWorkspaceHeader svg{color:var(--accent-amethyst-300);filter:none}

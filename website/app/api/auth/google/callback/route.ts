@@ -1,0 +1,2 @@
+import {finishNativeGoogle,googleConnectionError} from '@/lib/native-google';
+import {NextRequest,NextResponse} from 'next/server';import {finishGoogle,appOrigin} from '@/lib/google-identity';export const runtime='nodejs';export async function GET(req:NextRequest){try{return await finishNativeGoogle(req,finishGoogle)??await finishGoogle(req);}catch(e){const url=new URL('/login',appOrigin());url.searchParams.set('authError',googleConnectionError(e));return NextResponse.redirect(url);}}

@@ -1,0 +1,13 @@
+import {useId} from 'react';
+type Name='speaker'|'phone'|'phoneOff'|'end'|'video'|'videoOff'|'mic'|'micOff'|'screen'|'rotate'|'minimize';
+/** Compact filled silhouettes, with the same rounded corners at every size. */
+export function CallIcon({name}:{name:Name}){const id='call-icon-'+useId().replace(/:/g,'');const off=name==='micOff'||name==='videoOff'||name==='phoneOff';const slash=name==='phoneOff'?'M3 21 21 3':'M3 3 21 21';return <svg className="callIcon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">{off&&<defs><mask id={id}><rect width="24" height="24" fill="white"/><path d={slash} fill="none" stroke="black" strokeWidth="5"/></mask></defs>}<g mask={off?`url(#${id})`:undefined}>
+{(name==='phone'||name==='phoneOff')&&<path d="M6.1 2.3c.8-.4 1.8-.1 2.2.7l1.8 3.6c.4.8.2 1.7-.5 2.2l-1.7 1.3a13.9 13.9 0 0 0 6 6l1.3-1.7c.5-.7 1.4-.9 2.2-.5L21 15.7c.8.4 1.1 1.4.7 2.2l-1 2.2c-.5 1.1-1.7 1.8-2.9 1.5C9.8 20.1 3.9 14.2 2.4 6.2c-.3-1.2.4-2.4 1.5-2.9l2.2-1Z"/>}
+{name==='end'&&<path d="M2.1 10.6c5.7-4.7 14.1-4.7 19.8 0 .8.7 1 1.8.5 2.7l-1.2 2.1c-.4.8-1.3 1.1-2.1.8l-3.2-1.1c-.7-.2-1.1-.9-1.1-1.6v-1.4a15 15 0 0 0-5.6 0v1.4c0 .7-.4 1.4-1.1 1.6l-3.2 1.1c-.8.3-1.7 0-2.1-.8l-1.2-2.1c-.5-.9-.3-2 .5-2.7Z"/>}
+{(name==='video'||name==='videoOff')&&<><rect x="2" y="5.5" width="13.5" height="13" rx="3.3"/><path d="m18.2 8.7 2.9-1.8c.8-.5 1.9.1 1.9 1v8.2c0 .9-1.1 1.5-1.9 1l-2.9-1.8c-.4-.3-.7-.8-.7-1.3v-4c0-.5.3-1 .7-1.3Z"/></>}
+{(name==='mic'||name==='micOff')&&<><rect x="8.4" y="2" width="7.2" height="13" rx="3.6"/><path d="M5.8 10.8v1.1a6.2 6.2 0 0 0 12.4 0v-1.1M12 18.2V22M9 22h6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/></>}
+{name==='screen'&&<><path fillRule="evenodd" d="M5 3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-5.5v1H17a1.3 1.3 0 1 1 0 2H7a1.3 1.3 0 1 1 0-2h3.5v-1H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm0 2.6a.4.4 0 0 0-.4.4v10c0 .2.2.4.4.4h14c.2 0 .4-.2.4-.4V6c0-.2-.2-.4-.4-.4H5Z"/><path d="M12 6.8c.4 0 .7.2 1 .4l3.2 3.3a1.2 1.2 0 0 1-1.7 1.7l-1.3-1.3v3.3a1.2 1.2 0 0 1-2.4 0v-3.3l-1.3 1.3a1.2 1.2 0 0 1-1.7-1.7L11 7.2c.3-.2.6-.4 1-.4Z"/></>}
+{name==='rotate'&&<path d="M17.8 5.2 20 3v6h-6l2.1-2.1A6.5 6.5 0 0 0 5.6 11H3a9 9 0 0 1 14.8-5.8ZM6.2 18.8 4 21v-6h6l-2.1 2.1A6.5 6.5 0 0 0 18.4 13H21a9 9 0 0 1-14.8 5.8Z"/>}
+{name==='speaker'&&<><path d="M3 9h4l6-5c.8-.7 2-.1 2 1v14c0 1.1-1.2 1.7-2 1l-6-5H3a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2Z"/><path d="M18 8a6 6 0 0 1 0 8M20 4a11 11 0 0 1 0 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"/></>}
+{name==='minimize' &&<rect x="4" y="10.5" width="16" height="3" rx="1.5"/>}
+</g>{off&&<path d={slash} fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"/>}</svg>;}

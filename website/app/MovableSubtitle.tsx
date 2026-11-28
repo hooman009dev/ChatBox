@@ -1,0 +1,11 @@
+'use client';
+import {useRef,type CSSProperties} from 'react';
+export function MovableSubtitle({text,color,font,size,position,onPosition,moving,fa}:{text:string;color:string;font:string;size:number;position:{x:number;y:number};onPosition:(position:{x:number;y:number})=>void;moving:boolean;fa:boolean}){
+ const gesture=useRef<{id:number;dx:number;dy:number}|null>(null);
+ return <div className="cbSubtitleOverlay" data-moving={moving} role={moving?'slider':undefined} aria-label={moving?(fa?'جای زیرنویس':'Subtitle placement'):undefined} aria-valuetext={moving?`${Math.round(position.x)}%, ${Math.round(position.y)}%`:undefined} tabIndex={moving?0:undefined} dir="auto" style={{color,fontFamily:font,'--cb-subtitle-size':size,left:`${position.x}%`,top:`${position.y}%`} as CSSProperties}
+ onPointerDown={e=>{if(!moving)return;e.preventDefault();e.stopPropagation();const r=e.currentTarget.getBoundingClientRect();gesture.current={id:e.pointerId,dx:e.clientX-(r.left+r.width/2),dy:e.clientY-(r.top+r.height/2)};e.currentTarget.setPointerCapture(e.pointerId);}}
+ onPointerMove={e=>{const g=gesture.current;if(!moving||!g||g.id!==e.pointerId)return;const box=e.currentTarget.parentElement!.getBoundingClientRect(),rect=e.currentTarget.getBoundingClientRect();const x=(e.clientX-g.dx-box.left)/box.width*100,y=(e.clientY-g.dy-box.top)/box.height*100;const padX=Math.min(49,rect.width/box.width*50+1),padY=Math.min(49,rect.height/box.height*50+1);onPosition({x:Math.min(100-padX,Math.max(padX,x)),y:Math.min(100-padY,Math.max(padY,y))});}}
+ onPointerUp={()=>{gesture.current=null;}} onPointerCancel={()=>{gesture.current=null;}} onLostPointerCapture={()=>{gesture.current=null;}}
+ onKeyDown={e=>{if(!moving)return;const step=e.shiftKey?5:1,delta:Record<string,[number,number]>={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]};if(e.key==='Home'){e.preventDefault();onPosition({x:50,y:84});}else if(delta[e.key]){e.preventDefault();onPosition({x:Math.max(10,Math.min(90,position.x+delta[e.key][0])),y:Math.max(10,Math.min(90,position.y+delta[e.key][1]))});}}}
+ >{(text||(moving?(fa?'زیرنویس را بگیر و جابه‌جا کن':'Drag the subtitle to position it'):'')).split('\n').map((line,i)=><div key={i} dir={/[\u0600-\u06ff]/.test(line)?'rtl':'auto'}>{line.replace(/[\u202a-\u202e\u2066-\u2069]/g,'')}</div>)}</div>;
+}

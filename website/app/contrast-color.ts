@@ -1,0 +1,2 @@
+/** Choose a readable foreground for a solid accent or the worst endpoint of a gradient. */
+export function accentForeground(...colors:string[]){const luminance=(hex:string)=>{const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];};const values=colors.map(luminance);const black=Math.min(...values.map(v=>(v+.05)/.05)),white=Math.min(...values.map(v=>1.05/(v+.05)));return black>=white?'#080b10':'#ffffff';}

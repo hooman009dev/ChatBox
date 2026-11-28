@@ -1,0 +1,11 @@
+node_modules/
+.next*/
+.chatbox-ops/
+data/
+public/uploads/
+.env*
+*.db*
+*.sqlite*
+*.tsbuildinfo
+*.pem
+*.key

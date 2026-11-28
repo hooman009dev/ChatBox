@@ -1,0 +1,73 @@
+/* Shared session controls: readable on narrow screens and at high zoom. */
+.tgShell .reportedDevices>.privacySessionCard {display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.tgShell .reportedDevices .sessionDetails {min-width:0;max-width:100%;width:auto!important}
+.tgShell .reportedDevices .sessionDetails :is(strong,small) {width:auto!important;max-width:100%;min-width:0;line-height:1.65;unicode-bidi:plaintext}
+.tgShell .reportedDevices>.privacySessionCard>button {display:inline-flex!important;align-items:center;justify-content:center;gap:7px;width:auto!important;min-width:0;max-width:100%;padding:9px 12px;white-space:normal;line-height:1.5;font-size:12px}
+.tgShell .reportedDevices>.privacySessionCard>button .uiIcon {flex:0 0 18px;width:18px;height:18px}
+.tgShell .reportedDevices>p {line-height:1.75;margin:0 0 16px;overflow-wrap:anywhere}
+@media(max-width:600px){.tgShell .reportedDevices>.privacySessionCard{grid-template-columns:minmax(0,1fr)}.tgShell .reportedDevices>.privacySessionCard>button{justify-self:start}}
+
+/* The complete floating window owns cursor light and depth, including its header. */
+.tgShell .floatingSettingsPanel {position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;transform-origin:center;transition:transform 200ms ease,border-color 180ms ease}
+.tgShell .floatingSettingsPanel>header {flex-shrink:0}
+.tgShell .floatingSettingsPanel>.floatingSettingsBody {min-height:0;overflow:auto}
+.tgShell .floatingSettingsPanel::after {content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 280px 220px at var(--cursor-x,50%) var(--cursor-y,50%),color-mix(in srgb,var(--accent-amethyst-300) 14%,transparent),transparent 80%);opacity:0;transition:opacity 180ms ease}
+.tgShell:is([data-render-quality="high"],[data-render-quality="ultra"]) .floatingSettingsPanel[data-cursor-active="true"]::after {opacity:1}
+.tgShell[data-render-quality="ultra"] .floatingSettingsPanel[data-cursor-active="true"] {transform:perspective(1200px) rotateX(var(--cursor-rx,0deg)) rotateY(var(--cursor-ry,0deg))!important;border-color:var(--stroke-strong)}
+.tgShell .floatingSettingsPanel [data-cursor-surface]::before {display:none!important}
+.tgShell .floatingSettingsPanel::before {display:none!important}
+.tgShell .workspacePanel .floatingSettingsBody>.settingsBlock {background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;transform:none!important;max-height:none!important;overflow:visible!important}
+@media(prefers-reduced-motion:reduce){.tgShell .floatingSettingsPanel{transform:none!important;transition:none}.tgShell .floatingSettingsPanel::after{display:none}}
+.tgShell .floatingSettingsPanel:has(.activeSessionList) {width:min(460px,calc(100vw - 24px))!important}
+.tgShell .floatingSettingsPanel:has(.activeSessionList)>header {padding:16px 18px 10px}
+.tgShell .floatingSettingsPanel:has(.activeSessionList) h3 {font-size:15px}
+.tgShell .floatingSettingsBody .activeSessionList {display:grid;gap:10px;padding:0!important;border:0;background:none;box-shadow:none}
+.tgShell .activeSessionList>.privacySessionCard {margin:0}
+.tgShell .activeSessionList>.privacyMainActionBtn {display:inline-flex;align-items:center;gap:8px;justify-self:start;width:fit-content!important;min-height:32px;padding:6px 12px;font-size:12px;margin:0 0 3px}
+.tgShell .workspacePanel .privacySessionCard {display:flex;flex-wrap:nowrap;gap:12px;align-items:center;padding:12px 14px!important;min-width:0;border-radius:17px}
+.tgShell .workspacePanel .privacySessionCard.current,.tgShell .workspacePanel .privacySessionCard.sameNetwork {background:linear-gradient(135deg,color-mix(in srgb,var(--status-success,#48d7a0) 11%,var(--surface-2)),var(--surface-2))!important;border-color:color-mix(in srgb,var(--status-success,#48d7a0) 44%,var(--stroke-soft))!important}
+.tgShell .privacySessionCard .sessionDetails {flex:1 1 0;min-width:0;display:grid;gap:4px}
+.sessionDeviceIcon {display:flex;align-items:center;justify-content:center;flex:0 0 24px;color:var(--accent-blue-400,#759aff)}
+.sessionDeviceIcon .uiIcon {width:24px;height:24px}
+.current .sessionDeviceIcon,.sameNetwork .sessionDeviceIcon {color:var(--status-success,#48d7a0)}
+.sessionTitle {display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}
+.sessionTitle strong {font-size:13px;line-height:1.5}
+.sessionDetails strong,.sessionDetails small {overflow-wrap:anywhere;white-space:normal}
+.sessionNetwork,.sessionActions {display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-width:0}
+.sessionNetwork,.sessionLastActive {font-size:11px;color:var(--text-secondary);line-height:1.6}
+.tgShell .privacySessionCard .sessionLastActive {font-size:10px;opacity:.8}
+.tgShell .privacySessionCard .sessionActions {flex:0 1 auto;max-width:100%;justify-content:flex-end}
+.sessionNetwork code {font-size:12px;overflow-wrap:anywhere}
+.sessionNetworkBadge,.tgShell .privacySessionCard .privacyCurrentBadge {display:inline;flex:0 1 auto;align-self:auto;margin:0;color:inherit;font:inherit;background:none;border:0;padding:0;white-space:normal}
+.sessionTrustedBadge {display:inline-flex;align-items:center;flex:0 0 auto;line-height:1.6;padding:3px 8px;border:0;border-radius:20px;color:var(--text-primary);background:color-mix(in srgb,var(--accent-blue-400) 18%,var(--surface-2));font-size:10px;font-weight:700}
+.sessionNetworkBadge .uiIcon,.sessionTrustedBadge .uiIcon {width:15px;height:15px;flex-basis:15px}
+.tgShell .privacySessionCard .sessionActions button {width:32px!important;min-width:32px!important;max-width:32px!important;height:34px;min-height:34px;flex:0 0 32px!important;display:inline-flex!important;align-items:center;justify-content:center;padding:5px!important;white-space:normal;margin:0;border-color:transparent;background:transparent;box-shadow:none}
+.tgShell .privacySessionCard .sessionActions button:hover {background:var(--surface-3);border-color:var(--stroke-soft)}
+.tgShell .privacySessionCard .sessionActions .privacyRowAction {color:#ffdae1;background:linear-gradient(155deg,#b74764,#76243c);border:1px solid #ed7995;box-shadow:0 3px 0 #49152a,0 6px 12px #0003}
+.tgShell .privacySessionCard .sessionActions .sessionTrustAction {color:#d1ffed;background:linear-gradient(155deg,#2f9878,#1b594a);border:1px solid #62dcb0;box-shadow:0 3px 0 #123e33,0 6px 12px #0003}
+.tgShell .privacySessionCard .sessionActions .privacyReportAction {color:#ffe4bc;background:linear-gradient(155deg,#a46836,#674326);border:1px solid #e0aa6a;box-shadow:0 3px 0 #43301c,0 6px 12px #0003}
+.tgShell .privacySessionCard .sessionActions button:not([aria-disabled="true"]):hover {filter:brightness(1.16);transform:translateY(-1px)}
+.tgShell .privacySessionCard .sessionActions button:not([aria-disabled="true"]):active {transform:translateY(2px);box-shadow:none}
+.tgShell .privacySessionCard .sessionActions button[aria-disabled="true"] {color:var(--text-secondary);border-color:var(--stroke-soft);background:var(--surface-3);box-shadow:none;filter:grayscale(1);transform:none}
+.tgShell .privacySessionCard .sessionActions .uiIcon {width:20px;height:20px;flex:0 0 20px}
+.savedChatHeading {cursor:default}
+.savedChatHeading strong {color:var(--text-primary)}
+.savedChatHeading .savedMessagesAvatar {opacity:1;filter:none}
+.tgShell .privacySessionCard .privacyReportAction {color:var(--text-primary);background:var(--surface-3);border:1px solid var(--stroke-strong)}
+.tgShell .privacySessionCard .privacyReportAction svg,.tgShell .privacySessionCard .privacyReportAction svg path {fill:none!important;stroke:currentColor!important;stroke-width:1.65}
+.tgShell button[aria-disabled="true"],.tgShell button:disabled,.tutorialChoices fieldset:disabled {opacity:.45!important;filter:saturate(.15);cursor:not-allowed!important}
+.securityAccessWarning {border:1px solid #f274855c;border-radius:14px;background:#721b2b22;color:#f6bcc5;padding:12px 15px;font-size:13px;line-height:1.9;white-space:normal}
+.tgShell .workspacePanel .settingsBlock:has(.securityAccessWarning) {min-width:0}
+.notificationItem[data-report-state="accepted"] {border:1px solid #48d7a064;background:color-mix(in srgb,#24845a 19%,var(--surface-2,#172333));}
+.notificationItem[data-report-state="rejected"] {border:1px solid #f1788b75;background:color-mix(in srgb,#a72a48 18%,var(--surface-2,#172333));}
+.notificationItem[data-report-state="accepted"] .notificationCopy strong {color:#80efb9}
+.notificationItem[data-report-state="rejected"] .notificationCopy strong {color:#ff9bad}
+.notificationItem .notificationAvatar.reportMascot {width:104px!important;height:136px!important;flex:0 0 104px;align-self:center}
+.reportUserDialog .reportSentNotice {display:grid!important;grid-template-areas:"copy mascot";grid-template-columns:minmax(0,1fr) clamp(100px,25vw,150px);gap:18px;align-items:center;direction:ltr;min-width:0}
+.reportUserDialog .reportSentNotice>img {grid-area:mascot;position:static!important;width:100%!important;height:180px!important;max-height:210px;object-fit:contain;margin:0;transform:none!important}
+.reportUserDialog .reportSentCopy {grid-area:copy;min-width:0;text-align:start}
+.reportUserDialog .reportSentCopy p {line-height:1.75;margin:12px 0 16px;overflow-wrap:anywhere}
+@media(max-width:460px){.reportUserDialog .reportSentNotice{grid-template-areas:"mascot" "copy";grid-template-columns:minmax(0,1fr);gap:12px}.reportUserDialog .reportSentNotice>img{width:116px!important;height:140px!important;justify-self:center}}
+@media(max-width:600px){.tgShell .workspacePanel .privacySessionCard{gap:8px;padding:11px!important}.tgShell .privacySessionCard .sessionActions{flex-direction:row;flex-wrap:nowrap;gap:4px}.sessionTitle{flex-wrap:wrap;gap:3px}.notificationItem .notificationAvatar.reportMascot{width:78px!important;height:112px!important;flex-basis:78px}.notificationItem.report{gap:8px;padding:12px 8px}.reportSentNotice{flex-wrap:wrap}}
+
+@media(prefers-reduced-motion:reduce){.sessionReportDialog,.reportUserDialog{transform:none!important;animation:none!important;transition:none!important}}

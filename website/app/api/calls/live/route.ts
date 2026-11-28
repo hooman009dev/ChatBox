@@ -1,0 +1,8 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {getAuthUserFromRequest,getAuthSessionFromRequest} from '@/lib/auth';
+import {sameOrigin,smallBody} from '@/lib/admin-http';
+import {createLiveCall,liveAction,listLiveCalls,issueLiveTicket,liveCallState,registerLiveAudioClient} from '@/lib/live-calls';
+export const runtime='nodejs';
+const headers={'Cache-Control':'private, no-store'};
+export async function GET(req:NextRequest){const me=await getAuthUserFromRequest(req);if(!me)return NextResponse.json({error:'Unauthorized'},{status:401,headers});try{return NextResponse.json(req.nextUrl.searchParams.has('id')?liveCallState(me.id,req.nextUrl.searchParams.get('id')!):listLiveCalls(me.id),{headers});}catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Call unavailable'},{status:403,headers});}}
+export async function POST(req:NextRequest){try{sameOrigin(req);const me=await getAuthUserFromRequest(req),session=await getAuthSessionFromRequest(req);if(!me||!session)return NextResponse.json({error:'Unauthorized'},{status:401,headers});const b=await smallBody(req),id=String(b.callId||'');const result=b.action==='audio-capabilities'?registerLiveAudioClient(me.id,session.id,b.livekit===true):b.action==='create'?await createLiveCall(me.id,String(b.chatId||''),session.id):b.action==='ticket'?await issueLiveTicket(me.id,session.id,id,String(b.instance||''),b.transfer===true):await liveAction(me.id,id,String(b.action||''),b,session.id);return NextResponse.json(result,{headers});}catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Call unavailable'},{status:400,headers});}}
