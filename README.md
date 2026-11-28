@@ -1,3 +1,7 @@
+# CupTalk (formerly ChatBox)
+
+[Open-source website and setup](website/README.md) · [MIT license for the web source](website/LICENSE)
+
 <p align="center"><img src="assets/chatbox-hero.jpg" alt="ChatBox and the Amethyst character" width="100%"></p>
 <h1 align="center">ChatBox</h1>
 <p align="center"><b>Your conversations. Your colors.</b><br>گفت‌وگوهای خودت، با رنگ‌و‌حال خودت</p>
